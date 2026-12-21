@@ -32,6 +32,17 @@ const checker = {
   backgroundSize: "20px 20px",
 };
 
+/** Reads a picked file fully into memory, with a FileReader fallback for older browsers. */
+function readBytes(file: File): Promise<ArrayBuffer> {
+  if (typeof file.arrayBuffer === "function") return file.arrayBuffer();
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as ArrayBuffer);
+    reader.onerror = () => reject(reader.error ?? new Error("read"));
+    reader.readAsArrayBuffer(file);
+  });
+}
+
 export function BackgroundRemover({ tool }: { tool: Tool }) {
   const [image, setImage] = useState<Pixels | null>(null);
   const [name, setName] = useState("image");
@@ -136,8 +147,13 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
     let failure = "This image could not be opened. Try a different JPG, PNG, or WebP.";
     let source: string | undefined;
     try {
+      // Copy the file into memory first: phone and cloud pickers can withdraw access later.
+      failure =
+        "Your browser could not read this file. If it is stored online (Google Photos, Drive, iCloud), download it to your device first, then try again.";
+      const bytes = await readBytes(file);
+      failure = "This image could not be opened. Try a different JPG, PNG, or WebP.";
       // Trust the file's contents, not its name or reported type: phones often get those wrong.
-      const format = sniffFormat(new Uint8Array(await file.slice(0, 16).arrayBuffer()));
+      const format = sniffFormat(new Uint8Array(bytes.slice(0, 16)));
       if (format === "heic") {
         failure =
           "This is an HEIC photo, which browsers cannot open. Save or share it as a JPG first, then try again.";
@@ -147,17 +163,18 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
         failure = "Choose a JPG, PNG, or WebP image.";
         throw new Error("unsupported");
       }
+      const blob = new Blob([bytes], { type: `image/${format}` });
       let picture: ImageBitmap | HTMLImageElement;
       let width: number;
       let height: number;
       try {
-        const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+        const bitmap = await createImageBitmap(blob, { imageOrientation: "from-image" });
         picture = bitmap;
         width = bitmap.width;
         height = bitmap.height;
       } catch {
         // Older browsers: fall back to a plain image element.
-        const objectUrl = URL.createObjectURL(file);
+        const objectUrl = URL.createObjectURL(blob);
         source = objectUrl;
         const element = new Image();
         await new Promise<void>((resolve, reject) => {
@@ -190,7 +207,9 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
         );
     } catch (e) {
       console.error("Background Remover could not open the image", e);
-      if (token === generation.current) setError(failure);
+      const reason = e instanceof Error ? e.name : "Error";
+      const known = e instanceof Error && ["heic", "unsupported"].includes(e.message);
+      if (token === generation.current) setError(known ? failure : `${failure} (Details: ${reason})`);
     } finally {
       if (source) URL.revokeObjectURL(source);
       if (token === generation.current) setBusy(false);

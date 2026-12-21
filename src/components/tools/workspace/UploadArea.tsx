@@ -63,7 +63,12 @@ export function UploadArea({
         type="button"
         className="mt-5"
         disabled={disabled}
-        onClick={() => inputRef.current?.click()}
+        onClick={() => {
+          // Clear before opening, not after picking: some phones revoke access to a
+          // picked file when the input is cleared, so the same file can be re-picked safely.
+          if (inputRef.current) inputRef.current.value = "";
+          inputRef.current?.click();
+        }}
       >
         Browse Files
       </Button>
@@ -79,10 +84,7 @@ export function UploadArea({
         multiple={multiple}
         disabled={disabled}
         {...(accept ? { accept } : {})}
-        onChange={(event) => {
-          deliver(event.target.files);
-          event.target.value = "";
-        }}
+        onChange={(event) => deliver(event.target.files)}
       />
       <p className="mt-4 text-xs text-muted-foreground">
         Your files stay on your device. Nothing is uploaded.
