@@ -6,7 +6,7 @@ A polished, frontend-only tools platform: homepage, navigation, five categories,
 
 ## Three points to confirm
 
-1. **Framework.** The specification asks for Vite + React Router. A web app in this project is built on TanStack Start (React, TypeScript, Vite and Tailwind, with TanStack Router in place of React Router). Everything else in the specification is unaffected: same clean URLs, same folder idea, and it gives each page its own title and description for search engines, which a plain React Router app does not do well. The code can be connected to GitHub. Deploying to Vercel instead of Lovable's own publishing is possible later but needs extra setup that is not part of this stage.
+1. **Framework.** The specification asks for Vite + React Router. A web app in this project is built on TanStack Start (React, TypeScript, Vite and Tailwind, with TanStack Router in place of React Router). Everything else in the specification is unaffected: same clean URLs, same folder idea, and it gives each page its own title and description for search engines, which a plain React Router app does not do well. The code can be connected to GitHub. The project stays portable: standard open-source packages only, no Lovable-specific packages or services in the app code, and nothing that ties hosting to Lovable. Moving to Vercel later is a hosting-setting change, not a rewrite; that switch itself is not part of this stage.
 2. **Admin dashboard privacy.** With no sign-in in this stage, the admin area cannot be truly private. Proposal: it lives at `/admin`, is not linked from anywhere on the public site, is hidden from search engines, contains only sample layout (no real data, no working actions), and shows a clear notice that access control arrives with the backend stage. It must be locked behind sign-in before the site holds any real data.
 3. **Navigation.** The specification's menu lists four categories but the platform has five. Proposal: show all five (Creator Tools included), generated from the category list so the menu never falls out of step.
 
@@ -37,7 +37,7 @@ types/tool.ts ───────┘            │
    Search dialog · Footer · Admin tables · Sitemap
 ```
 
-Everything on screen reads from the registry. Adding a tool later means adding one entry; it then appears in the directory, its category, search, related tools, counts and the sitemap with no other change.
+Everything on screen reads from the registry. Adding a tool later means adding one entry; it then appears automatically in the directory, its category pages, search, related tools, tool counts, the admin tables and the sitemap with no other change. Nothing anywhere else lists tools by hand or stores a count; the homepage's popular tools are chosen by popularity rank, and related tools are worked out from shared categories. A test confirms a newly added entry shows up in all of these places.
 
 Each tool entry holds: slug, name, short description, icon, primary category, optional extra categories, free or premium, popularity rank, status (coming soon or available), search keywords, how-to steps, FAQ, and whether it accepts file uploads.
 
@@ -54,18 +54,22 @@ Each tool entry holds: slug, name, short description, icon, primary category, op
 
 ## Tool page and Coming Soon
 
-One template serves every tool. The workspace area is a slot: in this stage it shows a clean Coming Soon panel (what the tool will do, a link to related tools and back to the directory) for all 45 tools, since none is implemented. No upload areas, settings or buttons that look functional but do nothing.
+One template serves every tool. The workspace area is a slot: in this stage it shows a Coming Soon panel for all 45 tools, since none is implemented. No upload areas, settings or buttons that look functional but do nothing.
+
+Each Coming Soon page is a finished product page in its own right: the tool's icon, name and a clear "In development" status, a short description of what it will do, a list of planned capabilities specific to that tool, its Free or Premium label, how it will work in three steps, common questions, related tools, and links onward to the category and All Tools. It should read as an intentional preview of the tool, never as a blank or broken page.
 
 The upload area, settings panel, result preview, and download/reset controls from the specification are deferred to the stage that builds the first real tool, where they can be built once against a working example and then reused. This avoids paying to build and maintain unused parts now. The template and the registry's status field are ready for them.
 
 ## Design direction
 
-White background, light-gray surfaces, charcoal text, a single indigo-violet accent, rounded cards with fine borders, restrained hover transitions, no gradients or decorative graphics. Light theme only. A simple wordmark and icon for the temporary "Toolbox" name. All colors and type defined once as theme tokens so a rebrand is a single-file change.
+White background, light-gray surfaces, charcoal text, a single indigo-violet accent, rounded cards with fine borders, restrained hover transitions, no gradients or decorative graphics. Light theme only. A simple wordmark and icon for the temporary "Toolbox" name. All colors, type, corner radius and spacing are defined once as theme tokens and used everywhere, with no one-off colors in pages. The brand name, tagline, logo, contact address and price live in a single brand settings file, so a rename or rebrand is a change in two places: the theme and the brand settings.
+
+Mobile comes first on every screen. The header collapses to a menu drawer; search opens full-screen on phones; tool and category cards reflow from one column up to four; directory filters become a horizontally scrolling row; the admin sidebar becomes a drawer and its tables scroll or stack into cards. Touch targets are comfortably large and nothing scrolls sideways.
 
 ## Pricing and admin content
 
 - Pricing: two plans with the specified feature lists and the $7.99/month placeholder. "Free" button goes to All Tools. "Premium" is shown as not yet available (no fake checkout). A clear line that basic tools stay free.
-- Admin: seven sections with navigation. Manage Tools and Manage Categories show real, read-only tables from the registry. Users, Subscriptions, Analytics and Settings show their intended layout with a "Requires backend — coming in a later stage" notice instead of invented figures.
+- Admin: seven sections with navigation. Not linked from the header, footer, search or sitemap, and marked as hidden from search engines. No login screen or password prompt of any kind, and nothing sensitive: no real data, no working actions. Manage Tools and Manage Categories show real, read-only tables from the registry. Users, Subscriptions, Analytics and Settings show their intended layout with a "Requires backend — coming in a later stage" notice instead of invented figures.
 
 ## Search engines
 
@@ -84,7 +88,7 @@ Unique title, description and social sharing details for every page, including e
 9. Pricing page and the four footer pages.
 10. Admin shell and seven sections.
 11. Page titles, descriptions, sharing details, sitemap and robots.
-12. Check every link, the mobile menu, search and keyboard use in the running app on desktop and phone sizes.
+12. Check every link, the mobile menu, search and keyboard use in the running app at phone, tablet and desktop sizes, including the admin area.
 
 ## Placeholder content to replace later
 
