@@ -32,15 +32,48 @@ const checker = {
   backgroundSize: "20px 20px",
 };
 
-/** Reads a picked file fully into memory, with a FileReader fallback for older browsers. */
-function readBytes(file: File): Promise<ArrayBuffer> {
-  if (typeof file.arrayBuffer === "function") return file.arrayBuffer();
+function readWithReader(file: File): Promise<ArrayBuffer> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result as ArrayBuffer);
     reader.onerror = () => reject(reader.error ?? new Error("read"));
     reader.readAsArrayBuffer(file);
   });
+}
+
+async function readWithFetch(file: File): Promise<ArrayBuffer> {
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    return await (await fetch(objectUrl)).arrayBuffer();
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
+/**
+ * Reads a picked file fully into memory. Phones sometimes refuse one way of reading a
+ * file but allow another, or need a moment to fetch it, so try each way, twice.
+ */
+async function readBytes(file: File): Promise<ArrayBuffer> {
+  const ways = [
+    () => (typeof file.arrayBuffer === "function" ? file.arrayBuffer() : readWithReader(file)),
+    () => readWithReader(file),
+    () => readWithFetch(file),
+  ];
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    for (const way of ways) {
+      try {
+        const bytes = await way();
+        if (bytes.byteLength > 0) return bytes;
+        lastError = new Error("empty");
+      } catch (e) {
+        lastError = e;
+      }
+    }
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  }
+  throw lastError;
 }
 
 export function BackgroundRemover({ tool }: { tool: Tool }) {
@@ -383,7 +416,7 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
         {!image ? (
           <UploadArea
             onFiles={(files) => void upload(files)}
-            accept="image/png,image/jpeg,image/webp,.jpg,.jpeg,.png,.webp"
+            accept="image/*"
             hint="JPG, PNG or WebP · Up to 20 MB · Large photos are reduced to 4 megapixels"
             disabled={busy}
             title={busy ? "Opening image…" : "Add an image to remove its background"}
