@@ -6,6 +6,7 @@ interface ActionBarProps {
   onProcess: () => void;
   onReset: () => void;
   processLabel?: string;
+  resetLabel?: string;
   /** False until the tool has what it needs (for example, a file). */
   canProcess?: boolean;
   isProcessing?: boolean;
@@ -16,6 +17,7 @@ export function ActionBar({
   onProcess,
   onReset,
   processLabel = "Process",
+  resetLabel = "Reset",
   canProcess = true,
   isProcessing = false,
 }: ActionBarProps) {
@@ -33,7 +35,7 @@ export function ActionBar({
       </Button>
       <Button type="button" size="lg" variant="outline" onClick={onReset} disabled={isProcessing}>
         <RotateCcw aria-hidden="true" />
-        Reset
+        {resetLabel}
       </Button>
     </div>
   );

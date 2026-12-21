@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   ActionBar,
   DownloadButton,
@@ -13,18 +12,17 @@ import {
   UploadArea,
 } from "@/components/tools/workspace";
 import {
-  brush,
   detectColor,
   fitWithinLimit,
   MAX_BYTES,
   removeBackground,
-  sampleColor,
   sniffFormat,
   type Pixels,
   type RGB,
 } from "./engine";
 
-const hexColor = (color: RGB) => `#${color.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+/** Starting tolerance, chosen by the site owner. */
+const DEFAULT_TOLERANCE = 35;
 const checker = {
   backgroundColor: "var(--card)",
   backgroundImage:
@@ -80,11 +78,9 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
   const [image, setImage] = useState<Pixels | null>(null);
   const [name, setName] = useState("image");
   const [color, setColor] = useState<RGB>([255, 255, 255]);
-  const [tolerance, setTolerance] = useState(10);
+  const [tolerance, setTolerance] = useState(DEFAULT_TOLERANCE);
   const [softness, setSoftness] = useState(3);
   const [contiguous, setContiguous] = useState(true);
-  const [mode, setMode] = useState("erase");
-  const [size, setSize] = useState(30);
   const [before, setBefore] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -94,12 +90,9 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
   const originalCanvas = useRef<HTMLCanvasElement>(null);
   const resultCanvas = useRef<HTMLCanvasElement>(null);
   const pixels = useRef<Uint8ClampedArray | null>(null);
-  const previous = useRef<Uint8ClampedArray | null>(null);
-  const lastPoint = useRef<{ x: number; y: number } | null>(null);
   const generation = useRef(0);
   const exportGeneration = useRef(0);
   const url = useRef<string | undefined>(undefined);
-  const [canUndo, setCanUndo] = useState(false);
 
   useEffect(
     () => () => {
@@ -159,9 +152,6 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
     setImage(null);
     setHasResult(false);
     pixels.current = null;
-    previous.current = null;
-    lastPoint.current = null;
-    setCanUndo(false);
     setError("");
     setNotice("");
     setBefore(false);
@@ -259,8 +249,6 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
       const result = await removeBackground(image, color, tolerance, softness, contiguous);
       if (token !== generation.current) return;
       pixels.current = result;
-      previous.current = null;
-      setCanUndo(false);
       setHasResult(true);
       draw(result);
       exportPng();
@@ -277,53 +265,11 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [image]);
 
-  function point(event: PointerEvent<HTMLCanvasElement>) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return {
-      x: ((event.clientX - rect.left) * event.currentTarget.width) / rect.width,
-      y: ((event.clientY - rect.top) * event.currentTarget.height) / rect.height,
-    };
-  }
-  function stroke(event: PointerEvent<HTMLCanvasElement>) {
-    if (!image || !pixels.current || !lastPoint.current) return;
-    const next = point(event),
-      last = lastPoint.current;
-    const steps = Math.max(
-      1,
-      Math.ceil(Math.hypot(next.x - last.x, next.y - last.y) / Math.max(1, size / 4)),
-    );
-    for (let n = 0; n <= steps; n++)
-      brush(
-        image,
-        pixels.current,
-        last.x + ((next.x - last.x) * n) / steps,
-        last.y + ((next.y - last.y) * n) / steps,
-        size / 2,
-        mode === "restore",
-      );
-    lastPoint.current = next;
-    draw(pixels.current);
-  }
-  function finishStroke() {
-    if (!lastPoint.current) return;
-    lastPoint.current = null;
-    exportPng();
-  }
-  function undo() {
-    if (!previous.current) return;
-    pixels.current = previous.current;
-    previous.current = null;
-    setCanUndo(false);
-    draw(pixels.current);
-    clearExport();
-    exportPng();
-  }
-
   return (
     <div className="space-y-5">
       <div className="rounded-xl border bg-accent p-4 text-sm text-accent-foreground">
         Best for solid or near-solid backgrounds. This tool matches colors, not people or objects;
-        detailed scenes and hair may need manual touch-ups. Nothing leaves your device.
+        detailed scenes and hair may not come out cleanly. Nothing leaves your device.
       </div>
       {error && (
         <p
@@ -342,38 +288,12 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
         sidebar={
           <SettingsPanel>
             <fieldset disabled={!image || busy} className="space-y-5 disabled:opacity-50">
-              <label className="block space-y-2 text-sm font-medium">
-                Background color
-                <input
-                  type="color"
-                  aria-label="Background color"
-                  value={hexColor(color)}
-                  onChange={(e) =>
-                    setColor([
-                      parseInt(e.target.value.slice(1, 3), 16),
-                      parseInt(e.target.value.slice(3, 5), 16),
-                      parseInt(e.target.value.slice(5, 7), 16),
-                    ])
-                  }
-                  className="block h-10 w-full cursor-pointer rounded border bg-background"
-                />
-              </label>
-              <Button
-                variant="outline"
-                className="w-full"
-                onClick={() => image && setColor(detectColor(image))}
-              >
-                Detect from corners
-              </Button>
-              <p className="text-xs text-muted-foreground">
-                Or click / tap the original image to pick a color.
-              </p>
               <div className="space-y-3">
                 <p className="text-sm font-medium">Tolerance: {tolerance}%</p>
                 <Slider
                   aria-label="Tolerance"
                   value={[tolerance]}
-                  onValueChange={(v) => setTolerance(v[0] ?? 10)}
+                  onValueChange={(v) => setTolerance(v[0] ?? DEFAULT_TOLERANCE)}
                   max={100}
                   step={1}
                   disabled={!image || busy}
@@ -404,18 +324,10 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
                 everywhere.
               </p>
               <p className="text-xs text-muted-foreground">
-                Apply settings with Remove background. Applying again replaces brush edits.
+                The background color is detected from the corners of your image. Apply new
+                settings with Remove background.
               </p>
             </fieldset>
-            <div className="[&>div]:flex-col">
-              <ActionBar
-                onProcess={() => void process()}
-                onReset={reset}
-                processLabel="Remove background"
-                canProcess={!!image}
-                isProcessing={busy}
-              />
-            </div>
           </SettingsPanel>
         }
       >
@@ -440,17 +352,21 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
                 ref={originalCanvas}
                 width={image.width}
                 height={image.height}
-                aria-label="Original image: click to sample background color"
-                onPointerDown={(e) => {
-                  if (!busy) {
-                    const p = point(e);
-                    setColor(sampleColor(image, p.x, p.y));
-                  }
-                }}
-                className="mx-auto block h-auto max-h-96 max-w-full cursor-crosshair"
+                aria-label="Original image"
+                className="mx-auto block h-auto max-h-96 max-w-full"
               />
             </div>
           </section>
+        )}
+        {image && (
+          <ActionBar
+            onProcess={() => void process()}
+            onReset={reset}
+            processLabel="Remove background"
+            resetLabel="Remove another image's background"
+            canProcess={!!image}
+            isProcessing={busy}
+          />
         )}
         {/* Keep the result canvas mounted so processing and PNG export always have a target. */}
         {image && (
@@ -480,63 +396,12 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
                 ref={resultCanvas}
                 width={image.width}
                 height={image.height}
-                aria-label="Result image: draw to erase or restore"
-                className={`mx-auto block h-auto max-h-96 max-w-full ${hasResult && !busy && !before ? "touch-none cursor-crosshair" : "pointer-events-none"}`}
-                onPointerDown={(e) => {
-                  if (!hasResult || busy || before || !pixels.current) return;
-                  e.preventDefault();
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                  previous.current = new Uint8ClampedArray(pixels.current);
-                  setCanUndo(true);
-                  clearExport();
-                  lastPoint.current = point(e);
-                  stroke(e);
-                }}
-                onPointerMove={stroke}
-                onPointerUp={finishStroke}
-                onPointerCancel={finishStroke}
-                onLostPointerCapture={finishStroke}
+                aria-label="Result image"
+                className="pointer-events-none mx-auto block h-auto max-h-96 max-w-full"
               />
             </div>
             {hasResult && (
-              <div className="mt-4 space-y-4">
-                <fieldset disabled={busy || before} className="space-y-4 disabled:opacity-50">
-                  <ToggleGroup
-                    type="single"
-                    value={mode}
-                    onValueChange={(v) => {
-                      if (v) setMode(v);
-                    }}
-                    aria-label="Touch-up brush"
-                    className="justify-start"
-                  >
-                    <ToggleGroupItem value="erase" aria-label="Erase brush">
-                      Erase
-                    </ToggleGroupItem>
-                    <ToggleGroupItem value="restore" aria-label="Restore brush">
-                      Restore
-                    </ToggleGroupItem>
-                  </ToggleGroup>
-                  <div className="space-y-3">
-                    <p className="text-sm font-medium">Brush size: {size} px</p>
-                    <Slider
-                      aria-label="Brush size"
-                      value={[size]}
-                      onValueChange={(v) => setSize(v[0] ?? 30)}
-                      min={2}
-                      max={200}
-                      step={2}
-                      disabled={busy || before}
-                    />
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    Draw on the result with your mouse or finger. Brush size uses original image
-                    pixels.
-                  </p>
-                  <Button variant="outline" onClick={undo} disabled={!canUndo || busy || before}>
-                    Undo last stroke
-                  </Button>
-                </fieldset>
+              <div className="mt-4">
                 <DownloadButton
                   href={busy ? undefined : href}
                   fileName={`${name}-no-background.png`}

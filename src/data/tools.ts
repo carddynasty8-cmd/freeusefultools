@@ -88,20 +88,19 @@ export const TOOLS: Tool[] = [
     keywords: ["transparent", "cutout", "remove bg", "png"],
     steps: [
       "Upload a JPG, PNG, or WebP image with a plain background (up to 20 MB). Photos larger than 4 megapixels are reduced to fit.",
-      "Choose the background color, adjust tolerance and edge softness, then click Remove background.",
-      "Touch up the result with erase or restore, then download a transparent PNG.",
+      "The background is removed automatically. Adjust tolerance and edge softness, then click Remove background to apply.",
+      "Download your transparent PNG.",
     ],
     faq: [
       {
         question: "Does it work on busy backgrounds?",
         answer:
-          "This tool uses color matching, not AI or subject recognition. Solid or near-solid backgrounds work best. Use the touch-up brushes for areas color matching misses.",
+          "This tool uses color matching, not AI or subject recognition. Solid or near-solid backgrounds work best. Raise or lower the tolerance if too little or too much is removed.",
       },
     ],
     capabilities: [
       "Remove solid and near-solid backgrounds by colour",
       "Adjust tolerance and edge softness",
-      "Manual erase and restore brush for touch-ups",
       "Export as transparent PNG",
     ],
   }),
