@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 
 interface ActionBarProps {
   onProcess: () => void;
-  onReset: () => void;
+  /** Leave out to show only the main action. */
+  onReset?: () => void;
   processLabel?: string;
   resetLabel?: string;
   /** False until the tool has what it needs (for example, a file). */
@@ -33,10 +34,12 @@ export function ActionBar({
         {isProcessing ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
         {isProcessing ? "Working…" : processLabel}
       </Button>
-      <Button type="button" size="lg" variant="outline" onClick={onReset} disabled={isProcessing}>
-        <RotateCcw aria-hidden="true" />
-        {resetLabel}
-      </Button>
+      {onReset ? (
+        <Button type="button" size="lg" variant="outline" onClick={onReset} disabled={isProcessing}>
+          <RotateCcw aria-hidden="true" />
+          {resetLabel}
+        </Button>
+      ) : null}
     </div>
   );
 }

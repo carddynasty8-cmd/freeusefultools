@@ -361,9 +361,7 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
         {image && (
           <ActionBar
             onProcess={() => void process()}
-            onReset={reset}
             processLabel="Remove background"
-            resetLabel="Remove another image's background"
             canProcess={!!image}
             isProcessing={busy}
           />
@@ -400,15 +398,18 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
                 className="pointer-events-none mx-auto block h-auto max-h-96 max-w-full"
               />
             </div>
-            {hasResult && (
-              <div className="mt-4">
+            <div className="mt-4 flex flex-col gap-2">
+              {hasResult && (
                 <DownloadButton
                   href={busy ? undefined : href}
                   fileName={`${name}-no-background.png`}
                   label="Download PNG"
                 />
-              </div>
-            )}
+              )}
+              <Button type="button" size="lg" variant="outline" onClick={reset} disabled={busy}>
+                Remove another image's background
+              </Button>
+            </div>
           </section>
         )}
         {!image && (
