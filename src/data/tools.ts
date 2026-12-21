@@ -77,6 +77,7 @@ export const TOOLS: Tool[] = [
   // ───────────── Image Tools ─────────────
   defineTool({
     slug: "background-remover",
+    availability: "available",
     name: "Background Remover",
     description: "Remove plain or single-colour backgrounds and export a transparent PNG.",
     icon: Eraser,
@@ -85,6 +86,18 @@ export const TOOLS: Tool[] = [
     access: "freemium",
     premiumFeatures: ["High-resolution export", "Batch processing"],
     keywords: ["transparent", "cutout", "remove bg", "png"],
+    steps: [
+      "Upload a JPG, PNG, or WebP image with a plain background (up to 20 MB and 4 megapixels).",
+      "Choose the background color, adjust tolerance and edge softness, then click Remove background.",
+      "Touch up the result with erase or restore, then download a transparent PNG.",
+    ],
+    faq: [
+      {
+        question: "Does it work on busy backgrounds?",
+        answer:
+          "This tool uses color matching, not AI or subject recognition. Solid or near-solid backgrounds work best. Use the touch-up brushes for areas color matching misses.",
+      },
+    ],
     capabilities: [
       "Remove solid and near-solid backgrounds by colour",
       "Adjust tolerance and edge softness",

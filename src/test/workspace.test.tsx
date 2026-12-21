@@ -27,7 +27,12 @@ describe("shared tool workspace parts", () => {
     const onProcess = vi.fn();
     const onReset = vi.fn();
     const { rerender } = render(
-      <ActionBar onProcess={onProcess} onReset={onReset} processLabel="Compress" canProcess={false} />,
+      <ActionBar
+        onProcess={onProcess}
+        onReset={onReset}
+        processLabel="Compress"
+        canProcess={false}
+      />,
     );
     expect(screen.getByRole("button", { name: "Compress" })).toBeDisabled();
     rerender(<ActionBar onProcess={onProcess} onReset={onReset} processLabel="Compress" />);
@@ -67,8 +72,10 @@ describe("shared tool workspace parts", () => {
   });
 });
 
-describe("Stage 1 tools", () => {
-  it("has no working tool registered, so every tool page shows Coming Soon", () => {
-    expect(TOOLS.every((tool) => getToolImplementation(tool) === undefined)).toBe(true);
+describe("tool implementations", () => {
+  it("renders a working workspace only for the implemented tool", () => {
+    expect(
+      TOOLS.filter((tool) => getToolImplementation(tool) !== undefined).map((tool) => tool.slug),
+    ).toEqual(["background-remover"]);
   });
 });

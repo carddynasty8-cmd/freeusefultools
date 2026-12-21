@@ -62,8 +62,10 @@ describe("tool registry data", () => {
     );
   });
 
-  it("marks every tool as coming soon in Stage 1", () => {
-    expect(TOOLS.every((tool) => tool.availability === "coming-soon")).toBe(true);
+  it("only marks the implemented background remover as available", () => {
+    expect(
+      TOOLS.filter((tool) => tool.availability === "available").map((tool) => tool.slug),
+    ).toEqual(["background-remover"]);
   });
 });
 
