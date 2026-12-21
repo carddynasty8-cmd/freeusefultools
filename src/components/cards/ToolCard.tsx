@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import { AccessBadge, StatusBadge } from "@/components/common/AccessBadge";
+import { buttonVariants } from "@/components/ui/button";
 import type { Tool } from "@/types/tool";
 
 export function ToolCard({ tool }: { tool: Tool }) {
@@ -31,6 +32,10 @@ export function ToolCard({ tool }: { tool: Tool }) {
           <StatusBadge availability={tool.availability} />
         ) : null}
       </div>
+      <span className={buttonVariants({ className: "mt-4 w-full" , variant: tool.availability === "available" ? "default" : "outline" })}>
+        {tool.availability === "available" ? "Use tool" : "View details"}
+        <ArrowUpRight className="size-4" aria-hidden="true" />
+      </span>
     </Link>
   );
 }
