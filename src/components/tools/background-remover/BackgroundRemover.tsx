@@ -50,7 +50,8 @@ async function readWithFetch(file: File): Promise<ArrayBuffer> {
 
 /**
  * Reads a picked file fully into memory. Phones sometimes refuse one way of reading a
- * file but allow another, or need a moment to fetch it, so try each way, twice.
+ * file but allow another, or need a moment to fetch it, so try each way and keep
+ * retrying for a few seconds before giving up.
  */
 async function readBytes(file: File): Promise<ArrayBuffer> {
   const ways = [
@@ -58,8 +59,11 @@ async function readBytes(file: File): Promise<ArrayBuffer> {
     () => readWithReader(file),
     () => readWithFetch(file),
   ];
+  // Waits between rounds: about 8 seconds in total.
+  const waits = [300, 600, 1000, 1500, 2000, 2500];
   let lastError: unknown;
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt <= waits.length; attempt++) {
+    if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, waits[attempt - 1]));
     for (const way of ways) {
       try {
         const bytes = await way();
@@ -69,7 +73,6 @@ async function readBytes(file: File): Promise<ArrayBuffer> {
         lastError = e;
       }
     }
-    await new Promise((resolve) => setTimeout(resolve, 400));
   }
   throw lastError;
 }
