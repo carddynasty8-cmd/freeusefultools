@@ -1,0 +1,141 @@
+import { Star } from "lucide-react";
+import { describe, expect, it } from "vitest";
+
+import { CATEGORIES } from "@/data/categories";
+import { TOOLS } from "@/data/tools";
+import { createRegistry, getToolFaq, registry } from "@/lib/registry";
+import type { Tool } from "@/types/tool";
+
+describe("tool registry data", () => {
+  it("has 45 unique tools with unique slugs", () => {
+    expect(TOOLS).toHaveLength(45);
+    expect(new Set(TOOLS.map((tool) => tool.slug)).size).toBe(45);
+  });
+
+  it("only uses categories that exist", () => {
+    const slugs = new Set(CATEGORIES.map((category) => category.slug));
+    for (const tool of TOOLS) {
+      for (const category of registry.categoriesOf(tool)) expect(slugs.has(category)).toBe(true);
+    }
+  });
+
+  it("lists the specified number of tools in each of the five categories", () => {
+    expect(registry.getCategories().map((category) => category.slug)).toEqual([
+      "image-tools",
+      "design-tools",
+      "creator-tools",
+      "file-converters",
+      "utilities",
+    ]);
+    expect(registry.getCategoryCount("image-tools")).toBe(11);
+    expect(registry.getCategoryCount("design-tools")).toBe(9);
+    expect(registry.getCategoryCount("creator-tools")).toBe(8);
+    // 9 converters + SVG to PNG, which is shared with Design Tools
+    expect(registry.getCategoryCount("file-converters")).toBe(10);
+    expect(registry.getCategoryCount("utilities")).toBe(8);
+  });
+
+  it("shows SVG to PNG once, in both Design Tools and File Converters", () => {
+    const inDesign = registry.getToolsByCategory("design-tools").map((tool) => tool.slug);
+    const inConverters = registry.getToolsByCategory("file-converters").map((tool) => tool.slug);
+    expect(inDesign).toContain("svg-to-png");
+    expect(inConverters).toContain("svg-to-png");
+  });
+
+  it("puts the eight specified tools on the homepage by popularity rank", () => {
+    expect(
+      registry
+        .getPopularTools()
+        .map((tool) => tool.name)
+        .sort(),
+    ).toEqual(
+      [
+        "Background Remover",
+        "Image Compressor",
+        "Image Resizer",
+        "Image Converter",
+        "Color Palette Generator",
+        "QR Code Generator",
+        "Pattern Generator",
+        "Sticker Sheet Maker",
+      ].sort(),
+    );
+  });
+
+  it("marks every tool as coming soon in Stage 1", () => {
+    expect(TOOLS.every((tool) => tool.availability === "coming-soon")).toBe(true);
+  });
+});
+
+describe("search", () => {
+  it("finds tools by name, description and category", () => {
+    expect(registry.searchTools("qr")[0]?.slug).toBe("qr-code-generator");
+    expect(registry.searchTools("transparent").map((tool) => tool.slug)).toContain(
+      "background-remover",
+    );
+    expect(registry.searchTools("utilities")).toHaveLength(8);
+  });
+
+  it("returns nothing for an empty or unmatched query", () => {
+    expect(registry.searchTools("  ")).toEqual([]);
+    expect(registry.searchTools("zzzzqqq")).toEqual([]);
+  });
+});
+
+describe("adding a tool", () => {
+  const newTool: Tool = {
+    slug: "meme-maker",
+    name: "Meme Maker",
+    description: "Add captions to pictures.",
+    icon: Star,
+    category: "creator-tools",
+    extraCategories: [],
+    popularity: 1000,
+    availability: "available",
+    access: "freemium",
+    premiumFeatures: ["High-resolution export"],
+    keywords: ["caption"],
+    capabilities: ["Add text"],
+    acceptsFiles: true,
+  };
+  const extended = createRegistry([...TOOLS, newTool], CATEGORIES);
+
+  it("appears everywhere from the single registry entry", () => {
+    expect(extended.getToolCount()).toBe(46);
+    expect(extended.getAllTools().map((tool) => tool.slug)).toContain("meme-maker");
+    expect(extended.getTool("meme-maker")?.name).toBe("Meme Maker");
+    expect(extended.getCategoryCount("creator-tools")).toBe(9);
+    expect(extended.getToolsByCategory("creator-tools").map((tool) => tool.slug)).toContain(
+      "meme-maker",
+    );
+    expect(extended.searchTools("meme")[0]?.slug).toBe("meme-maker");
+    expect(extended.getPopularTools()[0]?.slug).toBe("meme-maker");
+    expect(extended.getRelatedTools("pattern-generator", 10).map((tool) => tool.slug)).toContain(
+      "meme-maker",
+    );
+    expect(extended.getSitemapPaths()).toContain("/tools/meme-maker");
+  });
+
+  it("can be available to everyone while some features need Premium", () => {
+    const tool = extended.getTool("meme-maker");
+    expect(tool?.availability).toBe("available");
+    expect(tool?.access).toBe("freemium");
+    expect(tool?.premiumFeatures).toEqual(["High-resolution export"]);
+    expect(getToolFaq(newTool)[0]?.answer).toContain("core tool is free");
+  });
+});
+
+describe("related tools and sitemap", () => {
+  it("never relates a tool to itself and prefers its own category", () => {
+    const related = registry.getRelatedTools("image-resizer");
+    expect(related).toHaveLength(4);
+    expect(related.map((tool) => tool.slug)).not.toContain("image-resizer");
+    expect(related.every((tool) => tool.category === "image-tools")).toBe(true);
+  });
+
+  it("lists every public page and never the admin area", () => {
+    const paths = registry.getSitemapPaths();
+    expect(paths).toHaveLength(7 + 5 + 45);
+    expect(paths.some((path) => path.startsWith("/admin"))).toBe(false);
+  });
+});

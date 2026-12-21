@@ -1,0 +1,36 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+
+import { AccessBadge, StatusBadge } from "@/components/common/AccessBadge";
+import type { Tool } from "@/types/tool";
+
+export function ToolCard({ tool }: { tool: Tool }) {
+  const Icon = tool.icon;
+  return (
+    <Link
+      to="/tools/$slug"
+      params={{ slug: tool.slug }}
+      className="group flex h-full flex-col rounded-2xl border bg-card p-5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-card-hover focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+          <Icon className="size-5" aria-hidden="true" />
+        </span>
+        <ArrowUpRight
+          className="size-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100"
+          aria-hidden="true"
+        />
+      </div>
+      <h3 className="mt-4 text-base font-semibold text-foreground">{tool.name}</h3>
+      <p className="mt-1 flex-1 text-sm leading-relaxed text-muted-foreground">
+        {tool.description}
+      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-1.5">
+        <AccessBadge access={tool.access} />
+        {tool.availability === "coming-soon" ? (
+          <StatusBadge availability={tool.availability} />
+        ) : null}
+      </div>
+    </Link>
+  );
+}

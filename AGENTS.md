@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- **Standalone frontend.** No Lovable Cloud, Supabase, database, auth, storage, payments or paid API. No AI models or AI services, ever. Why: owner's strict constraint; must stay portable to GitHub and Vercel.
+- **Portability.** App code uses only standard open-source packages; no Lovable-specific runtime imports in `src/components`, `src/data`, `src/lib/registry.ts` or routes. Why: future Vercel deployment.
+- **Registry is the only source of tools.** `src/data/tools.ts` and `src/data/categories.ts`, read through `src/lib/registry.ts`. Never hard-code a tool list, count or tool URL elsewhere. Why: adding a tool must be a one-entry change.
+- **Availability and access are separate fields** on a tool (`availability`, `access`, `premiumFeatures`). Why: a tool can be available while some features are Premium.
+- **Working tools** are composed from `src/components/tools/workspace/*` and registered in `src/components/tools/implementations.ts`; unregistered tools render `ComingSoonPanel`. Never render non-working controls. Why: no fake interfaces.
+- **Branding** lives in `src/config/brand.ts` and the tokens in `src/styles.css`; components use semantic tokens only. Light theme only.
+- **Page metadata** goes through `seo()` in `src/lib/seo.ts`.
+- **`/admin` is unprotected.** Unlinked and noindex is not security: no sensitive data or working management actions there until auth exists. `__root.tsx` skips the site header and footer for `/admin`.
