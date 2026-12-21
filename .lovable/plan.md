@@ -113,6 +113,12 @@ Brand name and logo, the $7.99 price, the text of About, Privacy Policy and Term
 - No AI of any kind, now or in tool implementations: no AI models, third-party AI APIs or AI-powered services. Recorded as a standing project rule.
 - Later stages plug in without restructuring: a tool's implementation is registered against its slug and rendered into the workspace slot; premium gating and admin protection attach to the existing status and route boundaries.
 
+## Strict rules for this stage
+
+- Lovable Cloud is never enabled, initialized or used. No Supabase or any other hosted backend, database, sign-in, storage or paid API service is connected.
+- The result is a standalone frontend project: source code in your GitHub repository, no dependency on Lovable hosting or cloud services, no AI functionality or AI APIs, no paid external services, no backend requirement, and a structure suitable for Vercel later.
+- No individual tool is built.
+
 ## Not in this stage
 
 Sign-in, user accounts, database, payments, AI, backend services, file uploads, any working individual tool, dark theme, Vercel deployment setup. Lovable Cloud is not enabled and the app calls no paid service.
