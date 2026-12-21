@@ -1,0 +1,105 @@
+# Toolbox — Stage 1 plan (visual and navigational foundation)
+
+## Goal
+
+A polished, frontend-only tools platform: homepage, navigation, five categories, a searchable All Tools directory, one central tool registry, one reusable tool page with a Coming Soon state, a pricing page and an admin dashboard interface. No sign-in, database, payments, AI, backend services or image processing in this stage.
+
+## Three points to confirm
+
+1. **Framework.** The specification asks for Vite + React Router. A web app in this project is built on TanStack Start (React, TypeScript, Vite and Tailwind, with TanStack Router in place of React Router). Everything else in the specification is unaffected: same clean URLs, same folder idea, and it gives each page its own title and description for search engines, which a plain React Router app does not do well. The code can be connected to GitHub. Deploying to Vercel instead of Lovable's own publishing is possible later but needs extra setup that is not part of this stage.
+2. **Admin dashboard privacy.** With no sign-in in this stage, the admin area cannot be truly private. Proposal: it lives at `/admin`, is not linked from anywhere on the public site, is hidden from search engines, contains only sample layout (no real data, no working actions), and shows a clear notice that access control arrives with the backend stage. It must be locked behind sign-in before the site holds any real data.
+3. **Navigation.** The specification's menu lists four categories but the platform has five. Proposal: show all five (Creator Tools included), generated from the category list so the menu never falls out of step.
+
+## Pages and URLs
+
+```text
+/                      Homepage
+/tools                 All Tools directory (search, category filter, sort)
+/category/$slug        Category page (image-tools, design-tools, creator-tools,
+                       file-converters, utilities)
+/tools/$slug           Tool page (one template for all 45 tools)
+/pricing               Pricing (Free, Premium at $7.99/month placeholder)
+/about  /contact  /privacy  /terms     Simple footer pages
+/admin                 Admin overview
+/admin/tools  /admin/categories  /admin/users
+/admin/subscriptions  /admin/analytics  /admin/settings
+(not found)            Friendly 404 with search and link to All Tools
+```
+
+## Architecture
+
+```text
+data/categories.ts ──┐
+data/tools.ts ───────┼─> lib/registry.ts (lookups, counts, related, search)
+types/tool.ts ───────┘            │
+                                  ▼
+   Navigation · Homepage · Directory · Category pages · Tool pages
+   Search dialog · Footer · Admin tables · Sitemap
+```
+
+Everything on screen reads from the registry. Adding a tool later means adding one entry; it then appears in the directory, its category, search, related tools, counts and the sitemap with no other change.
+
+Each tool entry holds: slug, name, short description, icon, primary category, optional extra categories, free or premium, popularity rank, status (coming soon or available), search keywords, how-to steps, FAQ, and whether it accepts file uploads.
+
+"SVG to PNG" is listed under both Design Tools and File Converters. It will be one tool with one page, shown in both categories: 45 unique tools, 46 listings.
+
+## Shared components
+
+- **Layout:** site header (desktop menu, mobile menu, search button), footer, page container, breadcrumbs, admin shell with its own sidebar.
+- **Cards:** tool card (icon, name, description, Free/Premium badge, Coming Soon tag), category card (description and live tool count), feature card, pricing card.
+- **Directory:** search field, category filter, sort control (A–Z or popularity), responsive grid, empty state.
+- **Search:** one global search dialog opened from the header and from the homepage search bar, keyboard friendly, matching name, description, keywords and category.
+- **Tool page:** header (breadcrumb, title, description, badges), workspace slot, how-to steps, FAQ, related tools.
+- **Common:** section heading, badge, empty state, error state, loading skeleton.
+
+## Tool page and Coming Soon
+
+One template serves every tool. The workspace area is a slot: in this stage it shows a clean Coming Soon panel (what the tool will do, a link to related tools and back to the directory) for all 45 tools, since none is implemented. No upload areas, settings or buttons that look functional but do nothing.
+
+The upload area, settings panel, result preview, and download/reset controls from the specification are deferred to the stage that builds the first real tool, where they can be built once against a working example and then reused. This avoids paying to build and maintain unused parts now. The template and the registry's status field are ready for them.
+
+## Design direction
+
+White background, light-gray surfaces, charcoal text, a single indigo-violet accent, rounded cards with fine borders, restrained hover transitions, no gradients or decorative graphics. Light theme only. A simple wordmark and icon for the temporary "Toolbox" name. All colors and type defined once as theme tokens so a rebrand is a single-file change.
+
+## Pricing and admin content
+
+- Pricing: two plans with the specified feature lists and the $7.99/month placeholder. "Free" button goes to All Tools. "Premium" is shown as not yet available (no fake checkout). A clear line that basic tools stay free.
+- Admin: seven sections with navigation. Manage Tools and Manage Categories show real, read-only tables from the registry. Users, Subscriptions, Analytics and Settings show their intended layout with a "Requires backend — coming in a later stage" notice instead of invented figures.
+
+## Search engines
+
+Unique title, description and social sharing details for every page, including each tool and category page generated from the registry; semantic headings; a sitemap and robots file built from the registry; admin pages excluded.
+
+## Implementation steps
+
+1. Create the web app and set the theme (colors, type, radius, light-only).
+2. Types, category list, the full 45-tool registry and registry helpers, with a small test that checks unique slugs, valid categories and correct category counts.
+3. Site shell: header, mobile menu, footer, breadcrumbs, 404 and error screens.
+4. Shared cards and common pieces.
+5. Global search dialog.
+6. Homepage: hero with search, popular tools (the eight specified), categories, why Toolbox.
+7. All Tools directory and category pages.
+8. Tool page template with Coming Soon panel, how-to, FAQ and related tools.
+9. Pricing page and the four footer pages.
+10. Admin shell and seven sections.
+11. Page titles, descriptions, sharing details, sitemap and robots.
+12. Check every link, the mobile menu, search and keyboard use in the running app on desktop and phone sizes.
+
+## Placeholder content to replace later
+
+Brand name and logo, the $7.99 price, the text of About, Privacy Policy and Terms of Service, the contact email address, and per-tool how-to and FAQ text (written generically per tool until each tool is real).
+
+## Technical details
+
+- Stack: TanStack Start, React, TypeScript, Vite, Tailwind, Lucide icons, shadcn-style UI primitives. No extra runtime dependencies beyond these.
+- Folders: `src/routes` (file-based routes), `src/components/{layout,navigation,cards,tools,search,admin,common}`, `src/data/{tools,categories}.ts`, `src/lib/registry.ts`, `src/types/tool.ts`, `src/hooks`.
+- Directory filter, sort and query are kept in URL search params so filtered views are shareable.
+- Tool and category routes resolve the slug through the registry and return a proper not-found for unknown slugs.
+- Icons are referenced in the registry as Lucide components; route paths are derived from slugs, never stored twice.
+- Per-route `head()` supplies title, description and Open Graph tags; `/admin` routes set `noindex`.
+- Later stages plug in without restructuring: a tool's implementation is registered against its slug and rendered into the workspace slot; premium gating and admin protection attach to the existing status and route boundaries.
+
+## Not in this stage
+
+Sign-in, user accounts, database, payments, AI, backend services, file uploads, any working tool, dark theme, Vercel deployment setup.
