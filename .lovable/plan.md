@@ -39,7 +39,12 @@ types/tool.ts ───────┘            │
 
 Everything on screen reads from the registry. Adding a tool later means adding one entry; it then appears automatically in the directory, its category pages, search, related tools, tool counts, the admin tables and the sitemap with no other change. Nothing anywhere else lists tools by hand or stores a count; the homepage's popular tools are chosen by popularity rank, and related tools are worked out from shared categories. A test confirms a newly added entry shows up in all of these places.
 
-Each tool entry holds: slug, name, short description, icon, primary category, optional extra categories, free or premium, popularity rank, status (coming soon or available), search keywords, how-to steps, FAQ, and whether it accepts file uploads.
+Each tool entry holds: slug, name, short description, icon, primary category, optional extra categories, popularity rank, search keywords, how-to steps, FAQ, whether it accepts file uploads, and two separate settings:
+
+- **Availability:** coming soon or available. Says whether the tool can be used at all.
+- **Access:** free, premium, or free with premium features, plus an optional list of the individual features that need Premium. This lets a tool be available to everyone while, for example, batch processing or high-resolution export is Premium in a later stage.
+
+The homepage's eight popular tools are simply the eight highest popularity ranks in the registry; changing a rank changes the homepage, with no separate list to maintain. The initial ranks put the eight tools named in the specification on top.
 
 "SVG to PNG" is listed under both Design Tools and File Converters. It will be one tool with one page, shown in both categories: 45 unique tools, 46 listings.
 
@@ -58,7 +63,7 @@ One template serves every tool. The workspace area is a slot: in this stage it s
 
 Each Coming Soon page is a finished product page in its own right: the tool's icon, name and a clear "In development" status, a short description of what it will do, a list of planned capabilities specific to that tool, its Free or Premium label, how it will work in three steps, common questions, related tools, and links onward to the category and All Tools. It should read as an intentional preview of the tool, never as a blank or broken page.
 
-The upload area, settings panel, result preview, and download/reset controls from the specification are deferred to the stage that builds the first real tool, where they can be built once against a working example and then reused. This avoids paying to build and maintain unused parts now. The template and the registry's status field are ready for them.
+The tool workspace is built now as a set of reusable parts that every future tool shares: workspace frame, upload area (drag and drop plus Browse Files), settings panel, action bar (process and reset), result preview and download control. Each is a self-contained, accessible, mobile-ready piece with no tool-specific logic inside. In this stage they are not shown on any public page, because every tool is Coming Soon and showing them would be a fake interface; they are exercised by tests instead. A later stage builds a tool by composing these parts and registering it against its slug. No individual tool is implemented in this stage.
 
 ## Design direction
 
@@ -69,7 +74,8 @@ Mobile comes first on every screen. The header collapses to a menu drawer; searc
 ## Pricing and admin content
 
 - Pricing: two plans with the specified feature lists and the $7.99/month placeholder. "Free" button goes to All Tools. "Premium" is shown as not yet available (no fake checkout). A clear line that basic tools stay free.
-- Admin: seven sections with navigation. Not linked from the header, footer, search or sitemap, and marked as hidden from search engines. No login screen or password prompt of any kind, and nothing sensitive: no real data, no working actions. Manage Tools and Manage Categories show real, read-only tables from the registry. Users, Subscriptions, Analytics and Settings show their intended layout with a "Requires backend — coming in a later stage" notice instead of invented figures.
+- Privacy Policy and Terms of Service: placeholder text under a prominent "Draft — not yet a final policy" notice at the top of each page, to be replaced with proper policies before launch.
+- Admin: seven sections with navigation. Hiding the address and excluding it from search engines is not security, so until sign-in exists the area holds only what is already public (the tool and category lists) and layout previews. Not linked from the header, footer, search or sitemap, and marked as hidden from search engines. No login screen or password prompt of any kind, and nothing sensitive: no real data, no working actions. Manage Tools and Manage Categories show real, read-only tables from the registry. Users, Subscriptions, Analytics and Settings show their intended layout with a "Requires backend — coming in a later stage" notice instead of invented figures.
 
 ## Search engines
 
@@ -102,8 +108,11 @@ Brand name and logo, the $7.99 price, the text of About, Privacy Policy and Term
 - Tool and category routes resolve the slug through the registry and return a proper not-found for unknown slugs.
 - Icons are referenced in the registry as Lucide components; route paths are derived from slugs, never stored twice.
 - Per-route `head()` supplies title, description and Open Graph tags; `/admin` routes set `noindex`.
+- Workspace parts live in `src/components/tools/workspace/` and take their content and callbacks as props; a slug-to-implementation map (empty in this stage) decides whether the tool page renders a workspace or the Coming Soon panel.
+- Registry types: `availability: "coming-soon" | "available"`, `access: "free" | "premium" | "freemium"`, `premiumFeatures?: string[]`.
+- No AI of any kind, now or in tool implementations: no AI models, third-party AI APIs or AI-powered services. Recorded as a standing project rule.
 - Later stages plug in without restructuring: a tool's implementation is registered against its slug and rendered into the workspace slot; premium gating and admin protection attach to the existing status and route boundaries.
 
 ## Not in this stage
 
-Sign-in, user accounts, database, payments, AI, backend services, file uploads, any working tool, dark theme, Vercel deployment setup.
+Sign-in, user accounts, database, payments, AI, backend services, file uploads, any working individual tool, dark theme, Vercel deployment setup. Lovable Cloud is not enabled and the app calls no paid service.
