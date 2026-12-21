@@ -271,6 +271,12 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
       if (token === generation.current) setBusy(false);
     }
   }
+  // Remove the background as soon as a photo opens, so the result is never left empty.
+  useEffect(() => {
+    if (image) void process();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [image]);
+
   function point(event: PointerEvent<HTMLCanvasElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
     return {
@@ -466,8 +472,8 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
               {busy
                 ? "Working…"
                 : hasResult
-                  ? "Background removed. Touch up below or download your PNG."
-                  : "Choose your settings, then remove the background."}
+                  ? "Background removed. If too little or too much was removed, change Tolerance in the settings and press Remove background again."
+                  : "Preparing your result…"}
             </p>
             <div className="relative mt-4 overflow-hidden rounded-xl p-3" style={checker}>
               <canvas
