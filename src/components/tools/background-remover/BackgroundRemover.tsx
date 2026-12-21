@@ -15,10 +15,11 @@ import {
 import {
   brush,
   detectColor,
+  fitWithinLimit,
   MAX_BYTES,
   removeBackground,
   sampleColor,
-  validateImage,
+  sniffFormat,
   type Pixels,
   type RGB,
 } from "./engine";
@@ -43,6 +44,7 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
   const [before, setBefore] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [href, setHref] = useState<string>();
   const [hasResult, setHasResult] = useState(false);
   const originalCanvas = useRef<HTMLCanvasElement>(null);
@@ -117,6 +119,7 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
     lastPoint.current = null;
     setCanUndo(false);
     setError("");
+    setNotice("");
     setBefore(false);
     setBusy(false);
   }
@@ -125,41 +128,71 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
     if (!file) return;
     reset();
     const token = generation.current;
-    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
-      setError("Choose a JPG, PNG, or WebP image.");
-      return;
-    }
     if (file.size > MAX_BYTES) {
       setError("Choose an image smaller than 20 MB.");
       return;
     }
     setBusy(true);
-    const source = URL.createObjectURL(file);
+    let failure = "This image could not be opened. Try a different JPG, PNG, or WebP.";
+    let source: string | undefined;
     try {
-      const loaded = new Image();
-      loaded.src = source;
-      await loaded.decode();
-      validateImage(loaded.naturalWidth, loaded.naturalHeight);
+      // Trust the file's contents, not its name or reported type: phones often get those wrong.
+      const format = sniffFormat(new Uint8Array(await file.slice(0, 16).arrayBuffer()));
+      if (format === "heic") {
+        failure =
+          "This is an HEIC photo, which browsers cannot open. Save or share it as a JPG first, then try again.";
+        throw new Error("heic");
+      }
+      if (format === "unknown") {
+        failure = "Choose a JPG, PNG, or WebP image.";
+        throw new Error("unsupported");
+      }
+      let picture: ImageBitmap | HTMLImageElement;
+      let width: number;
+      let height: number;
+      try {
+        const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+        picture = bitmap;
+        width = bitmap.width;
+        height = bitmap.height;
+      } catch {
+        // Older browsers: fall back to a plain image element.
+        const objectUrl = URL.createObjectURL(file);
+        source = objectUrl;
+        const element = new Image();
+        await new Promise<void>((resolve, reject) => {
+          element.onload = () => resolve();
+          element.onerror = () => reject(new Error("decode"));
+          element.src = objectUrl;
+        });
+        picture = element;
+        width = element.naturalWidth;
+        height = element.naturalHeight;
+      }
+      if (width < 1 || height < 1) throw new Error("empty");
+      const fitted = fitWithinLimit(width, height);
       const canvas = document.createElement("canvas");
-      canvas.width = loaded.naturalWidth;
-      canvas.height = loaded.naturalHeight;
+      canvas.width = fitted.width;
+      canvas.height = fitted.height;
       const context = canvas.getContext("2d");
-      if (!context) throw new Error("Your browser does not support image editing.");
-      context.drawImage(loaded, 0, 0);
+      if (!context) throw new Error("no canvas");
+      context.imageSmoothingQuality = "high";
+      context.drawImage(picture, 0, 0, fitted.width, fitted.height);
+      if ("close" in picture) picture.close();
       const data = context.getImageData(0, 0, canvas.width, canvas.height);
       if (token !== generation.current) return;
       setImage(data);
       setColor(detectColor(data));
       setName(file.name.replace(/\.[^.]+$/, ""));
-    } catch (e) {
-      if (token === generation.current)
-        setError(
-          e instanceof Error && e.message.includes("megapixels")
-            ? e.message
-            : "This image could not be opened. Try a different JPG, PNG, or WebP.",
+      if (fitted.width !== width)
+        setNotice(
+          `This photo was ${width} × ${height} px. It was reduced to ${fitted.width} × ${fitted.height} px so it runs smoothly in your browser.`,
         );
+    } catch (e) {
+      console.error("Background Remover could not open the image", e);
+      if (token === generation.current) setError(failure);
     } finally {
-      URL.revokeObjectURL(source);
+      if (source) URL.revokeObjectURL(source);
       if (token === generation.current) setBusy(false);
     }
   }
@@ -240,6 +273,11 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
           className="rounded-xl border border-destructive p-4 text-sm text-destructive"
         >
           {error}
+        </p>
+      )}
+      {notice && (
+        <p role="status" className="rounded-xl border bg-muted p-4 text-sm text-muted-foreground">
+          {notice}
         </p>
       )}
       <ToolWorkspace
@@ -326,8 +364,8 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
         {!image ? (
           <UploadArea
             onFiles={(files) => void upload(files)}
-            accept="image/png,image/jpeg,image/webp"
-            hint="JPG, PNG or WebP · Up to 20 MB and 4 megapixels"
+            accept="image/png,image/jpeg,image/webp,.jpg,.jpeg,.png,.webp"
+            hint="JPG, PNG or WebP · Up to 20 MB · Large photos are reduced to 4 megapixels"
             disabled={busy}
             title={busy ? "Opening image…" : "Add an image to remove its background"}
           />

@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   brush,
   detectColor,
+  fitWithinLimit,
   removeBackground,
   sampleColor,
+  sniffFormat,
   validateImage,
   type Pixels,
 } from "@/components/tools/background-remover/engine";
@@ -68,8 +70,24 @@ describe("browser background removal", () => {
     expect(output[7]).toBe(255);
     expect(output[3]).toBe(0);
   });
-  it("rejects oversized images without silently reducing resolution", () => {
-    expect(() => validateImage(2000, 2000)).not.toThrow();
-    expect(() => validateImage(3000, 2000)).toThrow("4 megapixels");
+  it("reduces photos over 4 megapixels to fit, keeping proportions, and never enlarges", () => {
+    expect(fitWithinLimit(2000, 2000)).toEqual({ width: 2000, height: 2000 });
+    const fitted = fitWithinLimit(4000, 3000);
+    expect(fitted.width * fitted.height).toBeLessThanOrEqual(4_000_000);
+    expect(fitted.width / fitted.height).toBeCloseTo(4 / 3, 2);
+    expect(fitted.width).toBeGreaterThan(2300);
+    expect(() => validateImage(fitted.width, fitted.height)).not.toThrow();
+  });
+  it("recognises image formats from file contents, not names", () => {
+    const bytes = (...values: (number | string)[]) =>
+      new Uint8Array(
+        values.flatMap((v) => (typeof v === "string" ? [...v].map((c) => c.charCodeAt(0)) : [v])),
+      );
+    expect(sniffFormat(bytes(0xff, 0xd8, 0xff, 0xe0))).toBe("jpeg");
+    expect(sniffFormat(bytes(0x89, "PNG", 0x0d, 0x0a))).toBe("png");
+    expect(sniffFormat(bytes("RIFF", 0, 0, 0, 0, "WEBP"))).toBe("webp");
+    expect(sniffFormat(bytes(0, 0, 0, 0x18, "ftypheic"))).toBe("heic");
+    expect(sniffFormat(bytes("GIF89a"))).toBe("unknown");
+    expect(sniffFormat(bytes())).toBe("unknown");
   });
 });

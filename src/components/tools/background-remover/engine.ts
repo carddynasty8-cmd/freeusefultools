@@ -9,10 +9,30 @@ export const MAX_BYTES = 20 * 1024 * 1024;
 
 export function validateImage(width: number, height: number): void {
   if (width < 1 || height < 1 || width * height > MAX_PIXELS) {
-    throw new Error(
-      "Choose an image up to 4 megapixels. Resize larger images first; your image will not be downscaled automatically.",
-    );
+    throw new Error("This image is too large to process.");
   }
+}
+
+/** Largest size with the same proportions that fits the pixel limit; never enlarges. */
+export function fitWithinLimit(width: number, height: number): { width: number; height: number } {
+  if (width * height <= MAX_PIXELS) return { width, height };
+  const scale = Math.sqrt(MAX_PIXELS / (width * height));
+  return {
+    width: Math.max(1, Math.floor(width * scale)),
+    height: Math.max(1, Math.floor(height * scale)),
+  };
+}
+
+export type ImageFormat = "jpeg" | "png" | "webp" | "heic" | "unknown";
+
+/** Reads the real format from a file's first bytes; names and reported types can be wrong. */
+export function sniffFormat(bytes: Uint8Array): ImageFormat {
+  const text = (from: number, to: number) => String.fromCharCode(...bytes.slice(from, to));
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "jpeg";
+  if (bytes[0] === 0x89 && text(1, 4) === "PNG") return "png";
+  if (text(0, 4) === "RIFF" && text(8, 12) === "WEBP") return "webp";
+  if (text(4, 8) === "ftyp" && /^(hei[cxms]|hev[cmx]|mif1|msf1)$/.test(text(8, 12))) return "heic";
+  return "unknown";
 }
 
 export function sampleColor(image: Pixels, x: number, y: number): RGB {
