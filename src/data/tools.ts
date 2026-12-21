@@ -88,7 +88,7 @@ export const TOOLS: Tool[] = [
     keywords: ["transparent", "cutout", "remove bg", "png"],
     steps: [
       "Upload a JPG, PNG, or WebP image with a plain background (up to 20 MB). Photos larger than 4 megapixels are reduced to fit.",
-      "The background is removed automatically. Adjust tolerance and edge softness, then click Remove background to apply.",
+      "The background is removed automatically. Adjust tolerance and edge softness and the result updates by itself.",
       "Download your transparent PNG.",
     ],
     faq: [

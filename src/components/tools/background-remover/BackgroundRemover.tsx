@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import {
-  ActionBar,
   DownloadButton,
   ResultPreview,
   SettingsPanel,
@@ -95,6 +94,7 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
   const pixels = useRef<Uint8ClampedArray | null>(null);
   const generation = useRef(0);
   const exportGeneration = useRef(0);
+  const run = useRef(0);
   const url = useRef<string | undefined>(undefined);
 
   useEffect(
@@ -244,29 +244,34 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
   async function process() {
     if (!image) return;
     const token = generation.current;
+    // Only the newest run may show its result: settings can change while one is working.
+    const current = ++run.current;
+    const latest = () => token === generation.current && current === run.current;
     setBusy(true);
     setError("");
     clearExport();
     setBefore(false);
     try {
       const result = await removeBackground(image, color, tolerance, softness, contiguous);
-      if (token !== generation.current) return;
+      if (!latest()) return;
       pixels.current = result;
       setHasResult(true);
       draw(result);
       exportPng();
     } catch {
-      if (token === generation.current)
-        setError("We could not process this image. Try a smaller image.");
+      if (latest()) setError("We could not process this image. Try a smaller image.");
     } finally {
-      if (token === generation.current) setBusy(false);
+      if (latest()) setBusy(false);
     }
   }
-  // Remove the background as soon as a photo opens, so the result is never left empty.
+  // Remove the background as soon as a photo opens and again whenever a setting changes,
+  // so there is no button to press. The short wait keeps a slider drag to one run.
   useEffect(() => {
-    if (image) void process();
+    if (!image) return;
+    const timer = setTimeout(() => void process(), pixels.current ? 250 : 0);
+    return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [image]);
+  }, [image, tolerance, softness, contiguous]);
 
   return (
     <div className="space-y-5">
@@ -290,7 +295,7 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
       <ToolWorkspace
         sidebar={
           <SettingsPanel>
-            <fieldset disabled={!image || busy} className="space-y-5 disabled:opacity-50">
+            <fieldset disabled={!image} className="space-y-5 disabled:opacity-50">
               <div className="space-y-3">
                 <p className="text-sm font-medium">Tolerance: {tolerance}%</p>
                 <Slider
@@ -299,7 +304,7 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
                   onValueChange={(v) => setTolerance(v[0] ?? DEFAULT_TOLERANCE)}
                   max={100}
                   step={1}
-                  disabled={!image || busy}
+                  disabled={!image}
                 />
               </div>
               <div className="space-y-3">
@@ -310,7 +315,7 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
                   onValueChange={(v) => setSoftness(v[0] ?? 3)}
                   max={30}
                   step={1}
-                  disabled={!image || busy}
+                  disabled={!image}
                 />
               </div>
               <label className="flex items-center justify-between gap-3 text-sm font-medium">
@@ -319,7 +324,7 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
                   aria-label="Connected to edges only"
                   checked={contiguous}
                   onCheckedChange={setContiguous}
-                  disabled={!image || busy}
+                  disabled={!image}
                 />
               </label>
               <p className="text-xs text-muted-foreground">
@@ -327,8 +332,8 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
                 everywhere.
               </p>
               <p className="text-xs text-muted-foreground">
-                The background color is detected from the corners of your image. Apply new
-                settings with Remove background.
+                The background color is detected from the corners of your image. The result
+                updates by itself when you change a setting.
               </p>
             </fieldset>
           </SettingsPanel>
@@ -361,14 +366,6 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
             </div>
           </section>
         )}
-        {image && (
-          <ActionBar
-            onProcess={() => void process()}
-            processLabel="Remove background"
-            canProcess={!!image}
-            isProcessing={busy}
-          />
-        )}
         {/* Keep the result canvas mounted so processing and PNG export always have a target. */}
         {image && (
           <section aria-label="Result" className="rounded-2xl border bg-card p-5">
@@ -389,7 +386,7 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
               {busy
                 ? "Working…"
                 : hasResult
-                  ? "Background removed. If too little or too much was removed, change Tolerance in the settings and press Remove background again."
+                  ? "Background removed. If too little or too much was removed, change Tolerance in the settings and the result updates by itself."
                   : "Preparing your result…"}
             </p>
             <div className="relative mt-4 overflow-hidden rounded-xl p-3" style={checker}>
