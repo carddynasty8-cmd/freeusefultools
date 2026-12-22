@@ -473,6 +473,7 @@ export const TOOLS: Tool[] = [
   defineTool({
     slug: "pattern-generator",
     name: "Pattern Generator",
+    availability: "available",
     description: "Create seamless repeating patterns from shapes or your own images.",
     icon: Grid3x3,
     category: "creator-tools",
@@ -483,6 +484,13 @@ export const TOOLS: Tool[] = [
       "Control spacing, scale and rotation",
       "Use built-in shapes or your own artwork",
       "Export a seamless tile",
+    ],
+    steps: ["Choose a built-in shape or add your own artwork.", "Adjust the repeat layout, scale, spacing, rotation and colors.", "Preview the repeating pattern and download a seamless PNG or SVG tile."],
+    faq: [
+      { question: "Are the tiles seamless?", answer: "Yes. Grid, brick and half-drop layouts repeat seamlessly horizontally and vertically, including shapes that cross tile edges." },
+      { question: "Can I use my own image?", answer: "Yes. Add a JPG, PNG or WebP up to 20 MB. Artwork is fitted within 512 pixels and embedded in the tile; transparent PNG artwork works best." },
+      { question: "Can I download a transparent pattern?", answer: "Yes. Turn on Transparent background to omit the background in both PNG and SVG downloads. Your artwork keeps any background already in the image." },
+      { question: "Are my images uploaded?", answer: "No. Patterns and artwork are processed entirely in your browser, without accounts or uploads." },
     ],
   }),
   defineTool({

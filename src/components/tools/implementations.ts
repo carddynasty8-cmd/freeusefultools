@@ -7,6 +7,7 @@ import { ImageResizer } from "./image-resizer/ImageResizer";
 import { ColorPaletteGenerator } from "./color-palette-generator/ColorPaletteGenerator";
 import { QrCodeGenerator } from "./qr-code-generator/QrCodeGenerator";
 import { ImageConverter } from "./image-converter/ImageConverter";
+import { PatternGenerator } from "./pattern-generator/PatternGenerator";
 
 /**
  * Working tools, keyed by slug. To ship a tool, build it from the shared parts in
@@ -20,6 +21,7 @@ export const toolImplementations: Record<string, ComponentType<{ tool: Tool }>> 
   "image-converter": ImageConverter,
   "color-palette-generator": ColorPaletteGenerator,
   "qr-code-generator": QrCodeGenerator,
+  "pattern-generator": PatternGenerator,
 };
 
 export function getToolImplementation(tool: Tool): ComponentType<{ tool: Tool }> | undefined {
