@@ -91,9 +91,6 @@ function HomePage() {
                 <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline">
-              <a href="#popular">Popular Tools</a>
-            </Button>
           </div>
         </PageContainer>
       </section>
