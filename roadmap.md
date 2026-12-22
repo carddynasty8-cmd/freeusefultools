@@ -1,4 +1,7 @@
 # Current work
+- [x] Explain optional coffee support for expenses and keeping tools free and ad-free.
+- [x] Add and check a Buy me a coffee button below Pricing in the hamburger menu.
+- [x] Rename All Tools to The Toolbox in the hamburger menu and check its link.
 - [x] Remove Premium Extras and emphasize Free across tools and pricing.
 - [x] Add and register Photo Collage Maker, Image to PDF and JPG to PNG.
 - [x] Add and register lossless PDF Compressor and PDF to JPEG with a local worker.

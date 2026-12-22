@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { Menu } from "lucide-react";
+import { Coffee, ExternalLink, Menu } from "lucide-react";
 import { useState } from "react";
 
 import { Logo } from "@/components/common/Logo";
 import { getCategoryNavItems } from "@/components/navigation/nav-items";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { brand } from "@/config/brand";
 
 const itemClass =
   "flex min-h-11 items-center gap-3 rounded-lg px-3 text-base font-medium text-foreground transition-colors hover:bg-muted data-[status=active]:bg-accent data-[status=active]:text-accent-foreground";
@@ -30,7 +31,7 @@ export function MobileNav() {
             Home
           </Link>
           <Link to="/tools" onClick={close} className={itemClass} activeOptions={{ exact: true }}>
-            All Tools
+            The Toolbox
           </Link>
           <p className="mt-4 px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Categories
@@ -54,6 +55,18 @@ export function MobileNav() {
           <Link to="/pricing" onClick={close} className={itemClass}>
             Pricing
           </Link>
+          <a
+            href={brand.supportUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={close}
+            className="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-3 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40"
+          >
+            <Coffee className="size-4 shrink-0" aria-hidden="true" />
+            Buy me a coffee
+            <ExternalLink className="size-4 shrink-0" aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
         </nav>
       </SheetContent>
     </Sheet>

@@ -15,11 +15,13 @@ export function SiteFooter() {
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-5 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <div className="min-w-0">
             <h2 className="font-sans text-lg font-semibold tracking-normal text-foreground">
-              Find these tools useful?
+              Help keep The Toolbox free and ad-free
             </h2>
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-              If The Toolbox makes your day a little easier, you can buy me a coffee to support
-              its growth. Every tool is free to use, and your support is always optional.
+              If these tools make your day a little easier, consider buying me a coffee.
+              Your support helps cover hosting, maintenance, and the time it takes to create
+              new tools—so The Toolbox can stay free and ad-free for everyone. Giving is
+              completely optional; every tool is free to use either way.
             </p>
           </div>
           <a
