@@ -62,10 +62,10 @@ describe("tool registry data", () => {
     );
   });
 
-  it("only marks the implemented background remover as available", () => {
+  it("only marks implemented tools as available", () => {
     expect(
       TOOLS.filter((tool) => tool.availability === "available").map((tool) => tool.slug),
-    ).toEqual(["background-remover"]);
+    ).toEqual(["background-remover", "image-compressor"]);
   });
 });
 

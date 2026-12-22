@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 
 import type { Tool } from "@/types/tool";
 import { BackgroundRemover } from "./background-remover/BackgroundRemover";
+import { ImageCompressor } from "./image-compressor/ImageCompressor";
 
 /**
  * Working tools, keyed by slug. To ship a tool, build it from the shared parts in
@@ -10,6 +11,7 @@ import { BackgroundRemover } from "./background-remover/BackgroundRemover";
  */
 export const toolImplementations: Record<string, ComponentType<{ tool: Tool }>> = {
   "background-remover": BackgroundRemover,
+  "image-compressor": ImageCompressor,
 };
 
 export function getToolImplementation(tool: Tool): ComponentType<{ tool: Tool }> | undefined {

@@ -73,9 +73,9 @@ describe("shared tool workspace parts", () => {
 });
 
 describe("tool implementations", () => {
-  it("renders a working workspace only for the implemented tool", () => {
+  it("renders working workspaces only for implemented tools", () => {
     expect(
       TOOLS.filter((tool) => getToolImplementation(tool) !== undefined).map((tool) => tool.slug),
-    ).toEqual(["background-remover"]);
+    ).toEqual(["background-remover", "image-compressor"]);
   });
 });

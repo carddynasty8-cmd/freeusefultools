@@ -1,4 +1,4 @@
 # Current work
-- [x] Implement browser-only background removal and touch-ups.
-- [x] Connect the workspace to the registry and accurate tool instructions.
-- [x] Test processing rules, upload, editing, PNG download, and mobile layout.
+- [x] Add automatic browser-only Image Compressor with quality, target size, format, and download.
+- [x] Register the working tool and update its instructions.
+- [x] Test compression rules, downloads, errors, and phone/desktop layout.

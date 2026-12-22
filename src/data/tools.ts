@@ -106,6 +106,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "image-compressor",
+    availability: "available",
     name: "Image Compressor",
     description: "Shrink JPG, PNG and WEBP files while keeping them looking sharp.",
     icon: Minimize2,
@@ -114,6 +115,17 @@ export const TOOLS: Tool[] = [
     access: "freemium",
     premiumFeatures: ["Batch processing"],
     keywords: ["reduce size", "optimize", "smaller", "kb"],
+    steps: [
+      "Pick a JPG, PNG, or WebP image up to 20 MB. Compression starts automatically; large photos are reduced to 4 megapixels.",
+      "Adjust quality, target file size, output format, or dimensions. Your result updates automatically.",
+      "Compare the original and result, see your savings, and download the compressed image.",
+    ],
+    faq: [
+      { question: "Are my photos uploaded?", answer: "No. Compression and downloads happen entirely in your browser. Your photos are not sent to a server." },
+      { question: "Why is my PNG not smaller?", answer: "PNG does not use a quality slider. Reduce image dimensions or choose WebP. If re-encoding the same format and dimensions would enlarge your file, the original is kept." },
+      { question: "Can I reach an exact target size?", answer: "For JPG and WebP, the tool tries different quality levels to fit your target. If it cannot reach the target, it tells you to reduce dimensions. PNG does not support target-size compression." },
+      { question: "What happens to transparent backgrounds?", answer: "PNG and WebP preserve transparency. JPG replaces transparent areas with white. Animated images are exported as a single still image." },
+    ],
     capabilities: [
       "Choose a quality level or a target file size",
       "Compare before and after side by side",
