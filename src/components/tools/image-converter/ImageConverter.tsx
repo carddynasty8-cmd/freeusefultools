@@ -11,7 +11,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { DownloadButton, RestartButton, SettingsPanel, ToolWorkspace, UploadArea } from "../workspace";
+import {
+  DownloadButton,
+  RestartButton,
+  SettingsPanel,
+  ToolWorkspace,
+  UploadArea,
+} from "../workspace";
 import { openLocalImage, type LocalImage } from "../workspace/image-file";
 import { encodeCanvas, extension, sizeLabel, type OutputFormat } from "../image-compressor/engine";
 import { convertImage } from "./engine";
@@ -22,11 +28,16 @@ interface Result {
   size: number;
 }
 
-export function ImageConverter({ tool }: { tool: Tool }) {
+export function PngToJpg({ tool }: { tool: Tool }) {
+  return <ImageConverter tool={tool} pngToJpg />;
+}
+
+export function ImageConverter({ tool, pngToJpg = false }: { tool: Tool; pngToJpg?: boolean }) {
   const [image, setImage] = useState<LocalImage | null>(null);
   const [originalUrl, setOriginalUrl] = useState("");
   const [result, setResult] = useState<Result | null>(null);
-  const [format, setFormat] = useState<OutputFormat>("png");
+  const [format, setFormat] = useState<OutputFormat>(pngToJpg ? "jpeg" : "png");
+  const [background, setBackground] = useState("#ffffff");
   const [quality, setQuality] = useState(90);
   const [keepTransparency, setKeepTransparency] = useState(true);
   const [opening, setOpening] = useState(false);
@@ -70,12 +81,14 @@ export function ImageConverter({ tool }: { tool: Tool }) {
     try {
       const opened = await openLocalImage(file);
       if (token !== pick.current) return;
+      if (pngToJpg && opened.format !== "png") throw new Error("Choose a PNG image for this tool.");
       const preview = await encodeCanvas(opened.canvas, "png", 1);
       if (token !== pick.current) return;
       const url = URL.createObjectURL(preview);
       urls.current.original = url;
       setOriginalUrl(url);
-      setFormat(opened.format === "png" ? "webp" : "png");
+      setFormat(pngToJpg ? "jpeg" : opened.format === "png" ? "webp" : "png");
+      setBackground("#ffffff");
       setQuality(90);
       setKeepTransparency(true);
       setImage(opened);
@@ -93,7 +106,13 @@ export function ImageConverter({ tool }: { tool: Tool }) {
     setError("");
     const timer = setTimeout(async () => {
       try {
-        const blob = await convertImage(image.canvas, format, quality, keepTransparency);
+        const blob = await convertImage(
+          image.canvas,
+          format,
+          quality,
+          keepTransparency,
+          background,
+        );
         if (token !== run.current) return;
         if (urls.current.result) URL.revokeObjectURL(urls.current.result);
         const href = URL.createObjectURL(blob);
@@ -112,13 +131,14 @@ export function ImageConverter({ tool }: { tool: Tool }) {
       clearTimeout(timer);
       run.current++;
     };
-  }, [image, format, quality, keepTransparency]);
+  }, [image, format, quality, keepTransparency, background]);
 
   return (
     <div className="space-y-4">
       <p className="rounded-xl border bg-accent p-4 text-sm text-accent-foreground">
-        Pick an image and it converts automatically. Change the format or settings to update the
-        preview. Your images stay on your device.
+        {pngToJpg
+          ? "Convert PNG to JPG automatically, for free. Adjust quality and choose a background color for transparent areas. Your image stays on your device."
+          : "Pick an image and it converts automatically. Change the format or settings to update the preview. Your images stay on your device."}
       </p>
       <input
         ref={filesInput}
@@ -150,30 +170,51 @@ export function ImageConverter({ tool }: { tool: Tool }) {
       <ToolWorkspace>
         <div hidden={!!image}>
           <UploadArea
-            accept="image/*"
+            accept={pngToJpg ? "image/png" : "image/*"}
             onFiles={(files) => void upload(files)}
             disabled={opening}
-            title={opening ? "Opening image…" : `Add an image to use ${tool.name}`}
-            hint="JPG, PNG or WebP · Up to 20 MB · Large photos are reduced to 4 megapixels"
+            title={
+              opening
+                ? "Opening image…"
+                : `Add ${pngToJpg ? "a PNG" : "an image"} to use ${tool.name}`
+            }
+            hint={`${pngToJpg ? "PNG" : "JPG, PNG or WebP"} · Up to 20 MB · Large photos are reduced to 4 megapixels`}
           />
         </div>
         {image && (
           <>
             <SettingsPanel title="Conversion settings">
               <div className="grid gap-5 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="convert-format">Output format</Label>
-                  <Select value={format} onValueChange={(v) => setFormat(v as OutputFormat)}>
-                    <SelectTrigger id="convert-format" aria-label="Output format">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="jpeg">JPG</SelectItem>
-                      <SelectItem value="png">PNG</SelectItem>
-                      <SelectItem value="webp">WebP</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+                {!pngToJpg && (
+                  <div className="space-y-2">
+                    <Label htmlFor="convert-format">Output format</Label>
+                    <Select value={format} onValueChange={(v) => setFormat(v as OutputFormat)}>
+                      <SelectTrigger id="convert-format" aria-label="Output format">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="jpeg">JPG</SelectItem>
+                        <SelectItem value="png">PNG</SelectItem>
+                        <SelectItem value="webp">WebP</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                )}
+                {pngToJpg && (
+                  <div className="space-y-2">
+                    <Label htmlFor="jpg-background">Background color</Label>
+                    <div className="flex items-center gap-3">
+                      <input
+                        id="jpg-background"
+                        type="color"
+                        value={background}
+                        onChange={(e) => setBackground(e.target.value)}
+                        className="h-11 w-16 cursor-pointer rounded-md border bg-background p-1"
+                      />
+                      <span className="text-sm font-medium">{background.toUpperCase()}</span>
+                    </div>
+                  </div>
+                )}
                 {format !== "png" && (
                   <div className="space-y-3">
                     <p className="text-sm font-medium">Quality: {quality}%</p>
@@ -199,13 +240,20 @@ export function ImageConverter({ tool }: { tool: Tool }) {
                 )}
               </div>
               <p className="text-xs text-muted-foreground">
-                PNG is lossless and has no quality setting. PNG and WebP can keep transparent
-                areas; turning off transparency fills them with white. JPG always uses a white
-                background. Conversion can increase file size. Dimensions stay at the working
-                image size; photos over 4 megapixels are reduced to protect your device.
+                {pngToJpg ? (
+                  "JPG cannot keep transparency: transparent areas are filled with your chosen background color. Lower quality may make smaller files but lose detail. Dimensions stay the same unless your image exceeds 4 megapixels; larger images are reduced for phone performance. Conversion does not always make files smaller."
+                ) : (
+                  <>
+                    PNG is lossless and has no quality setting. PNG and WebP can keep transparent
+                    areas; turning off transparency fills them with white. JPG always uses a white
+                    background. Conversion can increase file size. Dimensions stay at the working
+                    image size; photos over 4 megapixels are reduced to protect your device.
+                  </>
+                )}
               </p>
             </SettingsPanel>
-            {(image.canvas.width !== image.originalWidth || image.canvas.height !== image.originalHeight) && (
+            {(image.canvas.width !== image.originalWidth ||
+              image.canvas.height !== image.originalHeight) && (
               <p role="status" className="text-sm text-muted-foreground">
                 Large photo reduced from {image.originalWidth} × {image.originalHeight} to a working
                 size of {image.canvas.width} × {image.canvas.height} px.
@@ -215,8 +263,10 @@ export function ImageConverter({ tool }: { tool: Tool }) {
               <section aria-label="Original" className="min-w-0 rounded-2xl border bg-card p-5">
                 <h2 className="font-sans text-sm font-semibold">Original</h2>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  {image.originalWidth} × {image.originalHeight} px · {sizeLabel(image.original.size)}
-                  {" · "}{extension(image.format).toUpperCase()}
+                  {image.originalWidth} × {image.originalHeight} px ·{" "}
+                  {sizeLabel(image.original.size)}
+                  {" · "}
+                  {extension(image.format).toUpperCase()}
                 </p>
                 <img
                   src={originalUrl}
@@ -227,7 +277,10 @@ export function ImageConverter({ tool }: { tool: Tool }) {
                   className="mt-4 h-auto max-h-96 w-full rounded-xl object-contain"
                 />
               </section>
-              <section aria-label="Converted result" className="min-w-0 rounded-2xl border bg-card p-5">
+              <section
+                aria-label="Converted result"
+                className="min-w-0 rounded-2xl border bg-card p-5"
+              >
                 <h2 className="font-sans text-sm font-semibold">Converted result</h2>
                 <p role="status" className="mt-2 text-sm text-muted-foreground">
                   {busy
@@ -250,10 +303,10 @@ export function ImageConverter({ tool }: { tool: Tool }) {
                   <DownloadButton
                     href={busy ? undefined : result?.href}
                     fileName={`${image.name}-converted.${extension(result?.format ?? format)}`}
-                    label="Download converted image"
+                    label={pngToJpg ? "Download JPG" : "Download converted image"}
                   />
                   <RestartButton variant="outline" size="lg" onRestart={reset}>
-                    Convert another image
+                    {pngToJpg ? "Convert another PNG" : "Convert another image"}
                   </RestartButton>
                 </div>
               </section>

@@ -749,6 +749,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "png-to-jpg",
+    availability: "available",
     name: "PNG to JPG",
     description: "Convert PNG images to compact JPG files.",
     icon: Repeat,
@@ -758,8 +759,31 @@ export const TOOLS: Tool[] = [
     capabilities: [
       "Choose JPG quality",
       "Pick a background colour for transparent areas",
-      "Keeps original dimensions",
+      "Keeps dimensions up to the 4-megapixel working limit",
       "Download instantly",
+    ],
+    steps: [
+      "Choose a PNG image to convert it automatically.",
+      "Adjust JPG quality and choose a background color for transparent areas.",
+      "Download your JPG, or start again with another PNG.",
+    ],
+    faq: [
+      {
+        question: "What happens to transparent areas?",
+        answer: "JPG does not support transparency. Transparent areas are filled with your chosen background color, which starts as white.",
+      },
+      {
+        question: "Will my JPG be smaller than the PNG?",
+        answer: "Often, but not always. Size depends on image content and quality. Lower quality may reduce size but also lose detail.",
+      },
+      {
+        question: "Are the original dimensions preserved?",
+        answer: "Yes, up to a 4-megapixel working limit. Larger images are reduced to protect device performance. PNG files up to 20 MB are supported.",
+      },
+      {
+        question: "Are images uploaded?",
+        answer: "No. Conversion is free and happens entirely on your device, with no account required.",
+      },
     ],
   }),
   defineTool({
@@ -1089,6 +1113,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "file-size-calculator",
+    availability: "available",
     name: "File Size Calculator",
     description: "Convert between bytes, KB, MB and GB, and estimate file sizes.",
     icon: HardDrive,
@@ -1101,6 +1126,29 @@ export const TOOLS: Tool[] = [
       "Decimal and binary units",
       "Estimate image file sizes from dimensions",
       "Estimate transfer times",
+    ],
+    steps: [
+      "Choose a file-size conversion, raw image estimate or transfer-time estimate.",
+      "Enter your size and units, image dimensions or transfer speed.",
+      "Read the automatically updated result, or copy it for later.",
+    ],
+    faq: [
+      {
+        question: "What is the difference between MB and MiB?",
+        answer: "MB is decimal: 1 MB is 1,000,000 bytes. MiB is binary: 1 MiB is 1,048,576 bytes. The calculator labels both explicitly.",
+      },
+      {
+        question: "Will the image estimate predict my JPG or PNG file size?",
+        answer: "No. It estimates uncompressed pixel data from dimensions and color depth. Compression, metadata and format overhead change the actual file size.",
+      },
+      {
+        question: "Why might a transfer take longer than estimated?",
+        answer: "The estimate assumes a constant speed with no overhead. Network conditions, other traffic and device performance can make real transfers slower. Mbps measures bits per second; MB/s measures bytes per second.",
+      },
+      {
+        question: "Do I need to upload a file?",
+        answer: "No. Enter numbers only. Every calculation runs free in your browser, with no upload or account required.",
+      },
     ],
   }),
   defineTool({

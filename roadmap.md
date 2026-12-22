@@ -1,4 +1,7 @@
 # Current work
+- [x] Add and register File Size Calculator with unit conversions, raw image size and transfer-time estimates.
+- [x] Test File Size Calculator calculations and desktop/phone behavior.
+- [x] Add and check PNG to JPG with quality and background-color controls.
 - [x] Explain optional coffee support for expenses and keeping tools free and ad-free.
 - [x] Add and check a Buy me a coffee button below Pricing in the hamburger menu.
 - [x] Rename All Tools to The Toolbox in the hamburger menu and check its link.

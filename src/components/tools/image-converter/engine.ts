@@ -10,14 +10,16 @@ export async function convertImage(
   format: OutputFormat,
   quality: number,
   keepTransparency: boolean,
+  background = "#ffffff",
 ): Promise<Blob> {
+  if (!/^#[0-9a-f]{6}$/i.test(background)) throw new Error("Choose a valid background color.");
   const canvas = document.createElement("canvas");
   canvas.width = source.width;
   canvas.height = source.height;
   const context = canvas.getContext("2d");
   if (!context) throw new Error("Your browser could not prepare the converted image.");
   if (shouldFlatten(format, keepTransparency)) {
-    context.fillStyle = "#ffffff";
+    context.fillStyle = background;
     context.fillRect(0, 0, canvas.width, canvas.height);
   }
   context.drawImage(source, 0, 0);
