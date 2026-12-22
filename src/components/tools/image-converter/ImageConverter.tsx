@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { DownloadButton, SettingsPanel, ToolWorkspace, UploadArea } from "../workspace";
+import { DownloadButton, RestartButton, SettingsPanel, ToolWorkspace, UploadArea } from "../workspace";
 import { openLocalImage, type LocalImage } from "../workspace/image-file";
 import { encodeCanvas, extension, sizeLabel, type OutputFormat } from "../image-compressor/engine";
 import { convertImage } from "./engine";
@@ -252,9 +252,9 @@ export function ImageConverter({ tool }: { tool: Tool }) {
                     fileName={`${image.name}-converted.${extension(result?.format ?? format)}`}
                     label="Download converted image"
                   />
-                  <Button variant="outline" size="lg" onClick={reset}>
+                  <RestartButton variant="outline" size="lg" onRestart={reset}>
                     Convert another image
-                  </Button>
+                  </RestartButton>
                 </div>
               </section>
             </div>

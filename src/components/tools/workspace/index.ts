@@ -8,3 +8,5 @@ export { ResultPreview, type ResultStatus } from "./ResultPreview";
 export { SettingsPanel } from "./SettingsPanel";
 export { ToolWorkspace } from "./ToolWorkspace";
 export { UploadArea } from "./UploadArea";
+
+export { RestartButton } from "./RestartButton";

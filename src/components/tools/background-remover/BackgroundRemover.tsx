@@ -5,6 +5,7 @@ import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import {
   DownloadButton,
+  RestartButton,
   ResultPreview,
   SettingsPanel,
   ToolWorkspace,
@@ -437,9 +438,9 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
                   label="Download PNG"
                 />
               )}
-              <Button type="button" size="lg" variant="outline" onClick={reset} disabled={busy}>
+              <RestartButton type="button" size="lg" variant="outline" onRestart={reset} disabled={busy}>
                 Remove another image's background
-              </Button>
+              </RestartButton>
             </div>
           </section>
         )}

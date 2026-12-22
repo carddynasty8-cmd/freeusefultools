@@ -1,4 +1,3 @@
 # Current work
-- [x] Add local seamless patterns with shapes, artwork, repeat layouts and PNG/SVG downloads.
-- [x] Register Pattern Generator and update its instructions.
-- [x] Check generation rules, real downloads, artwork and desktop/phone layout.
+- [x] Share reset-and-scroll behavior across every tool start-over button.
+- [x] Verify reset behavior and returning to the tool beginning on desktop and phone layouts.

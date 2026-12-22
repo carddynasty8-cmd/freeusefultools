@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { DownloadButton, SettingsPanel, ToolWorkspace, UploadArea } from "../workspace";
+import { DownloadButton, RestartButton, SettingsPanel, ToolWorkspace, UploadArea } from "../workspace";
 import { openLocalImage, type LocalImage } from "../workspace/image-file";
 import { encodeCanvas, extension, sizeLabel, type OutputFormat } from "../image-compressor/engine";
 import {
@@ -377,9 +377,9 @@ export function ImageResizer({ tool }: { tool: Tool }) {
                     fileName={`${image.name}-resized-${result?.width ?? width}x${result?.height ?? height}.${extension(result?.format ?? format)}`}
                     label="Download resized image"
                   />
-                  <Button variant="outline" size="lg" onClick={reset}>
+                  <RestartButton variant="outline" size="lg" onRestart={reset}>
                     Resize another image
-                  </Button>
+                  </RestartButton>
                 </div>
               </section>
             </div>

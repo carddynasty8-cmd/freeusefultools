@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DownloadButton, SettingsPanel, ToolWorkspace, UploadArea } from "../workspace";
+import { DownloadButton, RestartButton, SettingsPanel, ToolWorkspace, UploadArea } from "../workspace";
 import { openLocalImage } from "../workspace/image-file";
 import { buildPayload, EMPTY_CONTENT, makeQrSvg, pngUrl, svgUrl, type Correction, type QrContent, type QrType } from "./engine";
 
@@ -91,7 +91,7 @@ export function QrCodeGenerator({ tool }: { tool: Tool }) {
         </div>
         {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
         <p role="status" className="mt-3 text-sm text-muted-foreground">{busy ? "Updating…" : result ? `Ready · ${result.size} × ${result.size} px` : "Your preview will appear automatically."}</p>
-        <div className="mt-4 flex flex-col gap-2"><DownloadButton label="Download PNG" href={!busy && result?.png ? result.png : undefined} fileName="qr-code.png" /><DownloadButton label="Download SVG" href={!busy ? result?.svg : undefined} fileName="qr-code.svg" /><Button variant="outline" onClick={reset}>Create another QR code</Button></div>
+        <div className="mt-4 flex flex-col gap-2"><DownloadButton label="Download PNG" href={!busy && result?.png ? result.png : undefined} fileName="qr-code.png" /><DownloadButton label="Download SVG" href={!busy ? result?.svg : undefined} fileName="qr-code.svg" /><RestartButton variant="outline" onRestart={reset}>Create another QR code</RestartButton></div>
         <p className="mt-4 text-xs text-muted-foreground">Static QR codes do not expire, but linked websites can change or disappear. Downloads contain the content you entered. Wi-Fi support depends on the scanning device.</p>
       </section>
     </div>

@@ -1,6 +1,7 @@
 import { Loader2, RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { RestartButton } from "./RestartButton";
 
 interface ActionBarProps {
   onProcess: () => void;
@@ -35,10 +36,10 @@ export function ActionBar({
         {isProcessing ? "Working…" : processLabel}
       </Button>
       {onReset ? (
-        <Button type="button" size="lg" variant="outline" onClick={onReset} disabled={isProcessing}>
+        <RestartButton size="lg" onRestart={onReset} disabled={isProcessing}>
           <RotateCcw aria-hidden="true" />
           {resetLabel}
-        </Button>
+        </RestartButton>
       ) : null}
     </div>
   );

@@ -4,7 +4,7 @@ import type { Tool } from "@/types/tool";
 export function ToolPageHeader({ tool }: { tool: Tool }) {
   const Icon = tool.icon;
   return (
-    <header className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4 sm:gap-5">
+    <header id="tool-start" className="scroll-mt-24 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4 sm:gap-5">
       <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground sm:size-14">
         <Icon className="size-6 sm:size-7" aria-hidden="true" />
       </span>
