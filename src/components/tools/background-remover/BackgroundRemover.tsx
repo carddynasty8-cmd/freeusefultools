@@ -49,8 +49,8 @@ async function readWithFetch(file: File): Promise<ArrayBuffer> {
 
 /**
  * Reads a picked file fully into memory. Phones sometimes refuse one way of reading a
- * file but allow another, or need a moment to fetch it, so try each way and keep
- * retrying for a few seconds before giving up.
+ * file but allow another, so try each way, twice more after a short pause. A photo that
+ * is still refused then stays refused until it is picked again, so do not wait longer.
  */
 async function readBytes(file: File): Promise<ArrayBuffer> {
   const ways = [
@@ -58,22 +58,22 @@ async function readBytes(file: File): Promise<ArrayBuffer> {
     () => readWithReader(file),
     () => readWithFetch(file),
   ];
-  // Waits between rounds: about 8 seconds in total.
-  const waits = [300, 600, 1000, 1500, 2000, 2500];
-  let lastError: unknown;
+  const waits = [300, 700];
+  // Report the first failure: later ways fail with less specific errors.
+  let firstError: unknown;
   for (let attempt = 0; attempt <= waits.length; attempt++) {
     if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, waits[attempt - 1]));
     for (const way of ways) {
       try {
         const bytes = await way();
         if (bytes.byteLength > 0) return bytes;
-        lastError = new Error("empty");
+        firstError ??= new Error("empty");
       } catch (e) {
-        lastError = e;
+        firstError ??= e;
       }
     }
   }
-  throw lastError;
+  throw firstError;
 }
 
 export function BackgroundRemover({ tool }: { tool: Tool }) {
@@ -87,6 +87,8 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [readFailed, setReadFailed] = useState(false);
+  const filesInput = useRef<HTMLInputElement>(null);
   const [href, setHref] = useState<string>();
   const [hasResult, setHasResult] = useState(false);
   const originalCanvas = useRef<HTMLCanvasElement>(null);
@@ -156,6 +158,7 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
     setHasResult(false);
     pixels.current = null;
     setError("");
+    setReadFailed(false);
     setNotice("");
     setBefore(false);
     setBusy(false);
@@ -172,11 +175,13 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
     setBusy(true);
     let failure = "This image could not be opened. Try a different JPG, PNG, or WebP.";
     let source: string | undefined;
+    let reading = true;
     try {
       // Copy the file into memory first: phone and cloud pickers can withdraw access later.
       failure =
-        "Your browser could not read this file. If it is stored online (Google Photos, Drive, iCloud), download it to your device first, then try again.";
+        "Your phone did not hand over this photo. Pick it again with Browse Files, or pick it from your phone's Files with the button below.";
       const bytes = await readBytes(file);
+      reading = false;
       failure = "This image could not be opened. Try a different JPG, PNG, or WebP.";
       // Trust the file's contents, not its name or reported type: phones often get those wrong.
       const format = sniffFormat(new Uint8Array(bytes.slice(0, 16)));
@@ -235,7 +240,11 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
       console.error("Background Remover could not open the image", e);
       const reason = e instanceof Error ? e.name : "Error";
       const known = e instanceof Error && ["heic", "unsupported"].includes(e.message);
-      if (token === generation.current) setError(known ? failure : `${failure} (Details: ${reason})`);
+      if (token === generation.current) {
+        const size = `${(file.size / 1_048_576).toFixed(1)} MB`;
+        setError(known ? failure : `${failure} (Details: ${reason}, ${size})`);
+        setReadFailed(reading);
+      }
     } finally {
       if (source) URL.revokeObjectURL(source);
       if (token === generation.current) setBusy(false);
@@ -279,13 +288,35 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
         Best for solid or near-solid backgrounds. This tool matches colors, not people or objects;
         detailed scenes and hair may not come out cleanly. Nothing leaves your device.
       </div>
+      {/* Opens the phone's file browser instead of its photo gallery. Always mounted:
+          removing an input can withdraw access to the file picked through it. */}
+      <input
+        ref={filesInput}
+        type="file"
+        aria-label="Pick from Files"
+        className="sr-only"
+        tabIndex={-1}
+        onChange={(event) => void upload(Array.from(event.target.files ?? []).slice(0, 1))}
+      />
       {error && (
-        <p
+        <div
           role="alert"
-          className="rounded-xl border border-destructive p-4 text-sm text-destructive"
+          className="space-y-3 rounded-xl border border-destructive p-4 text-sm text-destructive"
         >
-          {error}
-        </p>
+          <p>{error}</p>
+          {readFailed && (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                if (filesInput.current) filesInput.current.value = "";
+                filesInput.current?.click();
+              }}
+            >
+              Pick it from Files instead
+            </Button>
+          )}
+        </div>
       )}
       {notice && (
         <p role="status" className="rounded-xl border bg-muted p-4 text-sm text-muted-foreground">
