@@ -1,4 +1,6 @@
 # Current work
-- [x] Build and register Image Cropper with drag handles, ratios and pixel controls.
-- [x] Build and register Watermark Creator with text/logo placement and repeated watermarks.
-- [x] Test calculations, real downloads, desktop/phone layouts and restart scrolling.
+- [x] Add Rounded Corners, Color Replacement and Image Border.
+- [x] Add DPI Calculator and Color Picker.
+- [x] Add safe local SVG to PNG conversion and Gradient Generator.
+- [x] Register all seven tools and update their instructions.
+- [x] Test calculations, exports, mobile layouts and restart scrolling.

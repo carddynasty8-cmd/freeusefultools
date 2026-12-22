@@ -1,5 +1,10 @@
 import type { ComponentType } from "react";
 
+import { RoundedCorners, ColorReplacement, ImageBorder } from "./image-finishing/ImageFinishing";
+import { DpiCalculator } from "./dpi-calculator/DpiCalculator";
+import { ColorPicker } from "./color-picker/ColorPicker";
+import { SvgToPng } from "./svg-to-png/SvgToPng";
+import { GradientGenerator } from "./gradient-generator/GradientGenerator";
 import type { Tool } from "@/types/tool";
 import { ImageCropper } from "./image-cropper/ImageCropper";
 import { WatermarkCreator } from "./watermark-creator/WatermarkCreator";
@@ -34,6 +39,13 @@ import { FileSizeCalculator } from "./file-size-calculator/FileSizeCalculator";
  * src/data/tools.ts.
  */
 export const toolImplementations: Record<string, ComponentType<{ tool: Tool }>> = {
+  "rounded-corners": RoundedCorners,
+  "color-replacement": ColorReplacement,
+  "image-border": ImageBorder,
+  "dpi-calculator": DpiCalculator,
+  "color-picker": ColorPicker,
+  "svg-to-png": SvgToPng,
+  "gradient-generator": GradientGenerator,
   "image-cropper": ImageCropper,
   "watermark-creator": WatermarkCreator,
   "background-remover": BackgroundRemover,

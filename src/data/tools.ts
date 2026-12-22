@@ -275,6 +275,24 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "rounded-corners",
+    availability: "available",
+    steps: [
+      "Pick a JPG, PNG, or WebP up to 20 MB. Large images use a 4-megapixel working size.",
+      "Set one radius or adjust each corner separately. Choose transparent corners, a fill color, or a centered circle mask.",
+      "Download PNG, JPG, or WebP. PNG and WebP preserve transparent corners.",
+    ],
+    faq: [
+      {
+        question: "Does a circle mask change the image size?",
+        answer:
+          "No. It creates a centered circle inside the existing canvas, clipping the longer side. A square image produces a circle that fills the canvas.",
+      },
+      {
+        question: "How large can the radius be?",
+        answer:
+          "Each radius is limited to half the shorter side of the working image. Large images are reduced before editing.",
+      },
+    ],
     name: "Rounded Corners",
     description: "Round the corners of any image with an adjustable radius.",
     icon: SquareDashed,
@@ -290,6 +308,24 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "image-border",
+    availability: "available",
+    steps: [
+      "Pick a JPG, PNG, or WebP image up to 20 MB.",
+      "Choose an outer frame or fit the image inside its existing canvas. Set border width, mat padding, colors, and outer corner radius.",
+      "Download your bordered image. Outer borders are limited to 6 megapixels and 8192 px per side.",
+    ],
+    faq: [
+      {
+        question: "Do borders change image dimensions?",
+        answer:
+          "Outer borders add pixels without resizing the source. Inner borders keep the output dimensions and fit the image into the remaining area, which can slightly alter proportions.",
+      },
+      {
+        question: "Can I add rounded corners?",
+        answer:
+          "Yes. The outer corner radius creates rounded transparent corners. PNG and WebP keep them; JPG fills them white.",
+      },
+    ],
     name: "Image Border",
     description: "Add clean, coloured borders around your images.",
     icon: Square,
@@ -305,6 +341,24 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "color-replacement",
+    availability: "available",
+    steps: [
+      "Pick a JPG, PNG, or WebP image up to 20 MB.",
+      "Tap a visible pixel in the image or choose the source color. Set the replacement, tolerance, and shading option.",
+      "The preview updates automatically. Download your recolored image.",
+    ],
+    faq: [
+      {
+        question: "What does tolerance do?",
+        answer:
+          "Zero changes only exact RGB matches. Higher tolerance includes colors farther from the selected color. Transparency is not changed.",
+      },
+      {
+        question: "Does Preserve shading keep all details?",
+        answer:
+          "It keeps relative RGB channel differences for selected pixels. Clipping can occur near very bright or dark colors. This is color-distance replacement, not automatic object selection.",
+      },
+    ],
     name: "Color Replacement",
     description: "Swap one colour in an image for another.",
     icon: PaintBucket,
@@ -320,6 +374,24 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "dpi-calculator",
+    availability: "available",
+    steps: [
+      "Choose pixels to print size, print size to pixels, or effective PPI.",
+      "Enter dimensions and choose inches, centimeters, or millimeters. Print size to pixels also offers A4 and US Letter presets.",
+      "Read or copy the result. Calculations do not edit any image.",
+    ],
+    faq: [
+      {
+        question: "Are DPI and PPI the same?",
+        answer:
+          "No. PPI describes image pixels per inch. Printer DPI describes ink dots per inch. The calculator uses effective pixel density for print sizing.",
+      },
+      {
+        question: "Is 300 PPI always enough?",
+        answer:
+          "It is a common close-view print target, but source quality, printer, paper, and viewing distance matter. Enlarging a low-detail image does not create new detail.",
+      },
+    ],
     name: "DPI Calculator",
     description: "Work out print size, pixel dimensions and DPI for any image.",
     icon: Ruler,
@@ -365,6 +437,24 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "gradient-generator",
+    availability: "available",
+    steps: [
+      "Choose a linear, radial, or conic gradient.",
+      "Add up to eight color stops. Adjust each color and position with the number field or drag slider; set the angle for linear or conic gradients.",
+      "Copy CSS or download a PNG up to 4 megapixels and 2048 px per side.",
+    ],
+    faq: [
+      {
+        question: "Can I reorder color stops?",
+        answer:
+          "Stops are sorted by their position when generating CSS and the PNG. Drag a position slider to move a stop across the gradient.",
+      },
+      {
+        question: "What types can I export?",
+        answer:
+          "Linear, centered elliptical radial, and centered conic gradients all support CSS and PNG exports. PNG dimensions are independent of the CSS background size.",
+      },
+    ],
     name: "Gradient Generator",
     description: "Create linear and radial gradients and copy the CSS.",
     icon: Blend,
@@ -381,6 +471,24 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "color-picker",
+    availability: "available",
+    steps: [
+      "Choose a color or enter a 3- or 6-digit HEX value.",
+      "Optionally open a JPG, PNG, or WebP up to 20 MB and tap a visible pixel to sample its color.",
+      "Copy HEX, RGB, or HSL, or select a lighter or darker shade.",
+    ],
+    faq: [
+      {
+        question: "Can I sample transparent pixels?",
+        answer:
+          "Fully transparent pixels are ignored. Sampling returns the stored RGB of a visible pixel, without compositing it onto a background.",
+      },
+      {
+        question: "Are photos uploaded?",
+        answer:
+          "No. Sampling happens locally. Photos over 4 megapixels are reduced, so samples refer to the working image.",
+      },
+    ],
     name: "Color Picker",
     description: "Pick any colour and get its HEX, RGB and HSL values.",
     icon: Pipette,
@@ -470,8 +578,26 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "svg-to-png",
+    availability: "available",
+    steps: [
+      "Pick an SVG up to 2 MB or paste static SVG code.",
+      "Choose dimensions up to 4 megapixels and 8192 px per side. Keep the ratio locked or set dimensions separately, and choose a transparent or colored background.",
+      "Download the PNG. SVGs must be self-contained, without scripts, inline styles, embedded images, animation, or external references.",
+    ],
+    faq: [
+      {
+        question: "Which SVG files are supported?",
+        answer:
+          "Static shapes, paths, text, local gradients, masks, and basic filters. Export with presentation attributes rather than inline styles. External resources, scripts, and embedded HTML or images are rejected.",
+      },
+      {
+        question: "Will text look identical?",
+        answer:
+          "Text uses fonts already available on your device. Convert text to paths in your design program for consistent results. Very complex filters may render differently between browsers.",
+      },
+    ],
     name: "SVG to PNG",
-    description: "Convert SVG vector files into PNG images at any size.",
+    description: "Convert static SVG files into PNG images at your chosen size.",
     icon: ImageDown,
     category: "design-tools",
     extraCategories: ["file-converters"],
@@ -480,7 +606,7 @@ export const TOOLS: Tool[] = [
     capabilities: [
       "Choose the output width, height or scale",
       "Transparent or coloured background",
-      "Crisp results at any resolution",
+      "PNG output up to 4 megapixels",
       "Paste SVG code or pick a file",
     ],
   }),
