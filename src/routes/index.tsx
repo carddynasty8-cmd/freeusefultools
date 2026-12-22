@@ -13,6 +13,8 @@ import { registry } from "@/lib/registry";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { category?: string } =>
+    typeof search["category"] === "string" ? { category: search["category"] } : {},
   head: () => ({
     meta: seo({
       title: `${brand.name}: free online tools for images, design and files`,
@@ -51,7 +53,10 @@ const REASONS = [
 ];
 
 function HomePage() {
+  const { category: categorySlug } = Route.useSearch();
+  const selectedCategory = categorySlug ? registry.getCategory(categorySlug) : undefined;
   const popular = registry.getPopularTools();
+  const displayedTools = selectedCategory ? registry.getToolsByCategory(selectedCategory.slug) : popular;
   const categories = registry.getCategories();
   const availableTool = popular.find((tool) => tool.availability === "available");
 
@@ -101,15 +106,28 @@ function HomePage() {
               <p className="text-xs text-muted-foreground sm:hidden">Swipe to browse</p>
             </div>
             <div className="overflow-x-auto border-b border-border">
-            <ul className="flex w-max min-w-full sm:w-full">
+            <ul className="flex w-max min-w-full">
+              <li className="shrink-0 sm:flex-1">
+                <Link
+                  to="/"
+                  search={{}}
+                  resetScroll={false}
+                  aria-current={!selectedCategory ? "true" : undefined}
+                  className={`flex min-h-14 items-center justify-center gap-2.5 whitespace-nowrap border-b-2 px-5 py-4 text-sm font-medium transition-colors hover:border-primary hover:bg-accent/40 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${!selectedCategory ? "border-primary text-primary" : "border-transparent text-muted-foreground"}`}
+                >
+                  Popular
+                </Link>
+              </li>
               {categories.map((category) => {
                 const Icon = category.icon;
                 return (
                   <li key={category.slug} className="shrink-0 sm:flex-1">
                     <Link
-                      to="/category/$slug"
-                      params={{ slug: category.slug }}
-                      className="flex min-h-14 items-center justify-center gap-2.5 whitespace-nowrap border-b-2 border-transparent px-5 py-4 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:bg-accent/40 hover:text-primary focus-visible:border-primary focus-visible:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                      to="/"
+                      search={{ category: category.slug }}
+                      resetScroll={false}
+                      aria-current={selectedCategory?.slug === category.slug ? "true" : undefined}
+                      className={`flex min-h-14 items-center justify-center gap-2.5 whitespace-nowrap border-b-2 px-5 py-4 text-sm font-medium transition-colors hover:border-primary hover:bg-accent/40 hover:text-primary focus-visible:border-primary focus-visible:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${selectedCategory?.slug === category.slug ? "border-primary text-primary" : "border-transparent text-muted-foreground"}`}
                     >
                       <Icon className="size-4 shrink-0" aria-hidden="true" />
                       {category.name}
@@ -125,8 +143,8 @@ function HomePage() {
             </div>
           </nav>
           <SectionHeading
-            title="Popular tools"
-            description="The tools people reach for most."
+            title={selectedCategory?.name ?? "Popular tools"}
+            description={selectedCategory?.description ?? "The tools people reach for most."}
             action={
               <Button asChild variant="ghost">
                 <Link to="/tools">
@@ -137,7 +155,7 @@ function HomePage() {
             }
           />
           <div className="mt-8">
-            <ToolGrid tools={popular} />
+            <ToolGrid tools={displayedTools} />
           </div>
         </PageContainer>
       </section>
