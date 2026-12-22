@@ -113,6 +113,10 @@ function HomePage() {
                     >
                       <Icon className="size-4 shrink-0" aria-hidden="true" />
                       {category.name}
+                      <span className="rounded-md bg-muted px-1.5 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">
+                        {registry.getCategoryCount(category.slug)}
+                        <span className="sr-only"> tools</span>
+                      </span>
                     </Link>
                   </li>
                 );
