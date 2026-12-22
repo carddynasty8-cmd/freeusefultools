@@ -9,7 +9,7 @@ import {
   ToolWorkspace,
   UploadArea,
 } from "@/components/tools/workspace";
-import { getToolImplementation } from "@/components/tools/implementations";
+import { toolImplementations, getToolImplementation } from "@/components/tools/implementations";
 import { TOOLS } from "@/data/tools";
 
 describe("shared tool workspace parts", () => {
@@ -75,7 +75,7 @@ describe("shared tool workspace parts", () => {
 describe("tool implementations", () => {
   it("renders working workspaces only for implemented tools", () => {
     expect(
-      TOOLS.filter((tool) => getToolImplementation(tool) !== undefined).map((tool) => tool.slug),
-    ).toEqual(["background-remover", "image-compressor", "image-resizer", "image-converter", "color-palette-generator", "sticker-sheet-maker", "pattern-generator", "qr-code-generator"]);
+      TOOLS.filter((tool) => getToolImplementation(tool) !== undefined).map((tool) => tool.slug).sort(),
+    ).toEqual(Object.keys(toolImplementations).sort());
   });
 });

@@ -11,70 +11,41 @@ export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: seo({
       title: "Pricing",
-      description: `${brand.name} is free for standard tools with no registration. Premium (${brand.premiumPrice}/${brand.premiumPeriod}) will add batch processing, high-resolution exports and more.`,
+      description: `All tools on ${brand.name} are currently free. No registration, subscription or payment required.`,
     }),
   }),
   component: PricingPage,
 });
 
 const FREE_FEATURES = [
-  "Access to standard tools",
+  "Every available tool is free",
   "No registration required",
-  "Standard image editing",
-  "Basic file conversion",
-  "Standard exports",
-];
-
-const PREMIUM_FEATURES = [
-  "Batch processing",
-  "Premium templates",
-  "Advanced editing features",
-  "High-resolution exports",
-  "Saved projects",
-  "Higher usage limits",
-  "No advertisements",
+  "Files processed on your device",
+  "Free downloads and exports",
+  "No subscription or payment required",
 ];
 
 function PricingPage() {
   return (
     <PageContainer className="py-12 sm:py-16">
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="text-3xl font-bold text-foreground sm:text-5xl">Simple pricing</h1>
+        <h1 className="text-3xl font-bold text-foreground sm:text-5xl">All tools are free</h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Basic tools are free and always will be. Premium adds extra power for people who need it.
+          Everything currently available in The Toolbox is free to use. No account, subscription, or
+          payment needed.
         </p>
       </div>
 
-      <div className="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
+      <div className="mx-auto mt-10 max-w-lg">
         <PricingCard
           name="Free"
           price="$0"
-          summary="Everything you need for everyday tasks."
+          summary="All available tools, with no paid extras."
           features={FREE_FEATURES}
           footer={
-            <Button asChild size="lg" variant="outline" className="w-full">
+            <Button asChild size="lg" className="w-full">
               <Link to="/tools">Start using free tools</Link>
             </Button>
-          }
-        />
-        <PricingCard
-          name="Premium"
-          price={brand.premiumPrice}
-          period={brand.premiumPeriod}
-          summary="Everything in Free, plus:"
-          features={PREMIUM_FEATURES}
-          highlighted
-          badge="Coming soon"
-          footer={
-            <>
-              <Button size="lg" className="w-full" disabled>
-                Premium isn't available yet
-              </Button>
-              <p className="mt-3 text-center text-xs text-muted-foreground">
-                Payments are not set up yet, so you can't subscribe today. The price shown is a
-                placeholder and may change.
-              </p>
-            </>
           }
         />
       </div>
@@ -82,9 +53,9 @@ function PricingPage() {
       <div className="mx-auto mt-8 flex max-w-4xl gap-3 rounded-2xl border bg-muted p-5">
         <ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
         <p className="min-w-0 text-sm text-muted-foreground">
-          <span className="font-semibold text-foreground">Basic tools remain free.</span> You'll
-          never need an account or a subscription to use the standard version of a {brand.name}{" "}
-          tool.
+          <span className="font-semibold text-foreground">Free to use, private by design.</span>{" "}
+          Your files are processed in your browser. Tools marked Coming soon are still in
+          development.
         </p>
       </div>
     </PageContainer>

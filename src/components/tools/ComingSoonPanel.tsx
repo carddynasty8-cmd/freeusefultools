@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check, Crown, Hammer, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Hammer, ShieldCheck } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { brand } from "@/config/brand";
@@ -9,7 +9,13 @@ import type { Category, Tool } from "@/types/tool";
  * Shown in the workspace slot until a tool is built. It previews what the
  * tool will do and never shows controls that do not work.
  */
-export function ComingSoonPanel({ tool, category }: { tool: Tool; category: Category | undefined }) {
+export function ComingSoonPanel({
+  tool,
+  category,
+}: {
+  tool: Tool;
+  category: Category | undefined;
+}) {
   return (
     <section
       aria-labelledby="coming-soon-title"
@@ -21,7 +27,10 @@ export function ComingSoonPanel({ tool, category }: { tool: Tool; category: Cate
             <Hammer className="size-3.5" aria-hidden="true" />
             In development
           </span>
-          <h2 id="coming-soon-title" className="mt-4 text-2xl font-bold text-foreground sm:text-3xl">
+          <h2
+            id="coming-soon-title"
+            className="mt-4 text-2xl font-bold text-foreground sm:text-3xl"
+          >
             {tool.name} is on the way
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
@@ -31,7 +40,7 @@ export function ComingSoonPanel({ tool, category }: { tool: Tool; category: Cate
           <p className="mt-5 flex items-start gap-2.5 text-sm text-muted-foreground">
             <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
             <span>
-              Like every {brand.name} tool, it's designed to run in your browser with no account
+              Like every {brand.name} tool, it will be free to use in your browser with no account
               needed.
             </span>
           </p>
@@ -62,25 +71,6 @@ export function ComingSoonPanel({ tool, category }: { tool: Tool; category: Cate
               </li>
             ))}
           </ul>
-          {tool.premiumFeatures.length > 0 ? (
-            <>
-              <h3 className="mt-6 flex items-center gap-1.5 font-sans text-sm font-semibold tracking-normal text-foreground">
-                <Crown className="size-4 text-primary" aria-hidden="true" />
-                Planned for Premium
-              </h3>
-              <ul className="mt-3 space-y-2">
-                {tool.premiumFeatures.map((feature) => (
-                  <li key={feature} className="flex gap-3 text-sm text-muted-foreground">
-                    <span
-                      className="mt-2 size-1.5 shrink-0 rounded-full bg-primary"
-                      aria-hidden="true"
-                    />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : null}
         </div>
       </div>
     </section>

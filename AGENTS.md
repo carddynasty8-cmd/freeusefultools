@@ -38,4 +38,5 @@ use the editor.
 - **Working tools** are composed from `src/components/tools/workspace/*` and registered in `src/components/tools/implementations.ts`; unregistered tools render `ComingSoonPanel`. Never render non-working controls. Why: no fake interfaces.
 - **Branding** lives in `src/config/brand.ts` and the tokens in `src/styles.css`; components use semantic tokens only. Light theme only.
 - **Page metadata** goes through `seo()` in `src/lib/seo.ts`.
+- **Local PDF and archive processing.** Load PDF.js with its bundled worker, pdf-lib and fflate from browser handlers or effects; never use a remote worker or upload documents. Why: standalone portability and on-device processing.
 - **`/admin` is unprotected.** Unlinked and noindex is not security: no sensitive data or working management actions there until auth exists. `__root.tsx` skips the site header and footer for `/admin`.

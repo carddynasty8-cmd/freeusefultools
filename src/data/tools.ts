@@ -179,6 +179,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "background-blur",
+    availability: "available",
     name: "Background Blur",
     description: "Blur the area around your subject to make it stand out.",
     icon: Droplets,
@@ -186,10 +187,26 @@ export const TOOLS: Tool[] = [
     popularity: 55,
     keywords: ["bokeh", "depth", "focus"],
     capabilities: [
-      "Mark the area to keep sharp with a brush or shape",
+      "Position an ellipse or rectangle focus area",
       "Adjust blur strength",
-      "Soft, natural edge transitions",
-      "Export at original size",
+      "Soft ellipse edges or rectangular focus",
+      "Export PNG or JPG within a 1600 px working limit",
+    ],
+    steps: [
+      "Add a JPG, PNG or WebP photo.",
+      "Position an ellipse or rectangle focus area and set blur strength.",
+      "Preview and download PNG or JPG.",
+    ],
+    faq: [
+      {
+        question: "Does it detect subjects automatically?",
+        answer: "No. Position and resize the focus area yourself. This tool uses no AI.",
+      },
+      {
+        question: "Are original dimensions preserved?",
+        answer:
+          "Images are fitted within 1600 pixels for phone performance. Ellipse edges are soft; rectangular focus areas have straight edges.",
+      },
     ],
   }),
   defineTool({
@@ -389,6 +406,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "favicon-generator",
+    availability: "available",
     name: "Favicon Generator",
     description: "Turn an image into favicons in every size a website needs.",
     icon: AppWindow,
@@ -400,6 +418,32 @@ export const TOOLS: Tool[] = [
       "ICO and PNG output",
       "Preview in a browser tab",
       "Download everything as one ZIP with the HTML tags",
+    ],
+    steps: [
+      "Add a JPG, PNG or WebP logo image.",
+      "Adjust padding, transparency and background color.",
+      "Preview and download ICO, PNG icons or the complete ZIP.",
+    ],
+    faq: [
+      {
+        question: "Which sizes are included?",
+        answer:
+          "PNG sizes 16, 32, 48, 180, 192 and 512 pixels. ICO contains 16, 32 and 48 pixel images.",
+      },
+      {
+        question: "How do I install the icons?",
+        answer:
+          "Place the files at your website root and add the included HTML tags to your page head. Replace My Website in the sample manifest with your own site name.",
+      },
+      {
+        question: "Can I keep transparency?",
+        answer:
+          "Yes. Transparent PNG artwork keeps its transparent areas. This setting does not remove a background already in your source image.",
+      },
+      {
+        question: "Are my images uploaded?",
+        answer: "No. All icons are created for free in your browser.",
+      },
     ],
   }),
   defineTool({
@@ -503,6 +547,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "photo-collage-maker",
+    availability: "available",
     name: "Photo Collage Maker",
     description: "Combine several photos into one clean collage.",
     icon: LayoutDashboard,
@@ -513,9 +558,35 @@ export const TOOLS: Tool[] = [
     keywords: ["grid", "combine photos", "layout"],
     capabilities: [
       "Ready-made grid layouts",
-      "Drag to reorder and reposition photos",
+      "Reorder photos and adjust crop positions",
       "Adjust spacing, borders and background",
       "Export at the size you need",
+    ],
+    steps: [
+      "Add up to 12 photos and arrange them with Earlier and Later.",
+      "Choose columns, canvas size, spacing, background and photo fit.",
+      "Preview your collage and download PNG or JPG for free.",
+    ],
+    faq: [
+      {
+        question: "Are my photos uploaded?",
+        answer: "No. Your collage is made entirely in your browser, without accounts or uploads.",
+      },
+      {
+        question: "How many photos can I add?",
+        answer:
+          "Add up to 12 JPG, PNG or WebP images, up to 20 MB each. Images are fitted within 1600 pixels for phone performance.",
+      },
+      {
+        question: "Will photos be cropped?",
+        answer:
+          "Fill cells crops edges to fill each cell. Adjust horizontal and vertical positioning, or choose Fit whole photos to show every photo completely.",
+      },
+      {
+        question: "What sizes can I export?",
+        answer:
+          "Choose square, landscape, portrait or custom dimensions from 256 to 2048 pixels per side, up to 4 megapixels total. Download PNG or JPG.",
+      },
     ],
   }),
   defineTool({
@@ -552,8 +623,9 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "social-media-resizer",
+    availability: "available",
     name: "Social Media Resizer",
-    description: "Resize one image for every major social platform.",
+    description: "Resize photos to common social media aspect ratios.",
     icon: Share2,
     category: "creator-tools",
     popularity: 72,
@@ -561,14 +633,32 @@ export const TOOLS: Tool[] = [
     premiumFeatures: ["Batch processing"],
     keywords: ["instagram", "facebook", "youtube", "post size", "story"],
     capabilities: [
-      "Up-to-date sizes for posts, stories and covers",
+      "Square, portrait, story and landscape presets",
       "Choose the focus area for each crop",
-      "Fill, fit or blur-fill backgrounds",
-      "Download every size at once",
+      "Fill or fit with a background color",
+      "Download PNG or JPG for the selected size",
+    ],
+    steps: [
+      "Add one photo.",
+      "Choose a square, portrait, story or landscape preset and adjust crop position.",
+      "Preview and download PNG or JPG.",
+    ],
+    faq: [
+      {
+        question: "Are these official platform requirements?",
+        answer:
+          "No. They are common aspect-ratio presets. Check the requirements of your destination before posting.",
+      },
+      {
+        question: "Can I avoid cropping?",
+        answer:
+          "Yes. Choose Fit whole photo and a background color. Sources are fitted within 1600 pixels.",
+      },
     ],
   }),
   defineTool({
     slug: "printable-sheet-maker",
+    availability: "available",
     name: "Printable Sheet Maker",
     description: "Lay out images on A4 or Letter pages ready for printing.",
     icon: Printer,
@@ -576,10 +666,26 @@ export const TOOLS: Tool[] = [
     popularity: 44,
     keywords: ["print", "a4", "letter", "labels", "pdf"],
     capabilities: [
-      "A4, Letter and custom page sizes",
+      "A4, US Letter and square paper",
       "Set copies, margins and spacing",
-      "Optional crop marks",
+      "Optional rectangular cell guides",
       "Export a print-ready PDF",
+    ],
+    steps: [
+      "Add images and choose how many copies of each.",
+      "Choose paper, grid, margins and spacing.",
+      "Download PNG or PDF; print PDF at Actual size / 100%.",
+    ],
+    faq: [
+      {
+        question: "Which paper sizes are supported?",
+        answer: "A4, US Letter and 6-inch square paper at 96 or 150 DPI.",
+      },
+      {
+        question: "What happens when there are too many images?",
+        answer:
+          "Export is blocked rather than dropping images. Increase rows or columns or reduce copies. Sources are fitted within 800 pixels.",
+      },
     ],
   }),
   defineTool({
@@ -601,6 +707,7 @@ export const TOOLS: Tool[] = [
   // ───────────── File Converters ─────────────
   defineTool({
     slug: "jpg-to-png",
+    availability: "available",
     name: "JPG to PNG",
     description: "Convert JPG images to PNG format.",
     icon: ArrowRightLeft,
@@ -610,8 +717,34 @@ export const TOOLS: Tool[] = [
     capabilities: [
       "Convert one or several JPG files",
       "No quality loss in conversion",
-      "Keeps original dimensions",
+      "Keeps dimensions up to a 4-megapixel working limit",
       "Download instantly",
+    ],
+    steps: [
+      "Add up to 12 JPG or JPEG images.",
+      "Preview the automatically converted PNG files.",
+      "Download each PNG or convert more images.",
+    ],
+    faq: [
+      {
+        question: "Does PNG improve JPG quality?",
+        answer:
+          "No. PNG encoding is lossless, but it cannot restore detail already lost in the JPG.",
+      },
+      {
+        question: "Are dimensions preserved?",
+        answer:
+          "Yes, unless your photo exceeds the 4-megapixel working limit. Large photos are reduced to protect your device.",
+      },
+      {
+        question: "Can I convert multiple JPG files?",
+        answer:
+          "Yes. Add up to 12 images, up to 20 MB each, and download their PNG versions individually.",
+      },
+      {
+        question: "Are my files uploaded?",
+        answer: "No. Conversion is free and runs entirely on your device.",
+      },
     ],
   }),
   defineTool({
@@ -661,6 +794,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "image-to-pdf",
+    availability: "available",
     name: "Image to PDF",
     description: "Combine one or more images into a single PDF.",
     icon: FileStack,
@@ -673,9 +807,36 @@ export const TOOLS: Tool[] = [
       "Set margins and fit",
       "Download one PDF",
     ],
+    steps: [
+      "Add up to 20 images and arrange their page order.",
+      "Choose page size, orientation, margins and image fit.",
+      "Preview a page and download your PDF for free.",
+    ],
+    faq: [
+      {
+        question: "How are images placed in the PDF?",
+        answer:
+          "Each image becomes one page in the order shown. Use Earlier and Later to change page order.",
+      },
+      {
+        question: "Which page sizes are available?",
+        answer:
+          "Choose A4, US Letter or image-sized pages at 96 DPI. Fixed page sizes support portrait and landscape orientation.",
+      },
+      {
+        question: "Will my images change?",
+        answer:
+          "Images are fitted within 1600 pixels and embedded as high-quality JPG. Transparent areas become white. Fit whole image avoids cropping; Fill page area crops edges.",
+      },
+      {
+        question: "Are my images uploaded?",
+        answer: "No. Your PDF is created entirely on your device without accounts or uploads.",
+      },
+    ],
   }),
   defineTool({
     slug: "pdf-to-jpg",
+    availability: "available",
     name: "PDF to JPG",
     description: "Turn PDF pages into JPG images.",
     icon: FileInput,
@@ -687,6 +848,31 @@ export const TOOLS: Tool[] = [
       "Choose image quality and resolution",
       "Preview pages before converting",
       "Download individually or as a ZIP",
+    ],
+    steps: [
+      "Add an unlocked PDF up to 30 MB and 100 pages.",
+      "Choose up to 20 pages, JPEG quality and resolution.",
+      "Preview and download individual JPG images or all selected pages as a ZIP.",
+    ],
+    faq: [
+      {
+        question: "Can I convert selected pages?",
+        answer:
+          "Yes. Enter page numbers or ranges such as 1, 3-5. Convert up to 20 pages at once; PDFs may contain up to 100 pages.",
+      },
+      {
+        question: "What resolution can I choose?",
+        answer:
+          "Choose 72, 96 or 144 DPI. Pages are capped at 2 megapixels and 2048 pixels per edge for reliable phone performance.",
+      },
+      {
+        question: "Are password-protected PDFs supported?",
+        answer: "No. Use an unlocked copy of the PDF.",
+      },
+      {
+        question: "Are my PDFs uploaded?",
+        answer: "No. Your PDF and JPEG images stay on your device. Downloads are free.",
+      },
     ],
   }),
   defineTool({
@@ -721,17 +907,44 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "pdf-compressor",
+    availability: "available",
     name: "PDF Compressor",
-    description: "Reduce the file size of PDF documents.",
+    description: "Optimize PDF file size without lowering image quality.",
     icon: FileArchive,
     category: "file-converters",
     popularity: 69,
     keywords: ["reduce pdf size", "shrink pdf"],
     capabilities: [
-      "Choose a compression level",
+      "Lossless document-structure optimization",
       "See the size before and after",
       "Keeps text sharp and selectable",
-      "Download the smaller PDF",
+      "Keeps the original if optimization is not smaller",
+    ],
+    steps: [
+      "Add an unlocked PDF up to 30 MB and 100 pages.",
+      "Compare original size and optimized size.",
+      "Download the smaller version, or your unchanged original if no savings were found.",
+    ],
+    faq: [
+      {
+        question: "Will every PDF become smaller?",
+        answer:
+          "No. This lossless mode optimizes document structure. Already optimized or image-heavy PDFs may not shrink. The download is never larger than the original.",
+      },
+      {
+        question: "Does this reduce image quality?",
+        answer:
+          "No. It does not recompress photos or rasterize pages, so text remains selectable where it was selectable originally.",
+      },
+      {
+        question: "Can I compress protected or signed PDFs?",
+        answer:
+          "Password-protected PDFs are not supported. Optimizing digitally signed PDFs can invalidate signatures; use an unsigned copy and review important downloads.",
+      },
+      {
+        question: "Are my PDFs uploaded?",
+        answer: "No. Optimization is free and takes place entirely in your browser.",
+      },
     ],
   }),
 
@@ -766,6 +979,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "barcode-generator",
+    availability: "available",
     name: "Barcode Generator",
     description: "Generate standard barcodes for products and inventory.",
     icon: Barcode,
@@ -774,14 +988,41 @@ export const TOOLS: Tool[] = [
     acceptsFiles: false,
     keywords: ["ean", "upc", "code 128"],
     capabilities: [
-      "EAN, UPC, Code 128 and Code 39",
+      "EAN-13, EAN-8, UPC-A and Code 128",
       "Adjust size and label text",
       "Checks that your number is valid",
       "Download as PNG or SVG",
     ],
+    steps: [
+      "Choose Code 128, EAN-13, EAN-8 or UPC-A and enter a value.",
+      "Adjust bar height, colors and visible text.",
+      "Download PNG or SVG and scan-test before printing.",
+    ],
+    faq: [
+      {
+        question: "Are check digits added?",
+        answer:
+          "Yes. For EAN and UPC, enter the digits without the check digit to add it automatically, or include a check digit to validate it.",
+      },
+      {
+        question: "Does this register a retail barcode?",
+        answer:
+          "No. Generating an image does not assign or register a product identifier. Use identifiers you are authorized to use.",
+      },
+      {
+        question: "Can I customize colors?",
+        answer:
+          "Yes, with sufficient contrast between dark bars and a light background. Quiet space is included. Scan-test the final download.",
+      },
+      {
+        question: "Does this use a paid service?",
+        answer: "No. Barcode generation is free and runs on your device.",
+      },
+    ],
   }),
   defineTool({
     slug: "password-generator",
+    availability: "available",
     name: "Password Generator",
     description: "Create strong, random passwords on your own device.",
     icon: KeyRound,
@@ -791,13 +1032,31 @@ export const TOOLS: Tool[] = [
     keywords: ["secure", "random", "passphrase"],
     capabilities: [
       "Choose length and character types",
-      "Memorable passphrase option",
-      "Strength indicator",
+      "Exclude similar characters",
+      "Generate up to 10 passwords at once",
       "Generated locally and never sent anywhere",
+    ],
+    steps: [
+      "Choose length, character types and number of passwords.",
+      "Generate passwords automatically or use Generate new passwords.",
+      "Copy a unique password and store it safely.",
+    ],
+    faq: [
+      {
+        question: "How are passwords generated?",
+        answer:
+          "Your device\u2019s cryptographic random generator selects characters without modulo bias. Each password includes every selected character type.",
+      },
+      {
+        question: "Are passwords stored?",
+        answer:
+          "No. This tool does not save or send passwords. Use a password manager, a unique password for each account and multi-factor authentication when available.",
+      },
     ],
   }),
   defineTool({
     slug: "aspect-ratio-calculator",
+    availability: "available",
     name: "Aspect Ratio Calculator",
     description: "Calculate dimensions that keep the same aspect ratio.",
     icon: Ratio,
@@ -810,6 +1069,22 @@ export const TOOLS: Tool[] = [
       "Common ratio presets",
       "Find the ratio of any dimensions",
       "Visual preview of the shape",
+    ],
+    steps: [
+      "Enter original dimensions or select a ratio preset.",
+      "Enter a new width or height.",
+      "Read the simplified ratio and linked dimension.",
+    ],
+    faq: [
+      {
+        question: "How is the ratio simplified?",
+        answer: "Whole-number dimensions are divided by their greatest common divisor.",
+      },
+      {
+        question: "Are new dimensions exact?",
+        answer:
+          "The calculated dimension is rounded to the nearest whole number, which may cause a small ratio difference.",
+      },
     ],
   }),
   defineTool({
@@ -830,6 +1105,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "unit-converter",
+    availability: "available",
     name: "Unit Converter",
     description: "Convert length, weight, temperature and other everyday units.",
     icon: Scale,
@@ -838,14 +1114,40 @@ export const TOOLS: Tool[] = [
     acceptsFiles: false,
     keywords: ["metric", "imperial", "cm to inches", "kg to lbs"],
     capabilities: [
-      "Length, weight, temperature, area and volume",
+      "Length, weight, temperature, area, volume and speed",
       "Metric and imperial",
       "Results update as you type",
       "Swap units in one click",
     ],
+    steps: [
+      "Choose a unit category and enter a value.",
+      "Choose the source and destination units, or swap them.",
+      "Read or copy the automatically updated result.",
+    ],
+    faq: [
+      {
+        question: "Which categories are supported?",
+        answer: "Length, weight or mass, temperature, area, volume and speed.",
+      },
+      {
+        question: "Which gallon definition is used?",
+        answer:
+          "Volume units use US customary gallons, quarts, cups and fluid ounces, not Imperial gallons.",
+      },
+      {
+        question: "How precise are results?",
+        answer:
+          "Conversions use standard factors and show up to 12 significant digits. Displayed values are rounded.",
+      },
+      {
+        question: "Is it free?",
+        answer: "Yes. All calculations happen on your device, without accounts or paid services.",
+      },
+    ],
   }),
   defineTool({
     slug: "percentage-calculator",
+    availability: "available",
     name: "Percentage Calculator",
     description: "Work out percentages, increases and decreases in seconds.",
     icon: Percent,
@@ -859,9 +1161,36 @@ export const TOOLS: Tool[] = [
       "Add or subtract a percentage",
       "Clear step-by-step working",
     ],
+    steps: [
+      "Choose a percentage calculation type.",
+      "Enter both numbers to calculate automatically.",
+      "Read the formula and copy the result.",
+    ],
+    faq: [
+      {
+        question: "Which calculations are available?",
+        answer:
+          "Percentage of a number, what percentage one number is of another, percentage change, increase and decrease by a percentage.",
+      },
+      {
+        question: "How is percentage change calculated?",
+        answer:
+          "New value minus original value, divided by the absolute original value, times 100. Percentage change from zero is undefined.",
+      },
+      {
+        question: "How are results rounded?",
+        answer:
+          "Results display up to six decimal places. Calculations use the entered numbers before display rounding.",
+      },
+      {
+        question: "Is this calculator free?",
+        answer: "Yes. Calculations run on your device, without accounts or uploads.",
+      },
+    ],
   }),
   defineTool({
     slug: "word-counter",
+    availability: "available",
     name: "Word Counter",
     description: "Count words, characters, sentences and reading time.",
     icon: WholeWord,
@@ -873,7 +1202,23 @@ export const TOOLS: Tool[] = [
       "Words, characters, sentences and paragraphs",
       "Reading and speaking time",
       "Updates as you type",
-      "Checks against common length limits",
+      "Optional word and character limits",
+    ],
+    steps: [
+      "Type or paste text.",
+      "Read live counts and estimated reading and speaking time.",
+      "Set optional word or character limits and copy your text.",
+    ],
+    faq: [
+      {
+        question: "How are characters and words counted?",
+        answer:
+          "Unicode-aware word and grapheme segmentation is used. Emoji count as visible characters. Paragraphs are separated by blank lines; sentence counts are punctuation-based estimates.",
+      },
+      {
+        question: "How is reading time estimated?",
+        answer: "Reading assumes 200 words per minute and speaking assumes 130. Actual times vary.",
+      },
     ],
   }),
 ];

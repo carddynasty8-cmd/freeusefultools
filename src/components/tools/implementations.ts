@@ -9,6 +9,21 @@ import { QrCodeGenerator } from "./qr-code-generator/QrCodeGenerator";
 import { ImageConverter } from "./image-converter/ImageConverter";
 import { PatternGenerator } from "./pattern-generator/PatternGenerator";
 import { StickerSheetMaker } from "./sticker-sheet-maker/StickerSheetMaker";
+import { PhotoCollageMaker } from "./photo-collage-maker/PhotoCollageMaker";
+import { ImageToPdf } from "./image-to-pdf/ImageToPdf";
+import { JpgToPng } from "./jpg-to-png/JpgToPng";
+import { PdfCompressor } from "./pdf-compressor/PdfCompressor";
+import { PdfToJpg } from "./pdf-to-jpg/PdfToJpg";
+import { FaviconGenerator } from "./favicon-generator/FaviconGenerator";
+import { BarcodeGenerator } from "./barcode-generator/BarcodeGenerator";
+import { PercentageCalculator } from "./percentage-calculator/PercentageCalculator";
+import { UnitConverter } from "./unit-converter/UnitConverter";
+import { SocialMediaResizer } from "./social-media-resizer/SocialMediaResizer";
+import { PrintableSheetMaker } from "./printable-sheet-maker/PrintableSheetMaker";
+import { WordCounter } from "./word-counter/WordCounter";
+import { PasswordGenerator } from "./password-generator/PasswordGenerator";
+import { BackgroundBlur } from "./background-blur/BackgroundBlur";
+import { AspectRatioCalculator } from "./aspect-ratio-calculator/AspectRatioCalculator";
 
 /**
  * Working tools, keyed by slug. To ship a tool, build it from the shared parts in
@@ -24,6 +39,21 @@ export const toolImplementations: Record<string, ComponentType<{ tool: Tool }>> 
   "qr-code-generator": QrCodeGenerator,
   "pattern-generator": PatternGenerator,
   "sticker-sheet-maker": StickerSheetMaker,
+  "photo-collage-maker": PhotoCollageMaker,
+  "image-to-pdf": ImageToPdf,
+  "jpg-to-png": JpgToPng,
+  "pdf-compressor": PdfCompressor,
+  "pdf-to-jpg": PdfToJpg,
+  "favicon-generator": FaviconGenerator,
+  "barcode-generator": BarcodeGenerator,
+  "percentage-calculator": PercentageCalculator,
+  "unit-converter": UnitConverter,
+  "social-media-resizer": SocialMediaResizer,
+  "printable-sheet-maker": PrintableSheetMaker,
+  "word-counter": WordCounter,
+  "password-generator": PasswordGenerator,
+  "background-blur": BackgroundBlur,
+  "aspect-ratio-calculator": AspectRatioCalculator,
 };
 
 export function getToolImplementation(tool: Tool): ComponentType<{ tool: Tool }> | undefined {
