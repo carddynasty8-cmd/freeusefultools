@@ -160,7 +160,7 @@ export function SvgEditor({ tool }: { tool: Tool }) {
         title={opening ? "Opening SVG…" : "Choose an SVG file"}
         hint="Up to 2 MB · No external images, styles, scripts, or fonts"
       />
-      <SettingsPanel title="SVG code">
+      <SettingsPanel title="Edit the code">
         <Label>
           SVG code
           <Textarea
