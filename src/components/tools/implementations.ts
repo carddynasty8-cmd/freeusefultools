@@ -13,7 +13,12 @@ import { ImageCompressor } from "./image-compressor/ImageCompressor";
 import { ImageResizer } from "./image-resizer/ImageResizer";
 import { ColorPaletteGenerator } from "./color-palette-generator/ColorPaletteGenerator";
 import { QrCodeGenerator } from "./qr-code-generator/QrCodeGenerator";
-import { ImageConverter, PngToJpg } from "./image-converter/ImageConverter";
+import {
+  ImageConverter,
+  PngToJpg,
+  PngToWebp,
+  WebpConverter,
+} from "./image-converter/ImageConverter";
 import { PatternGenerator } from "./pattern-generator/PatternGenerator";
 import { StickerSheetMaker } from "./sticker-sheet-maker/StickerSheetMaker";
 import { PhotoCollageMaker } from "./photo-collage-maker/PhotoCollageMaker";
@@ -31,6 +36,15 @@ import { WordCounter } from "./word-counter/WordCounter";
 import { PasswordGenerator } from "./password-generator/PasswordGenerator";
 import { BackgroundBlur } from "./background-blur/BackgroundBlur";
 import { AspectRatioCalculator } from "./aspect-ratio-calculator/AspectRatioCalculator";
+import { ColorConverter } from "./color-converter/ColorConverter";
+import { FontPairing } from "./font-pairing/FontPairing";
+import { TextToSvg } from "./text-to-svg/TextToSvg";
+import { SvgEditor } from "./svg-editor/SvgEditor";
+import { ImageTiling } from "./image-tiling/ImageTiling";
+import { MockupCreator } from "./mockup-creator/MockupCreator";
+import { ImageFrame } from "./image-frame/ImageFrame";
+import { PdfMerger } from "./pdf-tools/PdfMerger";
+import { PdfSplitter } from "./pdf-tools/PdfSplitter";
 import { FileSizeCalculator } from "./file-size-calculator/FileSizeCalculator";
 
 /**
@@ -73,6 +87,17 @@ export const toolImplementations: Record<string, ComponentType<{ tool: Tool }>> 
   "aspect-ratio-calculator": AspectRatioCalculator,
   "file-size-calculator": FileSizeCalculator,
   "png-to-jpg": PngToJpg,
+  "png-to-webp": PngToWebp,
+  "webp-converter": WebpConverter,
+  "hex-rgb-hsl-converter": ColorConverter,
+  "font-pairing": FontPairing,
+  "text-to-svg": TextToSvg,
+  "svg-editor": SvgEditor,
+  "image-tiling-generator": ImageTiling,
+  "mockup-creator": MockupCreator,
+  "image-frame-generator": ImageFrame,
+  "pdf-merger": PdfMerger,
+  "pdf-splitter": PdfSplitter,
 };
 
 export function getToolImplementation(tool: Tool): ComponentType<{ tool: Tool }> | undefined {

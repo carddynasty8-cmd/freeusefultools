@@ -38,8 +38,8 @@ function AboutPage() {
       <section>
         <h2>Where things stand</h2>
         <p>
-          The tools are in development and are marked "Coming soon" until they're ready. You can{" "}
-          <Link to="/tools">browse the full list</Link> to see what's planned.
+          Every tool listed is ready to use, free, in your browser. You can{" "}
+          <Link to="/tools">browse the full list</Link> to find what you need.
         </p>
       </section>
     </TextPage>

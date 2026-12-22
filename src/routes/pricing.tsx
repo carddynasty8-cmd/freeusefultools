@@ -54,8 +54,7 @@ function PricingPage() {
         <ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
         <p className="min-w-0 text-sm text-muted-foreground">
           <span className="font-semibold text-foreground">Free to use, private by design.</span>{" "}
-          Your files are processed in your browser. Tools marked Coming soon are still in
-          development.
+          Your files are processed in your browser.
         </p>
       </div>
     </PageContainer>

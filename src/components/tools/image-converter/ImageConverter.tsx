@@ -31,12 +31,31 @@ interface Result {
 export function PngToJpg({ tool }: { tool: Tool }) {
   return <ImageConverter tool={tool} pngToJpg />;
 }
+export function PngToWebp({ tool }: { tool: Tool }) {
+  return <ImageConverter tool={tool} webp="png" />;
+}
+export function WebpConverter({ tool }: { tool: Tool }) {
+  return <ImageConverter tool={tool} webp="any" />;
+}
 
-export function ImageConverter({ tool, pngToJpg = false }: { tool: Tool; pngToJpg?: boolean }) {
+/**
+ * webp="png" is PNG to WEBP (fixed output). webp="any" is the WEBP Converter: WEBP becomes
+ * JPG or PNG, and JPG or PNG becomes WEBP.
+ */
+export function ImageConverter({
+  tool,
+  pngToJpg = false,
+  webp,
+}: {
+  tool: Tool;
+  pngToJpg?: boolean;
+  webp?: "png" | "any";
+}) {
+  const pngOnly = pngToJpg || webp === "png";
   const [image, setImage] = useState<LocalImage | null>(null);
   const [originalUrl, setOriginalUrl] = useState("");
   const [result, setResult] = useState<Result | null>(null);
-  const [format, setFormat] = useState<OutputFormat>(pngToJpg ? "jpeg" : "png");
+  const [format, setFormat] = useState<OutputFormat>(pngToJpg ? "jpeg" : webp ? "webp" : "png");
   const [background, setBackground] = useState("#ffffff");
   const [quality, setQuality] = useState(90);
   const [keepTransparency, setKeepTransparency] = useState(true);
@@ -81,13 +100,23 @@ export function ImageConverter({ tool, pngToJpg = false }: { tool: Tool; pngToJp
     try {
       const opened = await openLocalImage(file);
       if (token !== pick.current) return;
-      if (pngToJpg && opened.format !== "png") throw new Error("Choose a PNG image for this tool.");
+      if (pngOnly && opened.format !== "png") throw new Error("Choose a PNG image for this tool.");
       const preview = await encodeCanvas(opened.canvas, "png", 1);
       if (token !== pick.current) return;
       const url = URL.createObjectURL(preview);
       urls.current.original = url;
       setOriginalUrl(url);
-      setFormat(pngToJpg ? "jpeg" : opened.format === "png" ? "webp" : "png");
+      setFormat(
+        pngToJpg
+          ? "jpeg"
+          : webp
+            ? opened.format === "webp"
+              ? "jpeg"
+              : "webp"
+            : opened.format === "png"
+              ? "webp"
+              : "png",
+      );
       setBackground("#ffffff");
       setQuality(90);
       setKeepTransparency(true);
@@ -138,7 +167,11 @@ export function ImageConverter({ tool, pngToJpg = false }: { tool: Tool; pngToJp
       <p className="rounded-xl border bg-accent p-4 text-sm text-accent-foreground">
         {pngToJpg
           ? "Convert PNG to JPG automatically, for free. Adjust quality and choose a background color for transparent areas. Your image stays on your device."
-          : "Pick an image and it converts automatically. Change the format or settings to update the preview. Your images stay on your device."}
+          : webp === "png"
+            ? "Convert PNG to WEBP automatically, for free. Adjust quality and see how the file size changes. Your image stays on your device."
+            : webp === "any"
+              ? "Convert WEBP to JPG or PNG, or turn a JPG or PNG into WEBP, for free. It converts automatically and your image stays on your device."
+              : "Pick an image and it converts automatically. Change the format or settings to update the preview. Your images stay on your device."}
       </p>
       <input
         ref={filesInput}
@@ -170,22 +203,22 @@ export function ImageConverter({ tool, pngToJpg = false }: { tool: Tool; pngToJp
       <ToolWorkspace>
         <div hidden={!!image}>
           <UploadArea
-            accept={pngToJpg ? "image/png" : "image/*"}
+            accept={pngOnly ? "image/png" : "image/*"}
             onFiles={(files) => void upload(files)}
             disabled={opening}
             title={
               opening
                 ? "Opening image…"
-                : `Add ${pngToJpg ? "a PNG" : "an image"} to use ${tool.name}`
+                : `Add ${pngOnly ? "a PNG" : "an image"} to use ${tool.name}`
             }
-            hint={`${pngToJpg ? "PNG" : "JPG, PNG or WebP"} · Up to 20 MB · Large photos are reduced to 4 megapixels`}
+            hint={`${pngOnly ? "PNG" : webp ? "WEBP, JPG or PNG" : "JPG, PNG or WebP"} · Up to 20 MB · Large photos are reduced to 4 megapixels`}
           />
         </div>
         {image && (
           <>
             <SettingsPanel title="Conversion settings">
               <div className="grid gap-5 sm:grid-cols-2">
-                {!pngToJpg && (
+                {!pngOnly && !(webp && image.format !== "webp") && (
                   <div className="space-y-2">
                     <Label htmlFor="convert-format">Output format</Label>
                     <Select value={format} onValueChange={(v) => setFormat(v as OutputFormat)}>
@@ -195,7 +228,7 @@ export function ImageConverter({ tool, pngToJpg = false }: { tool: Tool; pngToJp
                       <SelectContent>
                         <SelectItem value="jpeg">JPG</SelectItem>
                         <SelectItem value="png">PNG</SelectItem>
-                        <SelectItem value="webp">WebP</SelectItem>
+                        {!webp && <SelectItem value="webp">WebP</SelectItem>}
                       </SelectContent>
                     </Select>
                   </div>
@@ -240,7 +273,9 @@ export function ImageConverter({ tool, pngToJpg = false }: { tool: Tool; pngToJp
                 )}
               </div>
               <p className="text-xs text-muted-foreground">
-                {pngToJpg ? (
+                {webp ? (
+                  "WEBP files are usually smaller than PNG or JPG at similar quality. Lower quality makes smaller files but loses detail; 100% keeps the most detail. WEBP and PNG can keep transparent areas, while JPG fills them with white. Some older browsers cannot create WEBP; if yours cannot, you will see a message instead of a file. Dimensions stay the same unless your image exceeds 4 megapixels."
+                ) : pngToJpg ? (
                   "JPG cannot keep transparency: transparent areas are filled with your chosen background color. Lower quality may make smaller files but lose detail. Dimensions stay the same unless your image exceeds 4 megapixels; larger images are reduced for phone performance. Conversion does not always make files smaller."
                 ) : (
                   <>
@@ -289,6 +324,13 @@ export function ImageConverter({ tool, pngToJpg = false }: { tool: Tool; pngToJp
                       ? `${image.canvas.width} × ${image.canvas.height} px · ${sizeLabel(result.size)} · ${extension(result.format).toUpperCase()}`
                       : "Preparing your result…"}
                 </p>
+                {webp && result && !busy && (
+                  <p className="mt-1 text-sm font-medium">
+                    {result.size < image.original.size
+                      ? `${Math.round((1 - result.size / image.original.size) * 100)}% smaller than your original file`
+                      : "Not smaller than your original file. Try a lower quality."}
+                  </p>
+                )}
                 {result && (
                   <img
                     src={result.href}
@@ -303,10 +345,16 @@ export function ImageConverter({ tool, pngToJpg = false }: { tool: Tool; pngToJp
                   <DownloadButton
                     href={busy ? undefined : result?.href}
                     fileName={`${image.name}-converted.${extension(result?.format ?? format)}`}
-                    label={pngToJpg ? "Download JPG" : "Download converted image"}
+                    label={
+                      pngToJpg
+                        ? "Download JPG"
+                        : webp === "png"
+                          ? "Download WEBP"
+                          : "Download converted image"
+                    }
                   />
                   <RestartButton variant="outline" size="lg" onRestart={reset}>
-                    {pngToJpg ? "Convert another PNG" : "Convert another image"}
+                    {pngOnly ? "Convert another PNG" : "Convert another image"}
                   </RestartButton>
                 </div>
               </section>

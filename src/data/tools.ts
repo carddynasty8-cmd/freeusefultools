@@ -504,6 +504,24 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "hex-rgb-hsl-converter",
+    availability: "available",
+    steps: [
+      "Type or paste a color into the HEX, RGB or HSL field, or use the color picker.",
+      "The other formats update as you type. Use the opacity slider for a see-through color.",
+      "Copy the value you need in CSS format.",
+    ],
+    faq: [
+      {
+        question: "Which formats can I type?",
+        answer:
+          "HEX with 3, 4, 6 or 8 digits, RGB or RGBA such as rgb(99, 102, 241), and HSL or HSLA such as hsl(239, 84%, 67%).",
+      },
+      {
+        question: "Why do the numbers shift slightly when converting back?",
+        answer:
+          "HSL values are rounded to whole numbers, so a round trip through HSL can differ from the original by a tiny amount.",
+      },
+    ],
     name: "HEX/RGB/HSL Converter",
     description: "Convert colour values between HEX, RGB and HSL.",
     icon: Hash,
@@ -513,13 +531,36 @@ export const TOOLS: Tool[] = [
     keywords: ["colour code", "convert color", "rgba"],
     capabilities: [
       "Type in any format and see the others update",
-      "Supports alpha transparency",
-      "Live colour preview",
+      "Supports opacity with 8-digit HEX, RGBA and HSLA",
+      "Live color preview",
       "Copy values in CSS format",
     ],
   }),
   defineTool({
     slug: "font-pairing",
+    availability: "available",
+    steps: [
+      "Browse the pairings, or narrow them by style.",
+      "Type your own heading and body text to see each pair with real words.",
+      "Select a pairing and copy its CSS and font link for your website.",
+    ],
+    faq: [
+      {
+        question: "Are these fonts free to use?",
+        answer:
+          "The fonts shown are open-source families published on Google Fonts under open licenses. Check each font's license page before commercial use.",
+      },
+      {
+        question: "Is anything loaded from another service?",
+        answer:
+          "Yes. The font previews are loaded from Google Fonts so you can see the real typefaces. The text you type stays on your device.",
+      },
+      {
+        question: "How were the pairings chosen?",
+        answer:
+          "They are a hand-picked list of well-known combinations. Nothing is generated automatically.",
+      },
+    ],
     name: "Font Pairing",
     description: "Browse curated heading and body font combinations.",
     icon: Type,
@@ -530,8 +571,8 @@ export const TOOLS: Tool[] = [
     capabilities: [
       "Hand-picked heading and body pairings",
       "Preview with your own text",
-      "Filter by style and mood",
-      "Copy font names and CSS",
+      "Filter by style",
+      "Copy font names, CSS and the font link",
     ],
   }),
   defineTool({
@@ -612,6 +653,29 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "text-to-svg",
+    availability: "available",
+    steps: [
+      "Type your text and choose one of the bundled fonts.",
+      "Set the size, letter spacing, alignment, fill and optional outline.",
+      "Download the SVG or a PNG, or copy the SVG code.",
+    ],
+    faq: [
+      {
+        question: "Is the text really converted to outlines?",
+        answer:
+          "Yes. Every letter becomes vector path data, so the SVG looks the same on any device without the font installed. It can no longer be edited as text.",
+      },
+      {
+        question: "Which characters are supported?",
+        answer:
+          "The bundled open-source fonts cover Latin letters, numbers and common punctuation. Emoji and other scripts are not supported.",
+      },
+      {
+        question: "Can I use my own font?",
+        answer:
+          "Not yet. The tool uses five bundled open-source fonts.",
+      },
+    ],
     name: "Text to SVG",
     description: "Turn text into scalable SVG outlines.",
     icon: TypeOutline,
@@ -621,25 +685,46 @@ export const TOOLS: Tool[] = [
     keywords: ["vector text", "outline", "lettering"],
     capabilities: [
       "Convert text to vector paths",
-      "Choose font, size and spacing",
-      "Set fill and stroke",
-      "Download or copy the SVG",
+      "Choose font, size, spacing and alignment",
+      "Set fill and outline",
+      "Download SVG or PNG, or copy the code",
     ],
   }),
   defineTool({
     slug: "svg-editor",
+    availability: "available",
+    steps: [
+      "Choose an SVG file or paste its code.",
+      "Change its colors, width, rotation and flipping, or edit the code directly.",
+      "Check the live preview, then download the edited SVG or a PNG.",
+    ],
+    faq: [
+      {
+        question: "What can I edit?",
+        answer:
+          "You can replace hex colors used by fills, strokes and gradient stops, set the output width, rotate in quarter turns, flip, add a background, and edit the SVG code itself with a live preview. There is no drag-and-drop shape editing.",
+      },
+      {
+        question: "Why was my SVG rejected?",
+        answer:
+          "For safety the editor accepts self-contained static SVGs only: no scripts, inline styles, embedded images, animation or external references.",
+      },
+      {
+        question: "Is my file uploaded?",
+        answer:
+          "No. Everything happens in your browser, and your file is not sent to a server.",
+      },
+    ],
     name: "SVG Editor",
-    description: "Make quick edits to SVG files right in your browser.",
+    description: "Recolor, resize, rotate and tidy SVG files right in your browser.",
     icon: PenTool,
     category: "design-tools",
     popularity: 48,
-    access: "premium",
-    premiumFeatures: ["Full editor access", "Saved projects"],
-    keywords: ["vector", "edit svg", "paths"],
+    keywords: ["vector", "edit svg", "recolor svg"],
     capabilities: [
-      "Move, resize and recolour shapes",
-      "Edit paths and text",
-      "Clean up and optimise SVG code",
+      "Recolor fills, strokes and gradient stops",
+      "Resize, rotate and flip",
+      "Edit the SVG code with a live preview",
       "Export as SVG or PNG",
     ],
   }),
@@ -739,6 +824,29 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "image-tiling-generator",
+    availability: "available",
+    steps: [
+      "Add an image.",
+      "Choose a layout, then set the tile width, columns, rows and gap.",
+      "Check the preview and download the tiled image.",
+    ],
+    faq: [
+      {
+        question: "What is the difference between the layouts?",
+        answer:
+          "Grid repeats the image as it is. Mirror flips alternate tiles so edges meet. Brick shifts alternate rows by half a tile, and half drop shifts alternate columns.",
+      },
+      {
+        question: "How large can the result be?",
+        answer:
+          "Up to 6 megapixels. If your settings go over that, reduce the tile width, columns, rows or gap.",
+      },
+      {
+        question: "Is my image uploaded?",
+        answer:
+          "No. Everything happens in your browser, and your file is not sent to a server.",
+      },
+    ],
     name: "Image Tiling Generator",
     description: "Repeat an image across a canvas in rows and columns.",
     icon: Grid2x2,
@@ -748,24 +856,45 @@ export const TOOLS: Tool[] = [
     capabilities: [
       "Set rows, columns and gaps",
       "Mirror or offset alternate tiles",
-      "Choose the canvas size",
+      "Choose the tile size",
       "Export as one image",
     ],
   }),
   defineTool({
     slug: "mockup-creator",
+    availability: "available",
+    steps: [
+      "Add a screenshot or design.",
+      "Choose a phone, tablet, laptop, browser window or framed poster, and whether the design fills or fits the screen.",
+      "Set the colors, margin and shadow, then download the mockup.",
+    ],
+    faq: [
+      {
+        question: "Are these real product photos?",
+        answer:
+          "No. The mockups are clean drawn frames, which keeps the tool fast and private. There are no apparel or photo-based templates.",
+      },
+      {
+        question: "What size should my design be?",
+        answer:
+          "Screens are 720 × 1560 px for the phone, 1200 × 1600 px for the tablet and 1600 × 1000 px for the laptop and browser. Other sizes are scaled to fill or fit.",
+      },
+      {
+        question: "Is my design uploaded?",
+        answer:
+          "No. Everything happens in your browser, and your file is not sent to a server.",
+      },
+    ],
     name: "Mockup Creator",
-    description: "Place your designs on product and device mockups.",
+    description: "Place your designs in device, browser and poster mockups.",
     icon: MonitorSmartphone,
     category: "creator-tools",
     popularity: 64,
-    access: "premium",
-    premiumFeatures: ["Mockup template library", "High-resolution export"],
-    keywords: ["product", "device", "t-shirt", "preview"],
+    keywords: ["device", "screenshot", "phone frame", "preview"],
     capabilities: [
-      "Device, print and apparel templates",
-      "Position and scale your design",
-      "Change background colours",
+      "Phone, tablet, laptop, browser and poster mockups",
+      "Fill the screen or fit the whole design",
+      "Change device and background colors",
       "Export presentation-ready images",
     ],
   }),
@@ -838,6 +967,29 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "image-frame-generator",
+    availability: "available",
+    steps: [
+      "Add a photo.",
+      "Choose a classic, modern or instant-photo style and adjust the frame, mat and colors.",
+      "Add an optional caption and download the framed image.",
+    ],
+    faq: [
+      {
+        question: "Does framing change my photo?",
+        answer:
+          "No. The frame is added around the photo, which keeps its working size. Photos over 4 megapixels are reduced first to protect your device.",
+      },
+      {
+        question: "How is this different from Image Border?",
+        answer:
+          "Image Border adds a plain colored border. This tool adds a bevelled frame with a mat, a gallery-style frame, or an instant-photo border with a caption.",
+      },
+      {
+        question: "Is my photo uploaded?",
+        answer:
+          "No. Everything happens in your browser, and your file is not sent to a server.",
+      },
+    ],
     name: "Image Frame Generator",
     description: "Add decorative frames and mats to your photos.",
     icon: Frame,
@@ -846,9 +998,9 @@ export const TOOLS: Tool[] = [
     keywords: ["photo frame", "mat", "polaroid"],
     capabilities: [
       "Classic, modern and instant-photo styles",
-      "Adjust frame width and colour",
+      "Adjust frame width and color",
       "Add a mat and caption",
-      "Export at original quality",
+      "Keeps your photo's working size",
     ],
   }),
 
@@ -936,6 +1088,29 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "webp-converter",
+    availability: "available",
+    steps: [
+      "Add a WEBP, JPG or PNG image.",
+      "A WEBP converts to JPG or PNG; a JPG or PNG converts to WEBP. Adjust quality if you like.",
+      "Compare the result and download it.",
+    ],
+    faq: [
+      {
+        question: "Why can't my browser create WEBP?",
+        answer:
+          "A few older browsers can open WEBP but cannot save it. If yours cannot, you will see a message instead of a file; converting WEBP to JPG or PNG still works.",
+      },
+      {
+        question: "Is transparency kept?",
+        answer:
+          "WEBP and PNG keep transparent areas. JPG cannot, so transparent areas are filled with white.",
+      },
+      {
+        question: "Is my image uploaded?",
+        answer:
+          "No. Everything happens in your browser, and your file is not sent to a server.",
+      },
+    ],
     name: "WEBP Converter",
     description: "Convert WEBP images to JPG or PNG, and back again.",
     icon: FileImage,
@@ -951,6 +1126,29 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "png-to-webp",
+    availability: "available",
+    steps: [
+      "Add a PNG image.",
+      "It converts to WEBP automatically. Adjust the quality or turn transparency off if you like.",
+      "See how the size changed and download the WEBP.",
+    ],
+    faq: [
+      {
+        question: "Will the WEBP always be smaller?",
+        answer:
+          "Usually, but not always. The tool shows the size difference; if the file is not smaller, try a lower quality.",
+      },
+      {
+        question: "Is transparency kept?",
+        answer:
+          "Yes, unless you turn Keep transparency off, which fills transparent areas with white.",
+      },
+      {
+        question: "Is my image uploaded?",
+        answer:
+          "No. Everything happens in your browser, and your file is not sent to a server.",
+      },
+    ],
     name: "PNG to WEBP",
     description: "Convert PNG images to smaller WEBP files.",
     icon: FileOutput,
@@ -958,7 +1156,7 @@ export const TOOLS: Tool[] = [
     popularity: 46,
     keywords: ["convert", "smaller"],
     capabilities: [
-      "Lossless or adjustable quality",
+      "Adjustable quality",
       "Keeps transparency",
       "Shows how much smaller the file is",
       "Download instantly",
@@ -1049,6 +1247,29 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "pdf-merger",
+    availability: "available",
+    steps: [
+      "Add two or more PDFs.",
+      "Use Earlier and Later to set the order, or remove a file.",
+      "Download the merged PDF.",
+    ],
+    faq: [
+      {
+        question: "How many PDFs can I merge?",
+        answer:
+          "Up to 20 files of 30 MB each, with 60 MB and 500 pages in total.",
+      },
+      {
+        question: "Does merging lower quality?",
+        answer:
+          "No. Pages are copied as they are. Digital signatures become invalid, and fillable form fields or bookmarks may not carry over.",
+      },
+      {
+        question: "Are my PDFs uploaded?",
+        answer:
+          "No. Merging happens in your browser, and your documents are not sent to a server.",
+      },
+    ],
     name: "PDF Merger",
     description: "Join several PDF files into one document.",
     icon: Combine,
@@ -1056,14 +1277,37 @@ export const TOOLS: Tool[] = [
     popularity: 73,
     keywords: ["combine pdf", "join pdf"],
     capabilities: [
-      "Add as many PDFs as you need",
-      "Drag to set the order",
-      "Preview page counts",
+      "Merge up to 20 PDFs",
+      "Reorder with Earlier and Later",
+      "See page counts and sizes",
       "Download the merged PDF",
     ],
   }),
   defineTool({
     slug: "pdf-splitter",
+    availability: "available",
+    steps: [
+      "Add a PDF.",
+      "Choose to extract pages into one PDF, make one PDF per range, or save every page separately. Enter pages such as 1-3, 5.",
+      "Download the PDF, or a ZIP when there are several files.",
+    ],
+    faq: [
+      {
+        question: "How do I write page ranges?",
+        answer:
+          "Use page numbers or ranges separated by commas, for example 1-3, 5. With One PDF per range, each part becomes its own file.",
+      },
+      {
+        question: "Does splitting lower quality?",
+        answer:
+          "No. Pages are copied as they are. Digital signatures become invalid, and fillable form fields or bookmarks may not carry over.",
+      },
+      {
+        question: "Is my PDF uploaded?",
+        answer:
+          "No. Splitting happens in your browser, and your document is not sent to a server.",
+      },
+    ],
     name: "PDF Splitter",
     description: "Split a PDF into separate pages or page ranges.",
     icon: Scissors,
@@ -1071,10 +1315,10 @@ export const TOOLS: Tool[] = [
     popularity: 56,
     keywords: ["extract pages", "separate pdf"],
     capabilities: [
-      "Split by page range or every page",
-      "Pick pages visually",
-      "Extract just the pages you need",
-      "Download as separate PDFs",
+      "Extract the pages you need into one PDF",
+      "Split by page ranges or every page",
+      "Download separate PDFs in one ZIP",
+      "Pages keep their original quality",
     ],
   }),
   defineTool({
