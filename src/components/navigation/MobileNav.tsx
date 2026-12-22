@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Coffee, ExternalLink, Menu } from "lucide-react";
+import { ArrowRight, Coffee, ExternalLink, LayoutGrid, Menu } from "lucide-react";
 import { useState } from "react";
 
 import { Logo } from "@/components/common/Logo";
@@ -30,8 +30,15 @@ export function MobileNav() {
           <Link to="/" onClick={close} className={itemClass} activeOptions={{ exact: true }}>
             Home
           </Link>
-          <Link to="/tools" onClick={close} className={itemClass} activeOptions={{ exact: true }}>
-            The Toolbox
+          <Link
+            to="/tools"
+            onClick={close}
+            className="my-2 flex min-h-14 items-center gap-3 rounded-lg border border-primary/25 bg-primary/10 px-3 text-base font-bold text-primary transition-colors hover:bg-primary/15 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40"
+            activeOptions={{ exact: true }}
+          >
+            <LayoutGrid className="size-5 shrink-0" aria-hidden="true" />
+            <span className="min-w-0 flex-1">The Toolbox</span>
+            <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
           </Link>
           <p className="mt-4 px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Categories
