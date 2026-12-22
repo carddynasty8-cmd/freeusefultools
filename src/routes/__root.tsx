@@ -108,6 +108,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap",
       },
     ],
+    scripts: [
+      {
+        children: `window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+      },
+      {
+        async: true,
+        src: "https://www.googletagmanager.com/gtm.js?id=GTM-5P5WSLMB",
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
