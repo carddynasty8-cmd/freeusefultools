@@ -1,4 +1,6 @@
 # Current work
+- [x] Keep "100% Free Useful Tools" on a single line in the hamburger menu.
+- [x] Fix Chrome squeezing the page when opening the hamburger menu.
 - [x] Add and register File Size Calculator with unit conversions, raw image size and transfer-time estimates.
 - [x] Test File Size Calculator calculations and desktop/phone behavior.
 - [x] Add and check PNG to JPG with quality and background-color controls.
