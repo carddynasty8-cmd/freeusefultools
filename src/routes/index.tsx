@@ -93,7 +93,7 @@ function HomePage() {
               <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Browse categories</p>
               <p className="text-xs text-muted-foreground sm:hidden">Swipe to browse</p>
             </div>
-            <div className="overflow-x-auto border-b border-border">
+            <div className="overflow-x-auto border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <ul className="flex w-max min-w-full">
               <li className="shrink-0 sm:flex-1">
                 <Link
