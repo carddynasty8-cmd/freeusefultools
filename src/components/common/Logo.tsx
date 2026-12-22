@@ -2,9 +2,19 @@ import { brand } from "@/config/brand";
 import { cn } from "@/lib/utils";
 
 /** Brand mark and name. The mark matches public/favicon.svg. */
-export function Logo({ className, showName = true, showFreeToolsLabel = false }: { className?: string; showName?: boolean; showFreeToolsLabel?: boolean }) {
+export function Logo({
+  className,
+  showName = true,
+  showFreeToolsLabel = false,
+  singleLineLabel = false,
+}: {
+  className?: string;
+  showName?: boolean;
+  showFreeToolsLabel?: boolean;
+  singleLineLabel?: boolean;
+}) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
+    <span className={cn("inline-flex items-center", singleLineLabel ? "gap-2" : "gap-2.5", className)}>
       <svg viewBox="0 0 32 32" className="size-8 shrink-0" aria-hidden="true">
         <rect width="32" height="32" rx="8" className="fill-primary" />
         <rect x="8" y="8" width="7" height="7" rx="2" className="fill-primary-foreground" />
@@ -18,7 +28,12 @@ export function Logo({ className, showName = true, showFreeToolsLabel = false }:
         </span>
       ) : null}
       {showFreeToolsLabel ? (
-        <span className="max-w-24 border-l border-border pl-2.5 text-xs font-semibold leading-tight text-primary sm:max-w-none">
+        <span
+          className={cn(
+            "border-l border-border text-xs font-semibold leading-tight text-primary",
+            singleLineLabel ? "whitespace-nowrap pl-2" : "max-w-24 pl-2.5 sm:max-w-none",
+          )}
+        >
           {brand.freeToolsLabel}
         </span>
       ) : null}
