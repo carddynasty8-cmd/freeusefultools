@@ -722,6 +722,7 @@ export const TOOLS: Tool[] = [
   // ───────────── Utilities ─────────────
   defineTool({
     slug: "qr-code-generator",
+    availability: "available",
     name: "QR Code Generator",
     description: "Create QR codes for links, text, Wi-Fi and more.",
     icon: QrCode,
@@ -734,6 +735,17 @@ export const TOOLS: Tool[] = [
       "Custom colours and size",
       "Add a logo in the centre",
       "Download as PNG or SVG",
+    ],
+    steps: [
+      "Choose a website link, text, email, phone number or Wi-Fi and enter its details.",
+      "Customize size and colors, and optionally add a small center logo. The preview updates automatically.",
+      "Download PNG or SVG and scan-test the final code before printing or sharing it.",
+    ],
+    faq: [
+      { question: "Do these QR codes expire?", answer: "No. These are static QR codes with no tracking or redirect service. A linked website can still change or become unavailable." },
+      { question: "Can I change a code after printing it?", answer: "No. Its contents are fixed. To encode something different, generate and print a new code." },
+      { question: "Who can see my Wi-Fi password?", answer: "Anyone who can scan the QR code can read its contents. Share Wi-Fi codes only with people you want to give access to." },
+      { question: "Will a custom logo affect scanning?", answer: "A logo covers part of the code. The tool keeps it small and uses high error correction, but you should test the downloaded code with your own device before use." },
     ],
   }),
   defineTool({

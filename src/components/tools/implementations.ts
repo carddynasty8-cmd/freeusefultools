@@ -5,6 +5,7 @@ import { BackgroundRemover } from "./background-remover/BackgroundRemover";
 import { ImageCompressor } from "./image-compressor/ImageCompressor";
 import { ImageResizer } from "./image-resizer/ImageResizer";
 import { ColorPaletteGenerator } from "./color-palette-generator/ColorPaletteGenerator";
+import { QrCodeGenerator } from "./qr-code-generator/QrCodeGenerator";
 import { ImageConverter } from "./image-converter/ImageConverter";
 
 /**
@@ -18,6 +19,7 @@ export const toolImplementations: Record<string, ComponentType<{ tool: Tool }>> 
   "image-resizer": ImageResizer,
   "image-converter": ImageConverter,
   "color-palette-generator": ColorPaletteGenerator,
+  "qr-code-generator": QrCodeGenerator,
 };
 
 export function getToolImplementation(tool: Tool): ComponentType<{ tool: Tool }> | undefined {
