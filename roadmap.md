@@ -1,4 +1,4 @@
 # Current work
-- [x] Add automatic browser-only Image Compressor with quality, target size, format, and download.
+- [x] Add browser-only Image Resizer with pixels, percentage, aspect-ratio lock, presets, and download.
 - [x] Register the working tool and update its instructions.
-- [x] Test compression rules, downloads, errors, and phone/desktop layout.
+- [x] Test sizing rules, real downloads, errors, and phone/desktop layout.

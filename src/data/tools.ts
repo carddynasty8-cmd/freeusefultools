@@ -135,6 +135,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "image-resizer",
+    availability: "available",
     name: "Image Resizer",
     description: "Change image dimensions by pixels or percentage without distortion.",
     icon: Scaling,
@@ -143,6 +144,17 @@ export const TOOLS: Tool[] = [
     access: "freemium",
     premiumFeatures: ["Batch processing"],
     keywords: ["scale", "dimensions", "width", "height", "pixels"],
+    steps: [
+      "Pick a JPG, PNG, or WebP image up to 20 MB. Large photos are reduced to a working size of 4 megapixels.",
+      "Enter pixel dimensions, choose a percentage, or use a longest-side preset. Keep the aspect ratio locked to avoid stretching. The preview updates automatically.",
+      "Choose JPG, PNG, or WebP and download your resized image.",
+    ],
+    faq: [
+      { question: "Will resizing crop my image?", answer: "No. Resizing keeps the entire image. The aspect-ratio lock preserves proportions. Turning it off allows stretching to an exact width and height." },
+      { question: "Can I make an image larger?", answer: "Yes, within the 4-megapixel output limit and 8192 pixels per side. Percentage mode supports up to 200%. Enlarging does not add detail and may make the image look softer. Quick presets never enlarge an image." },
+      { question: "How are large phone photos handled?", answer: "Photos over 4 megapixels are reduced before resizing to keep your browser running smoothly. A notice shows the original and working dimensions. Percentage and original-working-size controls refer to that working image." },
+      { question: "Will transparency be preserved?", answer: "PNG and WebP preserve transparency. JPG replaces transparent areas with white. Animated images are exported as a single still image." },
+    ],
     capabilities: [
       "Resize by exact pixels or by percentage",
       "Lock the aspect ratio to avoid stretching",
