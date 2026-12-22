@@ -1,0 +1,266 @@
+import { useEffect, useRef, useState } from "react";
+import type { Tool } from "@/types/tool";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { Slider } from "@/components/ui/slider";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { DownloadButton, SettingsPanel, ToolWorkspace, UploadArea } from "../workspace";
+import { openLocalImage, type LocalImage } from "../workspace/image-file";
+import { encodeCanvas, extension, sizeLabel, type OutputFormat } from "../image-compressor/engine";
+import { convertImage } from "./engine";
+
+interface Result {
+  href: string;
+  format: OutputFormat;
+  size: number;
+}
+
+export function ImageConverter({ tool }: { tool: Tool }) {
+  const [image, setImage] = useState<LocalImage | null>(null);
+  const [originalUrl, setOriginalUrl] = useState("");
+  const [result, setResult] = useState<Result | null>(null);
+  const [format, setFormat] = useState<OutputFormat>("png");
+  const [quality, setQuality] = useState(90);
+  const [keepTransparency, setKeepTransparency] = useState(true);
+  const [opening, setOpening] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const filesInput = useRef<HTMLInputElement>(null);
+  const pick = useRef(0);
+  const run = useRef(0);
+  const urls = useRef({ original: "", result: "" });
+
+  function clearUrls() {
+    if (urls.current.original) URL.revokeObjectURL(urls.current.original);
+    if (urls.current.result) URL.revokeObjectURL(urls.current.result);
+    urls.current = { original: "", result: "" };
+  }
+  useEffect(
+    () => () => {
+      pick.current++;
+      run.current++;
+      clearUrls();
+    },
+    [],
+  );
+  function reset() {
+    pick.current++;
+    run.current++;
+    clearUrls();
+    setImage(null);
+    setResult(null);
+    setOriginalUrl("");
+    setError("");
+    setBusy(false);
+    setOpening(false);
+  }
+  async function upload(files: File[]) {
+    const file = files[0];
+    if (!file) return;
+    reset();
+    const token = pick.current;
+    setOpening(true);
+    try {
+      const opened = await openLocalImage(file);
+      if (token !== pick.current) return;
+      const preview = await encodeCanvas(opened.canvas, "png", 1);
+      if (token !== pick.current) return;
+      const url = URL.createObjectURL(preview);
+      urls.current.original = url;
+      setOriginalUrl(url);
+      setFormat(opened.format === "png" ? "webp" : "png");
+      setQuality(90);
+      setKeepTransparency(true);
+      setImage(opened);
+    } catch (e) {
+      if (token === pick.current)
+        setError(e instanceof Error ? e.message : "This image could not be opened.");
+    } finally {
+      if (token === pick.current) setOpening(false);
+    }
+  }
+  useEffect(() => {
+    const token = ++run.current;
+    if (!image) return;
+    setBusy(true);
+    setError("");
+    const timer = setTimeout(async () => {
+      try {
+        const blob = await convertImage(image.canvas, format, quality, keepTransparency);
+        if (token !== run.current) return;
+        if (urls.current.result) URL.revokeObjectURL(urls.current.result);
+        const href = URL.createObjectURL(blob);
+        urls.current.result = href;
+        setResult({ href, format, size: blob.size });
+      } catch (e) {
+        if (token === run.current) {
+          setResult(null);
+          setError(e instanceof Error ? e.message : "Conversion failed. Try another format.");
+        }
+      } finally {
+        if (token === run.current) setBusy(false);
+      }
+    }, 250);
+    return () => {
+      clearTimeout(timer);
+      run.current++;
+    };
+  }, [image, format, quality, keepTransparency]);
+
+  return (
+    <div className="space-y-4">
+      <p className="rounded-xl border bg-accent p-4 text-sm text-accent-foreground">
+        Pick an image and it converts automatically. Change the format or settings to update the
+        preview. Your images stay on your device.
+      </p>
+      <input
+        ref={filesInput}
+        type="file"
+        aria-label="Pick from Files"
+        className="sr-only"
+        tabIndex={-1}
+        onChange={(event) => void upload(Array.from(event.target.files ?? []))}
+      />
+      {error && (
+        <div
+          role="alert"
+          className="space-y-3 rounded-xl border border-destructive p-4 text-sm text-destructive"
+        >
+          <p>{error}</p>
+          {!image && (
+            <Button
+              variant="outline"
+              onClick={() => {
+                if (filesInput.current) filesInput.current.value = "";
+                filesInput.current?.click();
+              }}
+            >
+              Pick from Files instead
+            </Button>
+          )}
+        </div>
+      )}
+      <ToolWorkspace>
+        <div hidden={!!image}>
+          <UploadArea
+            accept="image/*"
+            onFiles={(files) => void upload(files)}
+            disabled={opening}
+            title={opening ? "Opening image…" : `Add an image to use ${tool.name}`}
+            hint="JPG, PNG or WebP · Up to 20 MB · Large photos are reduced to 4 megapixels"
+          />
+        </div>
+        {image && (
+          <>
+            <SettingsPanel title="Conversion settings">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="convert-format">Output format</Label>
+                  <Select value={format} onValueChange={(v) => setFormat(v as OutputFormat)}>
+                    <SelectTrigger id="convert-format" aria-label="Output format">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="jpeg">JPG</SelectItem>
+                      <SelectItem value="png">PNG</SelectItem>
+                      <SelectItem value="webp">WebP</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                {format !== "png" && (
+                  <div className="space-y-3">
+                    <p className="text-sm font-medium">Quality: {quality}%</p>
+                    <Slider
+                      aria-label="Quality"
+                      value={[quality]}
+                      min={5}
+                      max={100}
+                      step={1}
+                      onValueChange={(v) => setQuality(v[0] ?? 90)}
+                    />
+                  </div>
+                )}
+                {format !== "jpeg" && (
+                  <label className="flex items-center justify-between gap-3 text-sm font-medium">
+                    Keep transparency
+                    <Switch
+                      aria-label="Keep transparency"
+                      checked={keepTransparency}
+                      onCheckedChange={setKeepTransparency}
+                    />
+                  </label>
+                )}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                PNG is lossless and has no quality setting. PNG and WebP can keep transparent
+                areas; turning off transparency fills them with white. JPG always uses a white
+                background. Conversion can increase file size. Dimensions stay at the working
+                image size; photos over 4 megapixels are reduced to protect your device.
+              </p>
+            </SettingsPanel>
+            {(image.canvas.width !== image.originalWidth || image.canvas.height !== image.originalHeight) && (
+              <p role="status" className="text-sm text-muted-foreground">
+                Large photo reduced from {image.originalWidth} × {image.originalHeight} to a working
+                size of {image.canvas.width} × {image.canvas.height} px.
+              </p>
+            )}
+            <div className="grid gap-4 md:grid-cols-2">
+              <section aria-label="Original" className="min-w-0 rounded-2xl border bg-card p-5">
+                <h2 className="font-sans text-sm font-semibold">Original</h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {image.originalWidth} × {image.originalHeight} px · {sizeLabel(image.original.size)}
+                  {" · "}{extension(image.format).toUpperCase()}
+                </p>
+                <img
+                  src={originalUrl}
+                  alt="Original image"
+                  width={image.canvas.width}
+                  height={image.canvas.height}
+                  loading="lazy"
+                  className="mt-4 h-auto max-h-96 w-full rounded-xl object-contain"
+                />
+              </section>
+              <section aria-label="Converted result" className="min-w-0 rounded-2xl border bg-card p-5">
+                <h2 className="font-sans text-sm font-semibold">Converted result</h2>
+                <p role="status" className="mt-2 text-sm text-muted-foreground">
+                  {busy
+                    ? "Converting…"
+                    : result
+                      ? `${image.canvas.width} × ${image.canvas.height} px · ${sizeLabel(result.size)} · ${extension(result.format).toUpperCase()}`
+                      : "Preparing your result…"}
+                </p>
+                {result && (
+                  <img
+                    src={result.href}
+                    alt="Converted image"
+                    width={image.canvas.width}
+                    height={image.canvas.height}
+                    loading="lazy"
+                    className="mt-4 h-auto max-h-96 w-full rounded-xl object-contain"
+                  />
+                )}
+                <div className="mt-4 flex flex-col gap-2">
+                  <DownloadButton
+                    href={busy ? undefined : result?.href}
+                    fileName={`${image.name}-converted.${extension(result?.format ?? format)}`}
+                    label="Download converted image"
+                  />
+                  <Button variant="outline" size="lg" onClick={reset}>
+                    Convert another image
+                  </Button>
+                </div>
+              </section>
+            </div>
+          </>
+        )}
+      </ToolWorkspace>
+    </div>
+  );
+}

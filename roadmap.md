@@ -1,4 +1,4 @@
 # Current work
-- [x] Add browser-only Image Resizer with pixels, percentage, aspect-ratio lock, presets, and download.
+- [x] Add browser-only Image Converter with automatic JPG, PNG, and WebP conversion and downloads.
 - [x] Register the working tool and update its instructions.
-- [x] Test sizing rules, real downloads, errors, and phone/desktop layout.
+- [x] Test formats, transparency, quality, errors, downloads, and phone/desktop layout.

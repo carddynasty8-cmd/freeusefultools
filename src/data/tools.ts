@@ -195,7 +195,8 @@ export const TOOLS: Tool[] = [
   defineTool({
     slug: "image-converter",
     name: "Image Converter",
-    description: "Convert images between JPG, PNG, WEBP and other common formats.",
+    description: "Convert images between JPG, PNG, and WebP automatically on your device.",
+    availability: "available",
     icon: RefreshCw,
     category: "image-tools",
     popularity: 94,
@@ -205,6 +206,17 @@ export const TOOLS: Tool[] = [
       "Set output quality",
       "Keep or flatten transparency",
       "Download instantly",
+    ],
+    steps: [
+      "Pick a JPG, PNG, or WebP image up to 20 MB. Conversion starts automatically.",
+      "Choose the output format, quality, and whether to keep transparency. The preview updates automatically.",
+      "Download your converted image, or choose Convert another image to start again.",
+    ],
+    faq: [
+      { question: "Which image formats can I convert?", answer: "You can open JPG, PNG, and WebP images and export any of those three formats. HEIC and other formats are not supported." },
+      { question: "Will my image keep its transparency?", answer: "PNG and WebP keep transparency when Keep transparency is on. Turning it off fills transparent areas with white. JPG always uses a white background." },
+      { question: "Does conversion change the size or quality?", answer: "Dimensions stay at the working image size. Photos over 4 megapixels are reduced first to protect your device. JPG and WebP have adjustable quality; PNG is lossless. Conversion may increase file size." },
+      { question: "Are my images uploaded anywhere?", answer: "No. Images are converted in your browser and are not uploaded or stored. If your phone cannot open a photo, try Pick from Files instead." },
     ],
   }),
   defineTool({

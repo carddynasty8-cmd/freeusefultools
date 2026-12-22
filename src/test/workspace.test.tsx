@@ -76,6 +76,6 @@ describe("tool implementations", () => {
   it("renders working workspaces only for implemented tools", () => {
     expect(
       TOOLS.filter((tool) => getToolImplementation(tool) !== undefined).map((tool) => tool.slug),
-    ).toEqual(["background-remover", "image-compressor", "image-resizer"]);
+    ).toEqual(["background-remover", "image-compressor", "image-resizer", "image-converter"]);
   });
 });
