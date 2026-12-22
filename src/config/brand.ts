@@ -9,6 +9,7 @@ export const brand = {
     "Free online tools to edit images, create designs, convert files, and simplify everyday tasks.",
   /** Placeholder address: replace with the real contact address. */
   contactEmail: "hello@toolbox.example",
+  supportUrl: "https://buymeacoffee.com/wd3d",
   /** Placeholder price: payments are not implemented. */
   premiumPrice: "$7.99",
   premiumPeriod: "month",

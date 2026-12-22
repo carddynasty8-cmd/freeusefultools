@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Coffee, ExternalLink } from "lucide-react";
 
 import { Logo } from "@/components/common/Logo";
 import { getCategoryNavItems } from "@/components/navigation/nav-items";
@@ -10,6 +11,30 @@ const linkClass =
 export function SiteFooter() {
   return (
     <footer className="mt-20 border-t bg-muted">
+      <div className="border-b">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-5 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <div className="min-w-0">
+            <h2 className="font-sans text-lg font-semibold tracking-normal text-foreground">
+              Find these tools useful?
+            </h2>
+            <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+              If The Toolbox makes your day a little easier, you can buy me a coffee to support
+              its growth. Every tool is free to use, and your support is always optional.
+            </p>
+          </div>
+          <a
+            href={brand.supportUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            <Coffee className="size-4" aria-hidden="true" />
+            Buy me a coffee
+            <ExternalLink className="size-4" aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
       <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-8 px-4 py-12 sm:px-6 md:grid-cols-4 lg:px-8">
         <div className="col-span-2 md:col-span-1">
           <Logo />
