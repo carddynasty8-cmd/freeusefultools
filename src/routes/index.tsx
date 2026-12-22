@@ -87,7 +87,7 @@ function HomePage() {
             ) : null}
             <Button asChild size="lg">
               <Link to="/tools">
-                Explore Tools
+                Explore The Toolbox
                 <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
