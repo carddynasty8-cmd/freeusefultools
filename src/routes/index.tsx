@@ -58,7 +58,6 @@ function HomePage() {
   const popular = registry.getPopularTools();
   const displayedTools = selectedCategory ? registry.getToolsByCategory(selectedCategory.slug) : popular;
   const categories = registry.getCategories();
-  const availableTool = popular.find((tool) => tool.availability === "available");
 
   return (
     <>
@@ -77,14 +76,6 @@ function HomePage() {
             <SearchField size="lg" />
           </div>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            {availableTool ? (
-              <Button asChild size="lg">
-                <Link to="/tools/$slug" params={{ slug: availableTool.slug }}>
-                  Use {availableTool.name}
-                  <ArrowRight aria-hidden="true" />
-                </Link>
-              </Button>
-            ) : null}
             <Button asChild size="lg">
               <Link to="/tools">
                 Explore The Toolbox
