@@ -1,4 +1,4 @@
 # Current work
-- [x] Add browser-only Image Converter with automatic JPG, PNG, and WebP conversion and downloads.
-- [x] Register the working tool and update its instructions.
-- [x] Test formats, transparency, quality, errors, downloads, and phone/desktop layout.
+- [x] Add browser-only Color Palette Generator with harmony modes, locking, image extraction, copying, and downloads.
+- [x] Register the tool and update its instructions.
+- [x] Verify color rules, image extraction, downloads, and desktop/phone layout.

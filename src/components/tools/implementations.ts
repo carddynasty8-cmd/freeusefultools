@@ -4,6 +4,7 @@ import type { Tool } from "@/types/tool";
 import { BackgroundRemover } from "./background-remover/BackgroundRemover";
 import { ImageCompressor } from "./image-compressor/ImageCompressor";
 import { ImageResizer } from "./image-resizer/ImageResizer";
+import { ColorPaletteGenerator } from "./color-palette-generator/ColorPaletteGenerator";
 import { ImageConverter } from "./image-converter/ImageConverter";
 
 /**
@@ -16,6 +17,7 @@ export const toolImplementations: Record<string, ComponentType<{ tool: Tool }>> 
   "image-compressor": ImageCompressor,
   "image-resizer": ImageResizer,
   "image-converter": ImageConverter,
+  "color-palette-generator": ColorPaletteGenerator,
 };
 
 export function getToolImplementation(tool: Tool): ComponentType<{ tool: Tool }> | undefined {

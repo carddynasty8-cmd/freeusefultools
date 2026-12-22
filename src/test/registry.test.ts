@@ -65,7 +65,7 @@ describe("tool registry data", () => {
   it("only marks implemented tools as available", () => {
     expect(
       TOOLS.filter((tool) => tool.availability === "available").map((tool) => tool.slug),
-    ).toEqual(["background-remover", "image-compressor", "image-resizer", "image-converter"]);
+    ).toEqual(["background-remover", "image-compressor", "image-resizer", "image-converter", "color-palette-generator"]);
   });
 });
 

@@ -299,6 +299,7 @@ export const TOOLS: Tool[] = [
   // ───────────── Design Tools ─────────────
   defineTool({
     slug: "color-palette-generator",
+    availability: "available",
     name: "Color Palette Generator",
     description: "Build harmonious colour palettes from a base colour or an image.",
     icon: Palette,
@@ -310,6 +311,17 @@ export const TOOLS: Tool[] = [
       "Extract a palette from an image",
       "Lock colours you like and shuffle the rest",
       "Copy HEX, RGB or HSL values",
+    ],
+    steps: [
+      "Enter a HEX color and choose analogous, complementary, triadic or monochromatic harmony.",
+      "Lock colors you like, generate a new palette, or pick an image to extract dominant colors.",
+      "Copy HEX, RGB or HSL values, or download your palette as CSS, SVG or JSON.",
+    ],
+    faq: [
+      { question: "Is this tool free?", answer: "Yes. All palette generation and exports are free and require no registration." },
+      { question: "Are my photos uploaded?", answer: "No. Image colors are extracted locally in your browser. JPG, PNG and WebP files up to 20 MB are supported." },
+      { question: "What do locked colors do?", answer: "Locked swatches stay unchanged when you change the base color, change harmony, generate a palette or extract image colors." },
+      { question: "Why did an image give fewer than five colors?", answer: "The tool finds distinct dominant colors and ignores transparent pixels. If fewer than five are found, the remaining swatches keep their previous colors." },
     ],
   }),
   defineTool({
