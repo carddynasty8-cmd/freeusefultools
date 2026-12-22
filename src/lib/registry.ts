@@ -132,21 +132,12 @@ export function getToolSteps(tool: Tool): string[] {
 
 /** Common questions, generated from the tool's own settings. */
 export function getToolFaq(tool: Tool): ToolFaq[] {
-  const pricing: ToolFaq =
-    tool.access === "premium"
-      ? {
-          question: `Is ${tool.name} free?`,
-          answer: `${tool.name} is planned as part of ${brand.name} Premium. Standard tools on ${brand.name} stay free.`,
-        }
-      : tool.access === "freemium"
-        ? {
-            question: `Is ${tool.name} free?`,
-            answer: `Yes, the core tool is free. Some extras (${tool.premiumFeatures.join(", ").toLowerCase()}) are planned for ${brand.name} Premium.`,
-          }
-        : {
-            question: `Is ${tool.name} free?`,
-            answer: `Yes. ${tool.name} is free to use.`,
-          };
+  // Every tool is presented as free until paid options are introduced; the
+  // catalog's access and premiumFeatures fields are kept for later use.
+  const pricing: ToolFaq = {
+    question: `Is ${tool.name} free?`,
+    answer: `Yes. ${tool.name} is free to use.`,
+  };
   const privacy: ToolFaq = tool.acceptsFiles
     ? {
         question: "Are my files uploaded anywhere?",
@@ -160,7 +151,7 @@ export function getToolFaq(tool: Tool): ToolFaq[] {
     pricing,
     {
       question: "Do I need an account?",
-      answer: `No. Free tools on ${brand.name} work without registration.`,
+      answer: `No. Every tool on ${brand.name} works without registration.`,
     },
     privacy,
   ];

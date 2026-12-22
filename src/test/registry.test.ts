@@ -124,7 +124,16 @@ describe("adding a tool", () => {
     expect(tool?.availability).toBe("available");
     expect(tool?.access).toBe("freemium");
     expect(tool?.premiumFeatures).toEqual(["High-resolution export"]);
-    expect(getToolFaq(newTool)[0]?.answer).toContain("core tool is free");
+    expect(getToolFaq(newTool)[0]?.answer).toBe("Yes. Meme Maker is free to use.");
+  });
+
+  it("never mentions Premium in any tool's questions", () => {
+    for (const tool of registry.getAllTools()) {
+      const text = getToolFaq(tool)
+        .map((item) => `${item.question} ${item.answer}`)
+        .join(" ");
+      expect(text, tool.slug).not.toMatch(/premium/i);
+    }
   });
 });
 
