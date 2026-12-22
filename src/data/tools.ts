@@ -456,6 +456,7 @@ export const TOOLS: Tool[] = [
   defineTool({
     slug: "sticker-sheet-maker",
     name: "Sticker Sheet Maker",
+    availability: "available",
     description: "Arrange images into print-ready sticker sheets.",
     icon: Sticker,
     category: "creator-tools",
@@ -468,6 +469,13 @@ export const TOOLS: Tool[] = [
       "Standard paper sizes with margins",
       "Add white borders and cut lines",
       "Export as PNG or PDF",
+    ],
+    steps: ["Add JPG, PNG or WebP images and choose the number of copies for each.", "Choose paper size, rows, columns, margins, spacing, white borders and optional cutting guides.", "Preview the sheet, download PNG or PDF, and print the PDF at Actual size / 100%."],
+    faq: [
+      { question: "How many stickers can I add?", answer: "Add up to 12 different images, each up to 20 MB, with 1–64 copies per image. A single sheet supports up to 8 rows and 8 columns. Reduce copies or increase the grid if the sheet is full." },
+      { question: "Will my stickers print at the right size?", answer: "The PDF uses your selected A4, US Letter or 6-inch square paper dimensions. Print at Actual size / 100% with no scaling. PNG print size depends on your printing software." },
+      { question: "Does it create contour cut files for a cutting machine?", answer: "No. It exports a printable sheet with optional rectangular or circular dashed cutting guides, not artwork contour paths or cutting-machine registration marks." },
+      { question: "Are my images uploaded?", answer: "No. The sheet is created in your browser. Images are fitted within 800 pixels to keep memory use manageable on phones. Download resolution is 96 or 150 DPI; final print quality depends on your images and printer." },
     ],
   }),
   defineTool({

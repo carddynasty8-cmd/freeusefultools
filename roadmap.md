@@ -1,3 +1,4 @@
 # Current work
-- [x] Share reset-and-scroll behavior across every tool start-over button.
-- [x] Verify reset behavior and returning to the tool beginning on desktop and phone layouts.
+- [x] Add Sticker Sheet Maker with local image arrangement, settings and PNG/PDF exports.
+- [x] Register the tool and update its instructions.
+- [x] Test layout rules, downloads, print dimensions and desktop/phone behavior.

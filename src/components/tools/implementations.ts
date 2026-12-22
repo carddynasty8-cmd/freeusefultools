@@ -8,6 +8,7 @@ import { ColorPaletteGenerator } from "./color-palette-generator/ColorPaletteGen
 import { QrCodeGenerator } from "./qr-code-generator/QrCodeGenerator";
 import { ImageConverter } from "./image-converter/ImageConverter";
 import { PatternGenerator } from "./pattern-generator/PatternGenerator";
+import { StickerSheetMaker } from "./sticker-sheet-maker/StickerSheetMaker";
 
 /**
  * Working tools, keyed by slug. To ship a tool, build it from the shared parts in
@@ -22,6 +23,7 @@ export const toolImplementations: Record<string, ComponentType<{ tool: Tool }>> 
   "color-palette-generator": ColorPaletteGenerator,
   "qr-code-generator": QrCodeGenerator,
   "pattern-generator": PatternGenerator,
+  "sticker-sheet-maker": StickerSheetMaker,
 };
 
 export function getToolImplementation(tool: Tool): ComponentType<{ tool: Tool }> | undefined {

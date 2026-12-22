@@ -76,6 +76,6 @@ describe("tool implementations", () => {
   it("renders working workspaces only for implemented tools", () => {
     expect(
       TOOLS.filter((tool) => getToolImplementation(tool) !== undefined).map((tool) => tool.slug),
-    ).toEqual(["background-remover", "image-compressor", "image-resizer", "image-converter", "color-palette-generator", "pattern-generator", "qr-code-generator"]);
+    ).toEqual(["background-remover", "image-compressor", "image-resizer", "image-converter", "color-palette-generator", "sticker-sheet-maker", "pattern-generator", "qr-code-generator"]);
   });
 });
