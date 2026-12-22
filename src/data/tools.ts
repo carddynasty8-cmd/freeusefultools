@@ -164,12 +164,23 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "image-cropper",
+    availability: "available",
     name: "Image Cropper",
     description: "Crop images freely or to fixed aspect ratios.",
     icon: Crop,
     category: "image-tools",
     popularity: 70,
     keywords: ["trim", "cut", "aspect ratio"],
+    steps: [
+      "Pick a JPG, PNG, or WebP up to 20 MB. Photos over 4 megapixels are reduced to a working image.",
+      "Drag the crop handles, choose an aspect ratio, or enter pixel dimensions. Rotate or flip as needed; the result updates automatically.",
+      "Choose PNG, JPG, or WebP, then download your crop. Crop another image returns to the beginning of the tool.",
+    ],
+    faq: [
+      { question: "Can I crop to exact dimensions?", answer: "Yes. Set the crop width, height, left, and top in pixels. A fixed ratio keeps width and height linked. Coordinates refer to the working image after rotation or flipping." },
+      { question: "Does cropping reduce image quality?", answer: "Cropping does not enlarge or stretch pixels. PNG is lossless; JPG and WebP use the chosen quality. Photos over 4 megapixels are reduced before editing for browser performance." },
+      { question: "Are my photos uploaded?", answer: "No. Cropping and downloads happen locally in your browser. If a phone cannot hand over a photo, try Pick from Files instead." },
+    ],
     capabilities: [
       "Free-form or fixed-ratio cropping",
       "Presets such as 1:1, 4:3 and 16:9",
@@ -238,17 +249,28 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "watermark-creator",
+    availability: "available",
     name: "Watermark Creator",
     description: "Add text or logo watermarks to protect your images.",
     icon: Stamp,
     category: "image-tools",
     popularity: 50,
     keywords: ["logo", "copyright", "protect", "overlay"],
+    steps: [
+      "Pick a JPG, PNG, or WebP photo up to 20 MB. Large photos use a 4-megapixel working image.",
+      "Enter your own watermark text or add a logo. Adjust size, color, opacity, rotation, and position, or repeat it across the photo.",
+      "Choose an output format and download the watermarked image. Your settings and logo remain for the next photo while the tool is open.",
+    ],
+    faq: [
+      { question: "Can I use a transparent logo?", answer: "Yes. A transparent PNG works best. JPG, PNG, and WebP logos are supported. Text watermarks offer sans serif, serif, and monospace fonts." },
+      { question: "Are watermarks permanent protection?", answer: "No. A watermark can discourage unauthorized reuse, but it cannot prevent copying or guarantee that it cannot be removed." },
+      { question: "Will my settings be saved?", answer: "Settings and the logo stay when you watermark another photo in the same open tool. They are not stored after leaving or reloading, and nothing is uploaded." },
+    ],
     capabilities: [
       "Text or image watermarks",
       "Control position, size and opacity",
       "Repeat the watermark across the image",
-      "Save your settings for the next image",
+      "Keep settings for the next image while the tool is open",
     ],
   }),
   defineTool({

@@ -1,18 +1,4 @@
 # Current work
-- [x] Keep "100% Free Useful Tools" on a single line in the hamburger menu.
-- [x] Fix Chrome squeezing the page when opening the hamburger menu.
-- [x] Add and register File Size Calculator with unit conversions, raw image size and transfer-time estimates.
-- [x] Test File Size Calculator calculations and desktop/phone behavior.
-- [x] Add and check PNG to JPG with quality and background-color controls.
-- [x] Explain optional coffee support for expenses and keeping tools free and ad-free.
-- [x] Add and check a Buy me a coffee button below Pricing in the hamburger menu.
-- [x] Rename All Tools to The Toolbox in the hamburger menu and check its link.
-- [x] Remove Premium Extras and emphasize Free across tools and pricing.
-- [x] Add and register Photo Collage Maker, Image to PDF and JPG to PNG.
-- [x] Add and register lossless PDF Compressor and PDF to JPEG with a local worker.
-- [x] Add and register Favicon Generator and Barcode Generator.
-- [x] Add and register Percentage Calculator, Unit Converter and Aspect Ratio Calculator.
-- [x] Add and register Social Media Resizer and Printable Sheet Maker.
-- [x] Add and register Word Counter, secure Password Generator and non-AI Background Blur.
-- [x] Test rules and real downloads; decode barcodes and visually inspect exported PDFs.
-- [x] Verify all fifteen tools on desktop and phone-sized screens, including restart scrolling and no horizontal overflow.
+- [x] Build and register Image Cropper with drag handles, ratios and pixel controls.
+- [x] Build and register Watermark Creator with text/logo placement and repeated watermarks.
+- [x] Test calculations, real downloads, desktop/phone layouts and restart scrolling.
