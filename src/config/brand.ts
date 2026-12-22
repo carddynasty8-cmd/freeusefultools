@@ -4,6 +4,7 @@
  */
 export const brand = {
   name: "Toolbox",
+  freeToolsLabel: "100% Free Useful Tools",
   tagline: "Everything you need. All in one place.",
   description:
     "Free online tools to edit images, create designs, convert files, and simplify everyday tasks.",
