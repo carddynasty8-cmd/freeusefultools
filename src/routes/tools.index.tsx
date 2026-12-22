@@ -23,7 +23,7 @@ export const Route = createFileRoute("/tools/")({
   validateSearch: searchSchema,
   head: () => ({
     meta: seo({
-      title: "All Tools",
+      title: "The Toolbox",
       description: `Browse every tool on ${brand.name}: image tools, design tools, creator tools, file converters and utilities. Search, filter and sort to find what you need.`,
     }),
   }),
@@ -68,7 +68,7 @@ function AllToolsPage() {
     <PageContainer className="py-10 sm:py-14">
       <SectionHeading
         as="h1"
-        title="All Tools"
+        title="The Toolbox"
         description={`Every tool on ${brand.name} in one place. Search by name, filter by category, or sort the list.`}
       />
 
@@ -130,7 +130,7 @@ function AllToolsPage() {
 
       <nav
         aria-label="Filter by category"
-        className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+        className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0"
       >
         <Link
           to="/tools"
