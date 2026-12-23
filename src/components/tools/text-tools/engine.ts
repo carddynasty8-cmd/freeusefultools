@@ -381,3 +381,164 @@ export function sameHash(a: string, b: string): boolean {
   const clean = (value: string) => value.replace(/\s+/g, "").toLowerCase();
   return clean(a) !== "" && clean(a) === clean(b);
 }
+
+// ───────────── CSV and JSON ─────────────
+export type CsvDelimiter = "," | ";" | "\t" | "|";
+export const MAX_TABLE_CHARS = 2_000_000;
+
+/** Picks the separator that appears most often in the first line, outside quotes. */
+export function detectDelimiter(text: string): CsvDelimiter {
+  const counts: Record<CsvDelimiter, number> = { ",": 0, ";": 0, "\t": 0, "|": 0 };
+  let quoted = false;
+  for (const char of text) {
+    if (char === '"') quoted = !quoted;
+    else if (!quoted && (char === "\n" || char === "\r")) break;
+    else if (!quoted && (char === "," || char === ";" || char === "\t" || char === "|")) counts[char]++;
+  }
+  let best: CsvDelimiter = ",";
+  for (const key of [";", "\t", "|"] as const) if (counts[key] > counts[best]) best = key;
+  return best;
+}
+
+/** Reads CSV with quoted values, doubled quotes and line breaks inside quotes. */
+export function parseCsv(text: string, delimiter: CsvDelimiter = ","): string[][] {
+  const source = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+  const rows: string[][] = [];
+  let row: string[] = [],
+    value = "",
+    quoted = false,
+    wasQuoted = false;
+  const endRow = () => {
+    row.push(value);
+    // A completely blank line is not a row.
+    if (row.length > 1 || value !== "" || wasQuoted) rows.push(row);
+    row = [];
+    value = "";
+    wasQuoted = false;
+  };
+  for (let i = 0; i < source.length; i++) {
+    const char = source[i]!;
+    if (quoted) {
+      if (char !== '"') value += char;
+      else if (source[i + 1] === '"') {
+        value += '"';
+        i++;
+      } else quoted = false;
+    } else if (char === '"' && value === "") {
+      quoted = true;
+      wasQuoted = true;
+    } else if (char === delimiter) {
+      row.push(value);
+      value = "";
+      wasQuoted = false;
+    } else if (char === "\n") endRow();
+    else if (char === "\r") {
+      if (source[i + 1] === "\n") i++;
+      endRow();
+    } else value += char;
+  }
+  if (quoted) throw new Error("A quoted value is never closed. Check for a missing \" in your CSV.");
+  if (value !== "" || row.length > 0 || wasQuoted) endRow();
+  return rows;
+}
+
+const NUMBER = /^-?(0|[1-9]\d*)(\.\d+)?([eE][-+]?\d+)?$/;
+function typed(value: string): string | number | boolean | null {
+  const trimmed = value.trim();
+  if (trimmed === "") return value;
+  if (trimmed === "true") return true;
+  if (trimmed === "false") return false;
+  if (trimmed === "null") return null;
+  // Long digit runs such as card or phone numbers lose precision as numbers, so they stay text.
+  if (NUMBER.test(trimmed) && trimmed.replace(/\D/g, "").length <= 15) return Number(trimmed);
+  return value;
+}
+
+export interface CsvToJsonOptions {
+  delimiter?: CsvDelimiter | "auto";
+  /** Use the first row as the property names. */
+  header?: boolean;
+  /** Turn numbers, true, false and null into real JSON values instead of text. */
+  detectTypes?: boolean;
+  indent?: JsonIndent;
+}
+export function csvToJson(text: string, options: CsvToJsonOptions = {}): string {
+  const { delimiter = "auto", header = true, detectTypes = true, indent = "2" } = options;
+  if (!text.trim()) throw new Error("Paste some CSV first.");
+  if (text.length > MAX_TABLE_CHARS) throw new Error("That is too much text. Use up to 2 million characters.");
+  const rows = parseCsv(text, delimiter === "auto" ? detectDelimiter(text) : delimiter);
+  if (rows.length === 0) throw new Error("No rows were found in that CSV.");
+  const cell = (value: string) => (detectTypes ? typed(value) : value);
+  let data: unknown;
+  if (header) {
+    const seen = new Map<string, number>();
+    const names = (rows[0] ?? []).map((raw, index) => {
+      const base = raw.trim() || `column${index + 1}`;
+      const count = (seen.get(base) ?? 0) + 1;
+      seen.set(base, count);
+      return count === 1 ? base : `${base}_${count}`;
+    });
+    data = rows.slice(1).map((row) => {
+      const item: Record<string, unknown> = {};
+      names.forEach((name, index) => {
+        item[name] = cell(row[index] ?? "");
+      });
+      for (let index = names.length; index < row.length; index++)
+        item[`column${index + 1}`] = cell(row[index] ?? "");
+      return item;
+    });
+  } else data = rows.map((row) => row.map(cell));
+  const space = indent === "min" ? undefined : indent === "tab" ? "\t" : Number(indent);
+  return JSON.stringify(data, null, space);
+}
+
+function csvCell(value: unknown, delimiter: CsvDelimiter): string {
+  const text =
+    value === null || value === undefined
+      ? ""
+      : typeof value === "object"
+        ? JSON.stringify(value)
+        : String(value);
+  return text.includes('"') || text.includes(delimiter) || /[\r\n]/.test(text) || /^\s|\s$/.test(text)
+    ? `"${text.replaceAll('"', '""')}"`
+    : text;
+}
+export interface JsonToCsvOptions {
+  delimiter?: CsvDelimiter;
+  /** Write the property names as the first row. */
+  header?: boolean;
+}
+export function jsonToCsv(text: string, options: JsonToCsvOptions = {}): string {
+  const { delimiter = ",", header = true } = options;
+  if (!text.trim()) throw new Error("Paste some JSON first.");
+  if (text.length > MAX_TABLE_CHARS) throw new Error("That is too much text. Use up to 2 million characters.");
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error("This is not valid JSON. Check for a missing quote, comma or bracket.");
+  }
+  // One object becomes a one-row table.
+  const list: unknown[] = Array.isArray(data) ? data : [data];
+  if (list.length === 0) throw new Error("The JSON list is empty, so there are no rows to write.");
+  const isRecord = (item: unknown): item is Record<string, unknown> =>
+    typeof item === "object" && item !== null && !Array.isArray(item);
+  const line = (cells: unknown[]) => cells.map((value) => csvCell(value, delimiter)).join(delimiter);
+  if (list.every(isRecord)) {
+    const columns: string[] = [];
+    const known = new Set<string>();
+    for (const item of list)
+      for (const key of Object.keys(item))
+        if (!known.has(key)) {
+          known.add(key);
+          columns.push(key);
+        }
+    if (columns.length === 0) throw new Error("The JSON objects have no properties to turn into columns.");
+    const lines = list.map((item) => line(columns.map((key) => item[key])));
+    return (header ? [line(columns), ...lines] : lines).join("\r\n");
+  }
+  if (list.every((item) => Array.isArray(item))) return list.map((item) => line(item as unknown[])).join("\r\n");
+  if (list.some((item) => typeof item === "object" && item !== null))
+    throw new Error("Use a list of objects, such as [{\"name\":\"Ada\"}], or a list of rows.");
+  return list.map((item) => line([item])).join("\r\n");
+}

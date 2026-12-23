@@ -230,6 +230,7 @@ export const COMPANIONS: Record<string, string[]> = {
   // ───────────── Text and data ─────────────
   "json-formatter": [
     "Need to send JSON inside a link or a header? Encode it with [[base64-encoder-decoder]] or [[url-encoder-decoder]].",
+    "Want the data in a spreadsheet? Turn it into a CSV file with [[csv-json-converter]].",
     "See what changed between two versions with [[text-compare]].",
   ],
   "base64-encoder-decoder": [
@@ -264,6 +265,7 @@ export const COMPANIONS: Record<string, string[]> = {
   // ───────────── Everyday calculators ─────────────
   "discount-calculator": [
     "For price increases and shares of a total, use [[percentage-calculator]].",
+    "Eating out? Work out the tip and each person's share with [[tip-calculator]].",
   ],
   "date-calculator": [
     "Planning across countries? Check the hour in each city with [[time-zone-converter]].",
@@ -271,5 +273,27 @@ export const COMPANIONS: Record<string, string[]> = {
   ],
   "time-zone-converter": [
     "Count the days until the meeting or deadline with [[date-calculator]].",
+  ],
+
+  // ───────────── High-demand additions ─────────────
+  "tip-calculator": [
+    "Paying a sale price? [[discount-calculator]] takes the percent off and adds sales tax.",
+    "For any other share or percentage change, use [[percentage-calculator]].",
+  ],
+  "csv-json-converter": [
+    "Check or tidy the JSON you made with [[json-formatter]].",
+    "Clear repeated rows from a list before converting it with [[duplicate-line-remover]].",
+  ],
+  "markdown-converter": [
+    "Check the length and reading time of your writing with [[word-counter]].",
+    "See what changed between two drafts with [[text-compare]].",
+  ],
+  "meme-generator": [
+    "Fit the meme to a post or story size with [[social-media-resizer]].",
+    "Trim the picture first with [[image-cropper]], and hide anything private with [[image-redactor]].",
+  ],
+  "image-redactor": [
+    "Photos can also carry hidden location and camera details. Remove them with [[metadata-remover]].",
+    "Cut the picture down to the part you want to share with [[image-cropper]].",
   ],
 };

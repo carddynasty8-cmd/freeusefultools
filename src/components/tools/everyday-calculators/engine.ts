@@ -272,3 +272,40 @@ export function timeInZone(instant: number, zone: string, fromDate: string, twel
     working: weekday !== 0 && weekday !== 6 && p.hour >= 9 && p.hour < 17,
   };
 }
+
+// ───────────── Tip and bill split ─────────────
+export type TipRounding = "none" | "total" | "share";
+export interface TipInput {
+  bill: number;
+  /** Tip as a percentage of the bill. */
+  tip: number;
+  people?: number;
+  /** Round the total, or each person's share, up to a whole amount. */
+  rounding?: TipRounding;
+}
+export function tipTotals(input: TipInput) {
+  const { bill, tip, people = 1, rounding = "none" } = input;
+  if (!Number.isFinite(bill) || bill < 0 || bill > 1e9) throw new Error("Enter a bill of 0 or more.");
+  if (!Number.isFinite(tip) || tip < 0 || tip > 100) throw new Error("Enter a tip from 0 to 100 percent.");
+  if (!Number.isInteger(people) || people < 1 || people > 100)
+    throw new Error("Enter a whole number of people from 1 to 100.");
+  const amount = cents(bill);
+  let total = cents(amount + cents((amount * tip) / 100));
+  if (rounding === "total") total = Math.ceil(total - 1e-9);
+  // Shares are rounded up to the next cent so together they always cover the bill.
+  let share = Math.ceil(cents((total / people) * 100) - 1e-9) / 100;
+  if (rounding === "share") {
+    share = Math.ceil(share - 1e-9);
+    total = share * people;
+  }
+  const tipAmount = cents(total - amount);
+  return {
+    bill: amount,
+    tipAmount,
+    total,
+    share,
+    tipShare: cents(tipAmount / people),
+    /** The tip actually paid after rounding, as a percentage of the bill. */
+    effectiveTip: amount ? cents((tipAmount / amount) * 100) : 0,
+  };
+}

@@ -17,7 +17,9 @@ import {
   longDate,
   money,
   timeInZone,
+  tipTotals,
   wallTimeToInstant,
+  type TipRounding,
 } from "./engine";
 
 function Field({
@@ -436,6 +438,118 @@ export function TimeZoneConverter({ tool }: { tool: Tool }) {
         </p>
         <RestartButton size="lg" onRestart={restart}>
           Start over
+        </RestartButton>
+      </SettingsPanel>
+    </ToolWorkspace>
+  );
+}
+
+const TIP_CHOICES = ["10", "15", "18", "20", "25"];
+export function TipCalculator({ tool }: { tool: Tool }) {
+  const [bill, setBill] = useState(""),
+    [tip, setTip] = useState("15"),
+    [people, setPeople] = useState("1"),
+    [rounding, setRounding] = useState<TipRounding>("none");
+  const result = useMemo(() => {
+    if (bill.trim() === "") return null;
+    try {
+      return {
+        ...tipTotals({
+          bill: Number(bill),
+          tip: Number(tip || 0),
+          people: Number(people || 1),
+          rounding,
+        }),
+        error: "",
+      };
+    } catch (e) {
+      return { error: e instanceof Error ? e.message : "Check the numbers." } as const;
+    }
+  }, [bill, tip, people, rounding]);
+  const split = Number(people || 1) > 1;
+  return (
+    <ToolWorkspace>
+      <p className="rounded-xl border bg-accent p-4 text-sm text-accent-foreground">
+        Enter the bill and the free {tool.name} shows the tip, the total and what each person pays.
+        Nothing you enter leaves your device.
+      </p>
+      <SettingsPanel title="Bill and tip">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field id="tip-bill" label="Bill amount" value={bill} onChange={setBill} placeholder="Enter the bill amount here" />
+          <div className="space-y-2">
+            <Field id="tip-percent" label="Tip (%)" value={tip} onChange={setTip} placeholder="Enter the tip percentage" />
+            <div role="group" aria-label="Common tips" className="flex flex-wrap gap-2">
+              {TIP_CHOICES.map((choice) => (
+                <Button
+                  key={choice}
+                  type="button"
+                  size="sm"
+                  variant={tip === choice ? "default" : "outline"}
+                  aria-pressed={tip === choice}
+                  onClick={() => setTip(choice)}
+                >
+                  {choice}%
+                </Button>
+              ))}
+            </div>
+          </div>
+          <Field
+            id="tip-people"
+            label="Number of people"
+            value={people}
+            onChange={setPeople}
+            placeholder="Enter how many people are paying"
+            suffix="Leave at 1 if you are paying on your own."
+          />
+          <Choice
+            label="Rounding"
+            value={rounding}
+            onChange={(v) => setRounding(v as TipRounding)}
+            options={[
+              { value: "none", label: "No rounding" },
+              { value: "total", label: "Round the total up" },
+              { value: "share", label: "Round each person's share up" },
+            ]}
+          />
+        </div>
+      </SettingsPanel>
+      <SettingsPanel title="What to pay">
+        {!result ? (
+          <p role="status" className="text-sm text-muted-foreground">
+            Enter the bill amount to see the result.
+          </p>
+        ) : "total" in result ? (
+          <>
+            <div aria-live="polite" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <Stat strong label={split ? "Each person pays" : "Total to pay"} value={money(split ? result.share : result.total)} />
+              <Stat label="Tip" value={money(result.tipAmount)} />
+              {split && <Stat label="Total with tip" value={money(result.total)} />}
+              {split && <Stat label="Tip per person" value={money(result.tipShare)} />}
+              <Stat label="Bill before tip" value={money(result.bill)} />
+              {rounding !== "none" && <Stat label="Tip after rounding" value={`${result.effectiveTip}%`} />}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {split
+                ? "Shares are rounded up to the next cent so that together they cover the whole bill."
+                : "Amounts are rounded to two decimal places."}
+              {rounding !== "none" && " Rounding up adds the difference to the tip."}
+            </p>
+          </>
+        ) : (
+          <p role="alert" className="text-sm text-destructive">
+            {result.error}
+          </p>
+        )}
+        <RestartButton
+          size="lg"
+          onRestart={() => {
+            setBill("");
+            setTip("15");
+            setPeople("1");
+            setRounding("none");
+          }}
+        >
+          Work out another bill
         </RestartButton>
       </SettingsPanel>
     </ToolWorkspace>

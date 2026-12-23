@@ -8,9 +8,9 @@ import { createRegistry, getToolFaq, registry } from "@/lib/registry";
 import type { Tool } from "@/types/tool";
 
 describe("tool registry data", () => {
-  it("has 63 unique tools with unique slugs", () => {
-    expect(TOOLS).toHaveLength(63);
-    expect(new Set(TOOLS.map((tool) => tool.slug)).size).toBe(63);
+  it("has 68 unique tools with unique slugs", () => {
+    expect(TOOLS).toHaveLength(68);
+    expect(new Set(TOOLS.map((tool) => tool.slug)).size).toBe(68);
   });
 
   it("only uses categories that exist", () => {
@@ -31,15 +31,15 @@ describe("tool registry data", () => {
       "file-converters",
       "utilities",
     ]);
-    expect(registry.getCategoryCount("image-tools")).toBe(15);
+    expect(registry.getCategoryCount("image-tools")).toBe(16);
     expect(registry.getCategoryCount("design-tools")).toBe(9);
-    expect(registry.getCategoryCount("creator-tools")).toBe(8);
+    expect(registry.getCategoryCount("creator-tools")).toBe(9);
     // Four image converters + SVG to PNG, shared with Design Tools
     expect(registry.getCategoryCount("file-converters")).toBe(5);
     expect(registry.getCategoryCount("utilities")).toBe(3);
     expect(registry.getCategoryCount("pdf-tools")).toBe(8);
-    expect(registry.getCategoryCount("text-tools")).toBe(9);
-    expect(registry.getCategoryCount("calculators")).toBe(7);
+    expect(registry.getCategoryCount("text-tools")).toBe(11);
+    expect(registry.getCategoryCount("calculators")).toBe(8);
   });
 
   it("shows SVG to PNG once, in both Design Tools and File Converters", () => {
@@ -86,8 +86,8 @@ describe("search", () => {
   });
 
   it("finds tools through the new category names", () => {
-    expect(registry.searchTools("text data")).toHaveLength(9);
-    expect(registry.searchTools("everyday calculators")).toHaveLength(7);
+    expect(registry.searchTools("text data")).toHaveLength(11);
+    expect(registry.searchTools("everyday calculators")).toHaveLength(8);
     for (const tool of registry.getToolsByCategory("pdf-tools")) {
       expect(registry.searchTools("pdf tools").map((match) => match.slug)).toContain(tool.slug);
     }
@@ -118,10 +118,10 @@ describe("adding a tool", () => {
   const extended = createRegistry([...TOOLS, newTool], CATEGORIES);
 
   it("appears everywhere from the single registry entry", () => {
-    expect(extended.getToolCount()).toBe(64);
+    expect(extended.getToolCount()).toBe(69);
     expect(extended.getAllTools().map((tool) => tool.slug)).toContain("meme-maker");
     expect(extended.getTool("meme-maker")?.name).toBe("Meme Maker");
-    expect(extended.getCategoryCount("creator-tools")).toBe(9);
+    expect(extended.getCategoryCount("creator-tools")).toBe(10);
     expect(extended.getToolsByCategory("creator-tools").map((tool) => tool.slug)).toContain(
       "meme-maker",
     );
@@ -161,7 +161,7 @@ describe("related tools and sitemap", () => {
 
   it("lists every public page and never the admin area", () => {
     const paths = registry.getSitemapPaths();
-    expect(paths).toHaveLength(7 + 8 + 63);
+    expect(paths).toHaveLength(7 + 8 + 68);
     expect(paths.some((path) => path.startsWith("/admin"))).toBe(false);
     for (const category of CATEGORIES) {
       expect(paths).toContain(`/category/${category.slug}`);

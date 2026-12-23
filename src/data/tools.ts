@@ -18,6 +18,11 @@ import {
   RotateCw,
   ShieldCheck,
   Tag,
+  EyeOff,
+  FileCode2,
+  HandCoins,
+  Laugh,
+  Table2,
 
   ArrowRightLeft,
   Barcode,
@@ -2338,6 +2343,202 @@ export const TOOLS: Tool[] = [
       {
         question: "My city is not in the list. What should I do?",
         answer: "Choose the nearest large city in the same time zone. Your own time zone is selected automatically when the page opens.",
+      },
+    ],
+  }),
+
+  // ───────────── High-demand additions ─────────────
+  defineTool({
+    slug: "tip-calculator",
+    availability: "available",
+    name: "Tip and Bill Split Calculator",
+    description: "Work out the tip, the total and what each person pays when you split a bill.",
+    icon: HandCoins,
+    category: "calculators",
+    popularity: 73,
+    acceptsFiles: false,
+    keywords: ["tip calculator", "split the bill", "gratuity", "restaurant", "how much to tip", "bill splitter"],
+    capabilities: [
+      "Tip amount and total for any percentage",
+      "Split the bill evenly between up to 100 people",
+      "Round the total or each share up to a whole amount",
+      "One-tap buttons for common tips",
+    ],
+    steps: [
+      "Enter the bill amount.",
+      "Choose a tip percentage and how many people are paying.",
+      "Read the tip, the total and what each person pays.",
+    ],
+    faq: [
+      {
+        question: "How do I work out a 20% tip?",
+        answer:
+          "Enter the bill and tap 20%. For example, a 20% tip on 60.00 is 12.00, which makes the total 72.00.",
+      },
+      {
+        question: "How do I split a bill evenly with a tip?",
+        answer:
+          "Enter the bill, the tip percentage and the number of people. Each share is the total with tip divided by the number of people, rounded up to the next cent so the shares always cover the bill.",
+      },
+      {
+        question: "What does rounding up do?",
+        answer:
+          "It raises the total, or each person's share, to the next whole amount so it is easier to pay. The extra goes to the tip, and the calculator shows the tip percentage you end up giving.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "csv-json-converter",
+    availability: "available",
+    name: "CSV to JSON Converter",
+    description: "Convert CSV to JSON and JSON to CSV, with the column names kept as property names.",
+    icon: Table2,
+    category: "text-tools",
+    popularity: 71,
+    acceptsFiles: true,
+    keywords: ["csv to json", "json to csv", "spreadsheet to json", "excel to json", "convert csv", "tsv"],
+    capabilities: [
+      "CSV to JSON and JSON to CSV",
+      "Commas, semicolons, tabs or pipes, detected automatically",
+      "Handles quoted values with commas and line breaks",
+      "Numbers and true/false become real JSON values",
+    ],
+    steps: [
+      "Choose CSV to JSON or JSON to CSV.",
+      "Paste your data, or open a CSV or JSON file up to 2 MB.",
+      "Copy the result or download it as a file.",
+    ],
+    faq: [
+      {
+        question: "How do I convert a spreadsheet to JSON?",
+        answer:
+          "Save or export the sheet as CSV from Excel or Google Sheets, then paste it in or open the file. Each row becomes one object, using the first row as the property names.",
+      },
+      {
+        question: "What JSON can be turned into CSV?",
+        answer:
+          "A list of objects works best: each object becomes a row and each property a column. A list of lists also works. Values that are themselves objects or lists are written into one cell as JSON text.",
+      },
+      {
+        question: "Why are long numbers kept as text?",
+        answer:
+          "Numbers with more than 15 digits, such as card or phone numbers, would lose digits if they were stored as JSON numbers, so they stay as text. Turn off the number option to keep every value as text.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "markdown-converter",
+    availability: "available",
+    name: "Markdown to HTML Converter",
+    description: "Preview Markdown as you type and convert it to clean HTML, or turn HTML into Markdown.",
+    icon: FileCode2,
+    category: "text-tools",
+    popularity: 69,
+    acceptsFiles: false,
+    keywords: ["markdown preview", "md to html", "html to markdown", "markdown editor", "readme preview"],
+    capabilities: [
+      "Live preview while you type",
+      "Markdown to HTML and HTML to Markdown",
+      "Tables, task lists, code blocks and strikethrough",
+      "Scripts and unsafe links are removed from the HTML",
+    ],
+    steps: [
+      "Choose Markdown to HTML or HTML to Markdown.",
+      "Type or paste your text.",
+      "Check the preview, then copy the result or download it as a file.",
+    ],
+    faq: [
+      {
+        question: "How do I preview a Markdown file?",
+        answer:
+          "Paste its contents in with Markdown to HTML selected. The formatted preview appears under the HTML code and updates as you type.",
+      },
+      {
+        question: "Which Markdown is supported?",
+        answer:
+          "Headings, bold and italic, links, images, lists, quotes, code blocks and the common GitHub additions: tables, task lists and strikethrough.",
+      },
+      {
+        question: "Is the HTML safe to paste into my website?",
+        answer:
+          "Scripts, event handlers and javascript: links are removed from the result. The HTML has no styling of its own, so it takes on the look of the page you paste it into.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "meme-generator",
+    availability: "available",
+    name: "Meme Generator",
+    description: "Add top and bottom captions to your own picture in classic meme lettering.",
+    icon: Laugh,
+    category: "creator-tools",
+    popularity: 74,
+    acceptsFiles: true,
+    keywords: ["meme maker", "caption image", "add text to photo", "impact font", "funny picture", "meme creator"],
+    capabilities: [
+      "Top and bottom captions on your own picture",
+      "Classic outlined capitals or bold lettering",
+      "Captions wrap and shrink to fit",
+      "No watermark on the finished meme",
+    ],
+    steps: [
+      "Add a picture from your device.",
+      "Type the top and bottom captions and adjust the size and color.",
+      "Download the meme as a PNG, JPG or WebP image.",
+    ],
+    faq: [
+      {
+        question: "How do I make a meme from my own photo?",
+        answer:
+          "Add the photo, type a caption for the top, the bottom or both, and download the result. The preview updates as you type.",
+      },
+      {
+        question: "Does the meme have a watermark?",
+        answer: "No. Nothing is added to your picture except the captions you type.",
+      },
+      {
+        question: "Are meme templates included?",
+        answer:
+          "No. Well-known meme pictures belong to their owners, so the tool works with a picture you add yourself. Save any picture to your device first, then add it.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "image-redactor",
+    availability: "available",
+    name: "Image Redactor",
+    description: "Pixelate, blur or black out faces, addresses and other private details in a picture.",
+    icon: EyeOff,
+    category: "image-tools",
+    popularity: 72,
+    acceptsFiles: true,
+    keywords: ["pixelate image", "censor photo", "blur face", "black out", "hide text", "redact screenshot", "blur license plate"],
+    capabilities: [
+      "Pixelate, blur or cover areas with a solid black bar",
+      "Hide up to 20 areas in one picture",
+      "Adjust how strong the effect is",
+      "The hidden details are removed from the saved file",
+    ],
+    steps: [
+      "Add a picture or screenshot from your device.",
+      "Drag the box over what you want to hide, and add more boxes if needed.",
+      "Choose pixelate, blur or a black bar, then download the picture.",
+    ],
+    faq: [
+      {
+        question: "How do I blur a face or a number plate in a photo?",
+        answer:
+          "Add the photo, drag the box over the face or plate and choose Blur or Pixelate. Use Add another area for each extra face.",
+      },
+      {
+        question: "Which style is safest for card numbers and addresses?",
+        answer:
+          "The solid black bar. It replaces the pixels completely. Pixelated or blurred short text can sometimes be guessed, so keep those styles for faces and backgrounds.",
+      },
+      {
+        question: "Can someone undo the redaction in the downloaded picture?",
+        answer:
+          "The download is a new, flat image: the covered pixels are replaced, not hidden under a layer, so there is nothing underneath to reveal. Your original file is not changed.",
       },
     ],
   }),

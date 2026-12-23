@@ -36,7 +36,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         title: "Share a photo safely",
-        text: "[[metadata-remover]] takes hidden location and camera details out of a photo before you post or send it.",
+        text: "[[metadata-remover]] takes hidden location and camera details out of a photo before you post or send it, and [[image-redactor]] covers faces, addresses and other private details in the picture itself.",
       },
       {
         title: "Make a quick change",
@@ -90,7 +90,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         title: "Present and share your work",
-        text: "Combine photos with [[photo-collage-maker]], fit them to post and story sizes with [[social-media-resizer]], show a design on a device with [[mockup-creator]] and add a frame with [[image-frame-generator]].",
+        text: "Combine photos with [[photo-collage-maker]], fit them to post and story sizes with [[social-media-resizer]], show a design on a device with [[mockup-creator]] and add a frame with [[image-frame-generator]]. For something lighter, caption a picture with [[meme-generator]].",
       },
     ],
   },
@@ -132,11 +132,11 @@ export const CATEGORIES: Category[] = [
     tasks: [
       {
         title: "Check and convert data",
-        text: "Format and validate data with [[json-formatter]], encode or decode with [[base64-encoder-decoder]] and [[url-encoder-decoder]], and calculate checksums with [[hash-generator]].",
+        text: "Format and validate data with [[json-formatter]], encode or decode with [[base64-encoder-decoder]] and [[url-encoder-decoder]], and calculate checksums with [[hash-generator]]. Move data between a spreadsheet and code with [[csv-json-converter]].",
       },
       {
         title: "Edit and compare writing",
-        text: "Change capitalization with [[case-converter]], check length and reading time with [[word-counter]], and see differences between versions with [[text-compare]].",
+        text: "Change capitalization with [[case-converter]], check length and reading time with [[word-counter]], and see differences between versions with [[text-compare]]. Preview formatted writing and turn it into HTML with [[markdown-converter]].",
       },
       {
         title: "Prepare lists and sample content",
@@ -157,7 +157,7 @@ export const CATEGORIES: Category[] = [
     tasks: [
       {
         title: "Check prices and percentages",
-        text: "Work out a sale price and tax with [[discount-calculator]], or calculate shares and changes with [[percentage-calculator]].",
+        text: "Work out a sale price and tax with [[discount-calculator]], or calculate shares and changes with [[percentage-calculator]]. At a restaurant, [[tip-calculator]] works out the tip and each person's share.",
       },
       {
         title: "Plan dates and meeting times",

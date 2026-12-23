@@ -61,7 +61,11 @@ import {
   DateCalculator,
   DiscountCalculator,
   TimeZoneConverter,
+  TipCalculator,
 } from "./everyday-calculators/Calculators";
+import { CsvJsonConverter, MarkdownConverter } from "./text-tools/ConvertTools";
+import { MemeGenerator } from "./meme-generator/MemeGenerator";
+import { ImageRedactor } from "./image-redactor/ImageRedactor";
 
 /**
  * Working tools, keyed by slug. To ship a tool, build it from the shared parts in
@@ -132,6 +136,11 @@ export const toolImplementations: Record<string, ComponentType<{ tool: Tool }>> 
   "discount-calculator": DiscountCalculator,
   "date-calculator": DateCalculator,
   "time-zone-converter": TimeZoneConverter,
+  "tip-calculator": TipCalculator,
+  "csv-json-converter": CsvJsonConverter,
+  "markdown-converter": MarkdownConverter,
+  "meme-generator": MemeGenerator,
+  "image-redactor": ImageRedactor,
 };
 
 export function getToolImplementation(tool: Tool): ComponentType<{ tool: Tool }> | undefined {
