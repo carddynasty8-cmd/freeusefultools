@@ -2163,7 +2163,6 @@ export const TOOLS: Tool[] = [
     description: "Make placeholder paragraphs, sentences or words for designs and mockups.",
     icon: Pilcrow,
     category: "utilities",
-    extraCategories: ["design-tools"],
     popularity: 59,
     acceptsFiles: false,
     keywords: ["placeholder text", "dummy text", "filler text", "lipsum"],

@@ -84,18 +84,19 @@ export function dateDifference(first: string, second: string, includeEnd = false
   const reversed = utc(end) < utc(start);
   if (reversed) [start, end] = [end, start];
   if (includeEnd) end = fromUtc(utc(end) + DAY);
-  let years = end.y - start.y,
-    months = end.m - start.m,
-    days = end.d - start.d;
-  if (days < 0) {
-    months--;
-    const previous = end.m === 1 ? { y: end.y - 1, m: 12 } : { y: end.y, m: end.m - 1 };
-    days += daysInMonth(previous.y, previous.m);
-  }
-  if (months < 0) {
-    years--;
-    months += 12;
-  }
+  // Whole months are counted from the start date, with the day held to the
+  // month's length (31 January plus one month is the last day of February).
+  const plusMonths = (count: number): Day => {
+    const index = start.y * 12 + (start.m - 1) + count;
+    const y = Math.floor(index / 12),
+      m = (index % 12) + 1;
+    return { y, m, d: Math.min(start.d, daysInMonth(y, m)) };
+  };
+  let wholeMonths = (end.y - start.y) * 12 + (end.m - start.m);
+  if (utc(plusMonths(wholeMonths)) > utc(end)) wholeMonths--;
+  const years = Math.floor(wholeMonths / 12),
+    months = wholeMonths % 12,
+    days = Math.round((utc(end) - utc(plusMonths(wholeMonths))) / DAY);
   const totalDays = Math.round((utc(end) - utc(start)) / DAY);
   // Whole weeks hold five weekdays; only the leftover days need checking one by one.
   let weekdays = Math.floor(totalDays / 7) * 5;

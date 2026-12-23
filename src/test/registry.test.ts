@@ -29,7 +29,7 @@ describe("tool registry data", () => {
       "utilities",
     ]);
     expect(registry.getCategoryCount("image-tools")).toBe(15);
-    expect(registry.getCategoryCount("design-tools")).toBe(10);
+    expect(registry.getCategoryCount("design-tools")).toBe(9);
     expect(registry.getCategoryCount("creator-tools")).toBe(8);
     // 12 converters + SVG to PNG, which is shared with Design Tools
     expect(registry.getCategoryCount("file-converters")).toBe(13);
