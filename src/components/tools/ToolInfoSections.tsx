@@ -1,3 +1,4 @@
+import { LinkedText } from "@/components/common/LinkedText";
 import { ToolGrid } from "@/components/tools/ToolGrid";
 import {
   Accordion,
@@ -45,6 +46,25 @@ export function ToolFaq({ items }: { items: ToolFaqItem[] }) {
           </AccordionItem>
         ))}
       </Accordion>
+    </section>
+  );
+}
+
+/** Sentences that point to the tools people usually need next. */
+export function NextSteps({ title, items }: { title: string; items: string[] }) {
+  if (items.length === 0) return null;
+  return (
+    <section aria-labelledby="next-title">
+      <h2 id="next-title" className="text-2xl font-bold text-foreground">
+        {title}
+      </h2>
+      <ul className="mt-4 space-y-3 rounded-2xl border bg-card p-5">
+        {items.map((item) => (
+          <li key={item} className="text-sm leading-relaxed text-foreground sm:text-base">
+            <LinkedText text={item} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

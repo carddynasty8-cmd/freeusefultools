@@ -61,3 +61,29 @@ export function toolStructuredData(
     })),
   }] : [])];
 }
+
+/** Describes a category page as a list of its tools. */
+export function categoryStructuredData(
+  category: { name: string; description: string },
+  tools: { name: string; url: string }[],
+  url: string,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#collection`,
+    name: category.name,
+    description: category.description,
+    url,
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: tools.length,
+      itemListElement: tools.map((tool, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: tool.name,
+        url: tool.url,
+      })),
+    },
+  };
+}

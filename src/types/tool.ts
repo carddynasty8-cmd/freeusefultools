@@ -7,6 +7,15 @@ export interface Category {
   icon: LucideIcon;
   /** Position in menus and listings (lowest first). */
   order: number;
+  /** Short paragraphs shown on the category page. */
+  overview?: string[];
+  /** Common jobs on the category page; [[tool-slug]] links a tool. */
+  tasks?: CategoryTask[];
+}
+
+export interface CategoryTask {
+  title: string;
+  text: string;
 }
 
 /** Whether the tool can be used at all. */

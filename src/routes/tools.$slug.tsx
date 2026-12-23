@@ -6,11 +6,11 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { ComingSoonPanel } from "@/components/tools/ComingSoonPanel";
 import { getToolImplementation } from "@/components/tools/implementations";
-import { HowItWorks, RelatedTools, ToolFaq } from "@/components/tools/ToolInfoSections";
+import { HowItWorks, NextSteps, RelatedTools, ToolFaq } from "@/components/tools/ToolInfoSections";
 import { ToolPageHeader } from "@/components/tools/ToolPageHeader";
 import { Button } from "@/components/ui/button";
 import { brand } from "@/config/brand";
-import { getToolFaq, getToolSteps, registry } from "@/lib/registry";
+import { getToolCompanions, getToolFaq, getToolSteps, registry } from "@/lib/registry";
 import { seo, serializeJsonLd, toolStructuredData } from "@/lib/seo";
 
 export const Route = createFileRoute("/tools/$slug")({
@@ -101,6 +101,7 @@ function ToolPage() {
           title={comingSoon ? "How it will work" : `How to use ${tool.name}`}
           steps={getToolSteps(tool)}
         />
+        <NextSteps title={`What to do after using ${tool.name}`} items={getToolCompanions(tool)} />
         <ToolFaq items={getToolFaq(tool)} />
         <RelatedTools tools={registry.getRelatedTools(tool.slug)} />
       </div>

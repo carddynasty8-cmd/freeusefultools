@@ -2,13 +2,14 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { FolderSearch } from "lucide-react";
 
 import { EmptyState } from "@/components/common/EmptyState";
+import { LinkedText } from "@/components/common/LinkedText";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { ToolGrid } from "@/components/tools/ToolGrid";
 import { Button } from "@/components/ui/button";
 import { brand } from "@/config/brand";
 import { registry } from "@/lib/registry";
-import { seo } from "@/lib/seo";
+import { categoryStructuredData, seo, serializeJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/category/$slug")({
   loader: ({ params }) => {
@@ -18,19 +19,35 @@ export const Route = createFileRoute("/category/$slug")({
       name: category.name,
       description: category.description,
       count: registry.getCategoryCount(category.slug),
+      url: `${brand.siteUrl}/category/${category.slug}`,
+      tools: registry.getToolsByCategory(category.slug).map((tool) => ({
+        name: tool.name,
+        url: `${brand.siteUrl}/tools/${tool.slug}`,
+      })),
     };
   },
   head: ({ loaderData }) => ({
     meta: loaderData
       ? seo({
-          title: `${loaderData.name}: ${loaderData.count} free online tools`,
-          description: `${loaderData.description} Browse ${loaderData.count} ${loaderData.name.toLowerCase()} on ${brand.name}.`,
+          title: `${loaderData.name}: ${loaderData.count} Free Online Tools`,
+          description: `${loaderData.description} ${loaderData.count} free ${loaderData.name.toLowerCase()} that work in your browser. No sign-up required.`,
         })
       : seo({
           title: "Category not found",
           description: "This category does not exist.",
           noindex: true,
         }),
+    links: loaderData ? [{ rel: "canonical", href: loaderData.url }] : [],
+    scripts: loaderData
+      ? [
+          {
+            type: "application/ld+json",
+            children: serializeJsonLd(
+              categoryStructuredData(loaderData, loaderData.tools, loaderData.url),
+            ),
+          },
+        ]
+      : [],
   }),
   component: CategoryPage,
   notFoundComponent: CategoryNotFound,
@@ -59,7 +76,7 @@ function CategoryPage() {
             ),
           },
           {
-            label: "All Tools",
+            label: "The Toolbox",
             link: (children, className) => (
               <Link to="/tools" className={className}>
                 {children}
@@ -101,6 +118,33 @@ function CategoryPage() {
           />
         )}
       </div>
+
+      {category.overview?.length || category.tasks?.length ? (
+        <section aria-labelledby="about-category" className="mt-14">
+          <h2 id="about-category" className="text-2xl font-bold text-foreground">
+            What you can do with {category.name}
+          </h2>
+          {category.overview?.length ? (
+            <div className="mt-4 max-w-3xl space-y-3 text-base leading-relaxed text-muted-foreground">
+              {category.overview.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          ) : null}
+          {category.tasks?.length ? (
+            <ul className="mt-6 grid gap-4 md:grid-cols-2">
+              {category.tasks.map((task) => (
+                <li key={task.title} className="rounded-2xl border bg-card p-5">
+                  <h3 className="text-base font-semibold text-foreground">{task.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    <LinkedText text={task.text} />
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+      ) : null}
 
       <section aria-labelledby="other-categories" className="mt-14">
         <h2 id="other-categories" className="text-xl font-bold text-foreground">

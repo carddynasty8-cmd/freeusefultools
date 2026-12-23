@@ -1,5 +1,6 @@
 import { brand } from "@/config/brand";
 import { CATEGORIES } from "@/data/categories";
+import { COMPANIONS } from "@/data/companions";
 import { TOOLS } from "@/data/tools";
 import type { Category, Tool, ToolFaq, ToolSort } from "@/types/tool";
 
@@ -112,6 +113,11 @@ export function accessLabel(tool: Tool): string {
   if (tool.access === "premium") return "Premium";
   if (tool.access === "freemium") return "Free + Premium extras";
   return "Free";
+}
+
+/** "What to do next" suggestions for a tool; [[tool-slug]] tokens are links. */
+export function getToolCompanions(tool: Tool): string[] {
+  return COMPANIONS[tool.slug] ?? [];
 }
 
 /** The three "how it works" steps, with a default that suits most tools. */
