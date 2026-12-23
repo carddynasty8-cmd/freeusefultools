@@ -24,3 +24,40 @@ export function seo({ title, description, noindex }: SeoInput) {
     ...(noindex ? [{ name: "robots", content: "noindex, nofollow" }] : []),
   ];
 }
+
+/** Escape HTML-significant characters before embedding JSON in a script. */
+export function serializeJsonLd(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+}
+
+/** Describes only real, available tools; no invented ratings or reviews. */
+export function toolStructuredData(
+  tool: { name: string; description: string; availability: string },
+  faq: { question: string; answer: string }[],
+  url: string,
+) {
+  if (tool.availability !== "available") return [];
+  return [{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": `${url}#application`,
+    name: tool.name,
+    description: tool.description,
+    url,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript and a modern web browser.",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  }, ...(faq.length ? [{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    url,
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  }] : [])];
+}

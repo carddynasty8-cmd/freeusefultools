@@ -39,7 +39,7 @@ export function ToolFaq({ items }: { items: ToolFaqItem[] }) {
             <AccordionTrigger className="text-left text-base font-medium">
               {item.question}
             </AccordionTrigger>
-            <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+            <AccordionContent forceMount className="text-sm leading-relaxed text-muted-foreground [[data-state=closed]_&]:hidden">
               {item.answer}
             </AccordionContent>
           </AccordionItem>

@@ -11,7 +11,7 @@ import { ToolPageHeader } from "@/components/tools/ToolPageHeader";
 import { Button } from "@/components/ui/button";
 import { brand } from "@/config/brand";
 import { getToolFaq, getToolSteps, registry } from "@/lib/registry";
-import { seo } from "@/lib/seo";
+import { seo, serializeJsonLd, toolStructuredData } from "@/lib/seo";
 
 export const Route = createFileRoute("/tools/$slug")({
   loader: ({ params }) => {
@@ -22,17 +22,25 @@ export const Route = createFileRoute("/tools/$slug")({
       name: tool.name,
       description: tool.description,
       comingSoon: tool.availability === "coming-soon",
+      availability: tool.availability,
+      faq: getToolFaq(tool),
+      url: `${brand.siteUrl}/tools/${tool.slug}`,
     };
   },
   head: ({ loaderData }) => ({
     meta: loaderData
       ? seo({
-          title: `${loaderData.name}: free online tool`,
+          title: `${loaderData.name} – Free Online Tool`,
           description: loaderData.comingSoon
             ? `${loaderData.description} Coming soon to ${brand.name}.`
-            : loaderData.description,
+            : `${loaderData.description} Free to use in your browser. No sign-up required.`,
         })
       : seo({ title: "Tool not found", description: "This tool does not exist.", noindex: true }),
+    links: loaderData ? [{ rel: "canonical", href: loaderData.url }] : [],
+    scripts: loaderData ? toolStructuredData(loaderData, loaderData.faq, loaderData.url).map((data) => ({
+      type: "application/ld+json",
+      children: serializeJsonLd(data),
+    })) : [],
   }),
   component: ToolPage,
   notFoundComponent: ToolNotFound,

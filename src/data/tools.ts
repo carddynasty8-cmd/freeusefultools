@@ -92,6 +92,7 @@ export const TOOLS: Tool[] = [
       "Download your transparent PNG.",
     ],
     faq: [
+      { question: "How do I remove a background and save a transparent PNG?", answer: "Add a JPG, PNG, or WebP with a solid or near-solid background. Removal starts automatically. Adjust tolerance and edge softness, then download the transparent PNG. This tool uses color matching, not subject recognition." },
       {
         question: "Does it work on busy backgrounds?",
         answer:
@@ -108,7 +109,7 @@ export const TOOLS: Tool[] = [
     slug: "image-compressor",
     availability: "available",
     name: "Image Compressor",
-    description: "Shrink JPG, PNG and WEBP files while keeping them looking sharp.",
+    description: "Compress JPG, PNG and WebP images with quality, dimensions, or target-size controls.",
     icon: Minimize2,
     category: "image-tools",
     popularity: 98,
@@ -121,6 +122,7 @@ export const TOOLS: Tool[] = [
       "Compare the original and result, see your savings, and download the compressed image.",
     ],
     faq: [
+      { question: "How do I compress an image to a target size in KB?", answer: "Add your image, choose JPG or WebP, select target-size mode, and enter the size in KB. The tool tries different quality levels. If the target cannot be reached, reduce the dimensions. PNG does not support target-size compression." },
       { question: "Are my photos uploaded?", answer: "No. Compression and downloads happen entirely in your browser. Your photos are not sent to a server." },
       { question: "Why is my PNG not smaller?", answer: "PNG does not use a quality slider. Reduce image dimensions or choose WebP. If re-encoding the same format and dimensions would enlarge your file, the original is kept." },
       { question: "Can I reach an exact target size?", answer: "For JPG and WebP, the tool tries different quality levels to fit your target. If it cannot reach the target, it tells you to reduce dimensions. PNG does not support target-size compression." },
@@ -137,7 +139,7 @@ export const TOOLS: Tool[] = [
     slug: "image-resizer",
     availability: "available",
     name: "Image Resizer",
-    description: "Change image dimensions by pixels or percentage without distortion.",
+    description: "Resize JPG, PNG and WebP images by pixels or percentage, with an optional aspect-ratio lock.",
     icon: Scaling,
     category: "image-tools",
     popularity: 96,
@@ -150,6 +152,8 @@ export const TOOLS: Tool[] = [
       "Choose JPG, PNG, or WebP and download your resized image.",
     ],
     faq: [
+      { question: "How do I resize an image in pixels or by percentage?", answer: "Add your image, choose pixel dimensions or percentage, and set the new size. Keep the aspect ratio locked to avoid stretching, then download as JPG, PNG, or WebP. Images larger than 4 megapixels are reduced before resizing." },
+      { question: "Does resizing an image reduce its file size?", answer: "Smaller pixel dimensions often produce a smaller file, but format and quality also matter. If you need to target a size in KB, use Image Compressor rather than dimensions alone." },
       { question: "Will resizing crop my image?", answer: "No. Resizing keeps the entire image. The aspect-ratio lock preserves proportions. Turning it off allows stretching to an exact width and height." },
       { question: "Can I make an image larger?", answer: "Yes, within the 4-megapixel output limit and 8192 pixels per side. Percentage mode supports up to 200%. Enlarging does not add detail and may make the image look softer. Quick presets never enlarge an image." },
       { question: "How are large phone photos handled?", answer: "Photos over 4 megapixels are reduced before resizing to keep your browser running smoothly. A notice shows the original and working dimensions. Percentage and original-working-size controls refer to that working image." },
@@ -381,6 +385,7 @@ export const TOOLS: Tool[] = [
       "Read or copy the result. Calculations do not edit any image.",
     ],
     faq: [
+      { question: "How do I calculate print size from pixels and PPI?", answer: "Divide the pixel width and height by the desired pixels per inch. For example, a 3000 \u00d7 2400 pixel image at 300 PPI has a print size of 10 \u00d7 8 inches. This calculator estimates dimensions; it does not change image detail or metadata." },
       {
         question: "Are DPI and PPI the same?",
         answer:
@@ -626,6 +631,8 @@ export const TOOLS: Tool[] = [
       "Download the PNG. SVGs must be self-contained, without scripts, inline styles, embedded images, animation, or external references.",
     ],
     faq: [
+      { question: "How do I convert SVG to PNG?", answer: "Pick a self-contained static SVG or paste its code. Set the output width and height, check the preview, and download the PNG. Files may be up to 2 MB; output is limited to 4 megapixels and 8192 pixels per side." },
+      { question: "Can I convert SVG to PNG with a transparent background?", answer: "Yes. Choose a transparent background to preserve areas left empty in the SVG. A background shape already drawn in the SVG stays visible; choosing transparency does not remove that shape." },
       {
         question: "Which SVG files are supported?",
         answer:
@@ -638,7 +645,7 @@ export const TOOLS: Tool[] = [
       },
     ],
     name: "SVG to PNG",
-    description: "Convert static SVG files into PNG images at your chosen size.",
+    description: "Convert SVG to PNG at your chosen size, with a transparent or colored background.",
     icon: ImageDown,
     category: "design-tools",
     extraCategories: ["file-converters"],
@@ -1026,6 +1033,7 @@ export const TOOLS: Tool[] = [
       "Download each PNG or convert more images.",
     ],
     faq: [
+      { question: "How do I convert JPG to PNG online?", answer: "Add up to 12 JPG or JPEG images. PNG previews are created automatically and each result can be downloaded individually. Converting formats does not remove a background or restore lost JPG detail." },
       {
         question: "Does PNG improve JPG quality?",
         answer:
@@ -1133,6 +1141,7 @@ export const TOOLS: Tool[] = [
       "See how the size changed and download the WEBP.",
     ],
     faq: [
+      { question: "How do I convert PNG to WebP without losing transparency?", answer: "Add a PNG, leave Keep transparency enabled, and download the WebP result. Adjust quality to balance appearance and file size. Transparency can be retained, but quality changes may alter image pixels." },
       {
         question: "Will the WEBP always be smaller?",
         answer:
@@ -1208,7 +1217,7 @@ export const TOOLS: Tool[] = [
     slug: "pdf-to-jpg",
     availability: "available",
     name: "PDF to JPG",
-    description: "Turn PDF pages into JPG images.",
+    description: "Convert PDF pages to JPG or JPEG images and download them individually or as a ZIP.",
     icon: FileInput,
     category: "file-converters",
     popularity: 67,
@@ -1225,6 +1234,7 @@ export const TOOLS: Tool[] = [
       "Preview and download individual JPG images or all selected pages as a ZIP.",
     ],
     faq: [
+      { question: "How do I convert PDF pages to JPEG images?", answer: "Add an unlocked PDF of up to 30 MB and 100 pages. Choose up to 20 pages per conversion, set quality and resolution, then download the JPGs individually or as a ZIP. JPG and JPEG refer to the same image format." },
       {
         question: "Can I convert selected pages?",
         answer:
@@ -1492,6 +1502,8 @@ export const TOOLS: Tool[] = [
       "Read the simplified ratio and linked dimension.",
     ],
     faq: [
+      { question: "What is a 16:9 aspect ratio in pixels?", answer: "16:9 describes proportions, not one fixed resolution. Both 1920 \u00d7 1080 and 1280 \u00d7 720 have this ratio. Select 16:9 and enter a width or height to calculate the matching dimension." },
+      { question: "How do I calculate an image aspect ratio?", answer: "Enter the width and height in pixels. The calculator divides whole-number dimensions by their greatest common divisor, so 1200 \u00d7 800 becomes 3:2. It calculates dimensions without editing or cropping an image." },
       {
         question: "How is the ratio simplified?",
         answer: "Whole-number dimensions are divided by their greatest common divisor.",
