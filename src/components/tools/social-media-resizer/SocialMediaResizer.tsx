@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Label } from "@/components/ui/label";
@@ -166,13 +167,13 @@ export function SocialMediaResizer({ tool }: { tool: Tool }) {
             className="mx-auto h-auto max-h-[40rem] w-full max-w-xl rounded-lg border object-contain"
           />
         )}
-        <p role="status" className="text-sm text-muted-foreground">
+        <ToolStatus success={!busy && !!result && !error}>
           {busy
             ? "Resizing your image…"
             : result
               ? `Image ready · ${size.width} × ${size.height} px`
               : "Add a photo to see the preview."}
-        </p>
+        </ToolStatus>
         {error && (
           <p role="alert" className="text-sm text-destructive">
             {error}

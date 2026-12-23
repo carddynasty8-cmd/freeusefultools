@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -128,9 +129,9 @@ export function UnitConverter({ tool }: { tool: Tool }) {
       </SettingsPanel>
       <SettingsPanel title="Conversion result">
         <div className="rounded-xl border bg-accent p-6">
-          <p role="status" className="break-words text-3xl font-bold text-primary">
+          <ToolStatus success={result !== undefined} className="text-3xl font-bold text-primary">
             {result === undefined ? "Enter a value" : `${format(result)} ${toName}`}
-          </p>
+          </ToolStatus>
           {result !== undefined && (
             <p className="mt-3 break-words text-sm text-muted-foreground">
               {value} {fromName} = {format(result)} {toName}

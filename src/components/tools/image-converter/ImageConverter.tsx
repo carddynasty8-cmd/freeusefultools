@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -317,13 +318,13 @@ export function ImageConverter({
                 className="min-w-0 rounded-2xl border bg-card p-5"
               >
                 <h2 className="font-sans text-sm font-semibold">Converted result</h2>
-                <p role="status" className="mt-2 text-sm text-muted-foreground">
+                <ToolStatus success={!busy && !!result && !error} className="mt-2">
                   {busy
                     ? "Converting…"
                     : result
                       ? `${image.canvas.width} × ${image.canvas.height} px · ${sizeLabel(result.size)} · ${extension(result.format).toUpperCase()}`
                       : "Preparing your result…"}
-                </p>
+                </ToolStatus>
                 {webp && result && !busy && (
                   <p className="mt-1 text-sm font-medium">
                     {result.size < image.original.size

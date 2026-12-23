@@ -84,7 +84,7 @@ export function RotatePdf({ tool }: { tool: Tool }) {
                 id="rotate-pages"
                 value={ranges}
                 inputMode="text"
-                placeholder="1-3, 5"
+                placeholder="Enter pages to rotate, e.g. 1-3, 5"
                 onChange={(e) => setRanges(e.target.value)}
               />
               <p className="text-xs text-muted-foreground">
@@ -221,7 +221,7 @@ export function DeletePdfPages({ tool }: { tool: Tool }) {
               id="remove-pages"
               value={text}
               inputMode="text"
-              placeholder="2, 5-7"
+              placeholder="Enter pages to remove, e.g. 2, 5-7"
               onChange={(e) => {
                 const value = e.target.value;
                 setText(value);

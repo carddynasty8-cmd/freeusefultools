@@ -4,3 +4,5 @@
 - [x] Image tools: Photo Metadata Remover, Black and White, Invert Colors, Flip Image.
 - [x] Calculators: Discount, Date Difference and Age, Time Zone Converter.
 - [x] Registered all 18 with steps, questions, next-step links and tests; each page checked in a phone-sized browser.
+
+- [x] Make tool success confirmations prominent and replace unclear empty-field examples with instructions; checked success, waiting and invalid-input states on phone and desktop.

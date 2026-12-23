@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -195,7 +196,7 @@ export function PdfMerger({ tool }: { tool: Tool }) {
         </SettingsPanel>
       )}
       <SettingsPanel title="Merged PDF">
-        <p role="status" className="text-sm text-muted-foreground">
+        <ToolStatus success={!busy && !!result && !error}>
           {busy
             ? "Merging your PDFs…"
             : result
@@ -203,7 +204,7 @@ export function PdfMerger({ tool }: { tool: Tool }) {
               : items.length === 1
                 ? "Add at least one more PDF to merge."
                 : "Add two or more PDFs to merge them."}
-        </p>
+        </ToolStatus>
         <DownloadButton
           label="Download merged PDF"
           href={busy ? undefined : result?.href}

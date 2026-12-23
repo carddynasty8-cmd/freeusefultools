@@ -53,7 +53,7 @@ export function JsonFormatter({ tool }: { tool: Tool }) {
       inputId="json-input"
       inputTitle="Your JSON"
       inputLabel="JSON to format"
-      placeholder={'{"name":"Example","tags":["one","two"]}'}
+      placeholder="Paste your JSON here to format and validate it…"
       input={input}
       onInput={setInput}
       output={result.output}
@@ -105,7 +105,7 @@ export function UrlEncoder({ tool }: { tool: Tool }) {
       intro={`Use the free ${tool.name} to make text safe for a web address, or to turn %20-style codes back into readable text.`}
       inputId="url-input"
       inputLabel={mode === "encode" ? "Text or link to encode" : "Encoded text to decode"}
-      placeholder={mode === "encode" ? "name=Jane Doe&city=São Paulo" : "name%3DJane%20Doe"}
+      placeholder={mode === "encode" ? "Enter text or a link to encode…" : "Paste URL-encoded text to decode…"}
       input={input}
       onInput={setInput}
       output={result.output}
@@ -301,7 +301,7 @@ export function DuplicateLineRemover({ tool }: { tool: Tool }) {
       inputId="lines-input"
       inputTitle="Your list"
       inputLabel="One item per line"
-      placeholder={"apples\nbananas\napples\ncherries"}
+      placeholder="Paste your list here, with one item per line…"
       input={input}
       onInput={setInput}
       output={result.output}

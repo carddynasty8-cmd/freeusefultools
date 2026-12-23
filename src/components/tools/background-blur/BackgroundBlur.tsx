@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Slider } from "@/components/ui/slider";
@@ -111,13 +112,13 @@ export function BackgroundBlur({ tool }: { tool: Tool }) {
             className="mx-auto h-auto max-h-[40rem] w-full max-w-xl rounded-lg border object-contain"
           />
         )}
-        <p role="status" className="text-sm text-muted-foreground">
+        <ToolStatus success={!busy && !!result && !error}>
           {busy
             ? "Blurring your image…"
             : result
               ? "Blurred image ready"
               : "Add a photo to see the preview."}
-        </p>
+        </ToolStatus>
         {error && (
           <p role="alert" className="text-sm text-destructive">
             {error}

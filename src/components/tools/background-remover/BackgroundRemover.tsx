@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -414,13 +415,13 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
                 </Button>
               )}
             </div>
-            <p role="status" className="mt-2 text-sm text-muted-foreground">
+            <ToolStatus success={!busy && hasResult && !error} className="mt-2">
               {busy
                 ? "Working…"
                 : hasResult
                   ? "Background removed. If too little or too much was removed, change Tolerance in the settings and the result updates by itself."
                   : "Preparing your result…"}
-            </p>
+            </ToolStatus>
             <div className="relative mt-4 overflow-hidden rounded-xl p-3" style={checker}>
               <canvas
                 ref={resultCanvas}

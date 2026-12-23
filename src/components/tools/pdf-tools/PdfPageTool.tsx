@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -185,9 +186,9 @@ export function PdfPageTool({
             )}
           </SettingsPanel>
           <SettingsPanel title={resultTitle}>
-            <p role="status" className="text-sm text-muted-foreground">
+            <ToolStatus success={!busy && !!result && !error}>
               {busy ? busyLabel : result ? `PDF ready · ${sizeLabel(result.size)}` : idleLabel}
-            </p>
+            </ToolStatus>
             <DownloadButton
               label="Download PDF"
               href={busy ? undefined : result?.href}

@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -69,7 +70,7 @@ export function StickerSheetMaker({ tool }: { tool: Tool }) {
     <SettingsPanel title="Sheet preview">
       <p className="text-sm text-muted-foreground">{count} stickers · {options.columns * options.rows} available slots</p>
       {result ? <img src={result.png} alt="Sticker sheet preview" width={result.width} height={result.height} className="mx-auto h-auto max-h-[44rem] w-full max-w-xl rounded-lg border bg-muted object-contain" /> : <div className="flex min-h-64 items-center justify-center rounded-xl border bg-muted p-5 text-center text-sm text-muted-foreground">{busy ? 'Preparing your sheet…' : error ? 'Check the sheet settings below.' : 'Add images to see your sticker sheet.'}</div>}
-      <p role="status" className="text-sm text-muted-foreground">{busy ? 'Preparing your sheet…' : result ? `Sheet ready · ${result.width} × ${result.height} px · ${options.dpi} DPI` : 'Your preview appears automatically.'}</p>
+      <ToolStatus success={!busy && !!result && !error}>{busy ? 'Preparing your sheet…' : result ? `Sheet ready · ${result.width} × ${result.height} px · ${options.dpi} DPI` : 'Your preview appears automatically.'}</ToolStatus>
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       <div className="flex flex-wrap gap-2"><DownloadButton label="Download PNG sheet" href={busy || opening ? undefined : result?.png} fileName="sticker-sheet.png" /><DownloadButton label="Download PDF sheet" href={busy || opening ? undefined : result?.pdf} fileName="sticker-sheet.pdf" /></div>
       <RestartButton onRestart={reset} disabled={opening}>Create another sticker sheet</RestartButton>

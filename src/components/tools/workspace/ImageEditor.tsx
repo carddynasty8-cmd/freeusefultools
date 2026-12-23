@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -232,13 +233,13 @@ export function ImageEditor({
             </SettingsPanel>
             <section aria-label="Result" className="min-w-0 rounded-2xl border bg-card p-5">
               <h2 className="font-sans text-sm font-semibold">Result</h2>
-              <p role="status" className="mt-2 text-sm text-muted-foreground">
+              <ToolStatus success={!busy && !!result && !error} className="mt-2">
                 {busy
                   ? "Updating preview…"
                   : result
                     ? `${result.width} × ${result.height} px · ${sizeLabel(result.size)}`
                     : "Adjust the settings to prepare your result."}
-              </p>
+              </ToolStatus>
               {result && (
                 <img
                   src={result.href}

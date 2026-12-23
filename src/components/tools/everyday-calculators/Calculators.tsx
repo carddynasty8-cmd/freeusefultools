@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useMemo, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -93,14 +94,14 @@ export function DiscountCalculator({ tool }: { tool: Tool }) {
       </p>
       <SettingsPanel title="Price and discount">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field id="discount-price" label="Original price" value={price} onChange={setPrice} placeholder="85.00" />
-          <Field id="discount-percent" label="Discount (%)" value={discount} onChange={setDiscount} placeholder="30" />
+          <Field id="discount-price" label="Original price" value={price} onChange={setPrice} placeholder="Enter the original price here" />
+          <Field id="discount-percent" label="Discount (%)" value={discount} onChange={setDiscount} placeholder="Enter the discount percentage" />
           <Field
             id="discount-extra"
             label="Extra discount (%), optional"
             value={extra}
             onChange={setExtra}
-            placeholder="0"
+            placeholder="Enter an extra discount, if any"
             suffix="Taken off the already reduced price, like a coupon on a sale item."
           />
           <Field
@@ -108,10 +109,10 @@ export function DiscountCalculator({ tool }: { tool: Tool }) {
             label="Sales tax (%), optional"
             value={tax}
             onChange={setTax}
-            placeholder="0"
+            placeholder="Enter the sales tax, if any"
             suffix="Added after the discount."
           />
-          <Field id="discount-quantity" label="Quantity" value={quantity} onChange={setQuantity} placeholder="1" />
+          <Field id="discount-quantity" label="Quantity" value={quantity} onChange={setQuantity} placeholder="Enter the number of items" />
         </div>
       </SettingsPanel>
       <SettingsPanel title="What you pay">
@@ -252,10 +253,10 @@ export function DateCalculator({ tool }: { tool: Tool }) {
           </p>
         ) : between && "totalDays" in between ? (
           <>
-            <p role="status" className="text-lg font-semibold">
+            <ToolStatus success={true}>
               {plural(between.years, "year")}, {plural(between.months, "month")},{" "}
               {plural(between.days, "day")}
-            </p>
+            </ToolStatus>
             {between.reversed && (
               <p className="text-sm text-muted-foreground">
                 The end date is before the start date, so the time is counted backwards.
@@ -278,9 +279,9 @@ export function DateCalculator({ tool }: { tool: Tool }) {
           </>
         ) : age && "nextBirthdayIn" in age ? (
           <>
-            <p role="status" className="text-lg font-semibold">
+            <ToolStatus success={true}>
               {plural(age.years, "year")}, {plural(age.months, "month")}, {plural(age.days, "day")} old
-            </p>
+            </ToolStatus>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <Stat strong label="Age in years" value={String(age.years)} />
               <Stat label="Total months" value={age.totalMonths.toLocaleString("en-US")} />
@@ -382,10 +383,10 @@ export function TimeZoneConverter({ tool }: { tool: Tool }) {
           </p>
         ) : (
           <>
-            <p role="status" className="text-sm text-muted-foreground">
+            <ToolStatus success={true}>
               {result.source.time} in {cityLabel(from)} ({result.source.offset}) on{" "}
               {longDate(result.source.date)} is:
-            </p>
+            </ToolStatus>
             {result.rows.length === 0 && (
               <p className="text-sm text-muted-foreground">Add a city below to compare.</p>
             )}

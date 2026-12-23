@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -234,13 +235,13 @@ export function PdfToJpg({ tool }: { tool: Tool }) {
         </SettingsPanel>
       )}
       <SettingsPanel title="JPEG page previews">
-        <p role="status" className="text-sm text-muted-foreground">
+        <ToolStatus success={!busy && results.length > 0 && !error}>
           {busy
             ? progress || "Preparing PDF pages…"
             : results.length
               ? `${results.length} JPEG ${results.length === 1 ? "page" : "pages"} ready`
               : "Add a PDF to see page previews."}
-        </p>
+        </ToolStatus>
         <div className="grid gap-4 sm:grid-cols-2">
           {results.map((result) => (
             <section key={result.page} className="space-y-3 rounded-xl border p-4">

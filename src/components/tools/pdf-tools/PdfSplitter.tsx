@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -187,7 +188,7 @@ export function PdfSplitter({ tool }: { tool: Tool }) {
                     id="split-pages"
                     value={ranges}
                     inputMode="text"
-                    placeholder="1-3, 5"
+                    placeholder="Enter page numbers or ranges, e.g. 1-3, 5"
                     onChange={(e) => setRanges(e.target.value)}
                   />
                   <p className="text-xs text-muted-foreground">
@@ -204,7 +205,7 @@ export function PdfSplitter({ tool }: { tool: Tool }) {
             )}
           </SettingsPanel>
           <SettingsPanel title="Split result">
-            <p role="status" className="text-sm text-muted-foreground">
+            <ToolStatus success={!busy && !!result && !error}>
               {busy
                 ? "Splitting your PDF…"
                 : result
@@ -212,7 +213,7 @@ export function PdfSplitter({ tool }: { tool: Tool }) {
                     ? `PDF ready · ${sizeLabel(result.size)}`
                     : `${result.count} PDFs ready in one ZIP · ${sizeLabel(result.size)}`
                   : "Fix the pages above to prepare your download."}
-            </p>
+            </ToolStatus>
             <DownloadButton
               label={result && result.count > 1 ? "Download ZIP" : "Download PDF"}
               href={busy ? undefined : result?.href}

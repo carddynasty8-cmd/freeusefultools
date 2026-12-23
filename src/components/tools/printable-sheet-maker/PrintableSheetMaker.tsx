@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Input } from "@/components/ui/input";
@@ -184,13 +185,13 @@ export function PrintableSheetMaker({ tool }: { tool: Tool }) {
             className="mx-auto h-auto max-h-[40rem] w-full max-w-xl rounded-lg border object-contain"
           />
         )}
-        <p role="status" className="text-sm text-muted-foreground">
+        <ToolStatus success={!busy && !!result && !error}>
           {busy
             ? "Preparing printable sheet…"
             : result
               ? `Sheet ready · ${result.width} × ${result.height} px`
               : "Add images to see the sheet."}
-        </p>
+        </ToolStatus>
         {error && (
           <p role="alert" className="text-sm text-destructive">
             {error}

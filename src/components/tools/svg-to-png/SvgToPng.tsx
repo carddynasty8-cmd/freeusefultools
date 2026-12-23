@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Textarea } from "@/components/ui/textarea";
@@ -128,7 +129,7 @@ export function SvgToPng({ tool }: { tool: Tool }) {
               pick.current++;
               load(e.target.value);
             }}
-            placeholder='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">…</svg>'
+            placeholder="Paste your SVG code here to convert it to PNG…"
             className="mt-2 min-h-40 font-mono"
           />
         </Label>
@@ -185,13 +186,13 @@ export function SvgToPng({ tool }: { tool: Tool }) {
       )}
       <section aria-label="PNG result" className="rounded-2xl border bg-card p-5">
         <h2 className="font-sans text-sm font-semibold">PNG result</h2>
-        <p role="status" className="my-3 text-sm text-muted-foreground">
+        <ToolStatus success={!busy && !!result && !error} className="my-3">
           {busy
             ? "Converting SVG…"
             : result
               ? `${width} × ${height} px · ${sizeLabel(result.size)}`
               : "Add SVG code to prepare a PNG."}
-        </p>
+        </ToolStatus>
         {result && (
           <img
             src={result.url}

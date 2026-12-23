@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -113,7 +114,7 @@ export function PdfCompressor({ tool }: { tool: Tool }) {
         </div>
       )}
       <SettingsPanel title="Compression result">
-        <p role="status" className="text-sm text-muted-foreground">
+        <ToolStatus success={!busy && !!result && !error}>
           {busy
             ? "Optimizing your PDF…"
             : result
@@ -121,7 +122,7 @@ export function PdfCompressor({ tool }: { tool: Tool }) {
                 ? `PDF ready · Saved ${sizeLabel(result.saved)} (${Math.round((result.saved / result.original) * 100)}%)`
                 : "No smaller version found. Your original PDF is kept unchanged."
               : "Add a PDF to see the result."}
-        </p>
+        </ToolStatus>
         {result && (
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-xl border p-4">

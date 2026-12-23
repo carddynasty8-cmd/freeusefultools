@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -190,9 +191,9 @@ export function CopyValue({ value, label }: { value: string; label: string }) {
         {label}
       </Button>
       <p className="break-all font-mono text-sm select-text">{value}</p>
-      <p role="status" className="text-xs text-muted-foreground">
+      <ToolStatus success={message === "Copied"}>
         {message}
-      </p>
+      </ToolStatus>
     </div>
   );
 }

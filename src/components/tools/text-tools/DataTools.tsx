@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -239,9 +240,9 @@ export function Base64Tool({ tool }: { tool: Tool }) {
         <FileIntake state={source} title="Add a file to encode" hint="Any file · Up to 5 MB" />
         {source.file && (
           <SettingsPanel title="Result">
-            <p role="status" className="text-sm text-muted-foreground">
+            <ToolStatus success={!!fileOutput}>
               {fileOutput.length.toLocaleString("en-US")} characters. Ready to copy.
-            </p>
+            </ToolStatus>
             <Label htmlFor="base64-file-result" className="sr-only">
               Result
             </Label>
@@ -268,7 +269,7 @@ export function Base64Tool({ tool }: { tool: Tool }) {
       intro={`Use the free ${tool.name} to turn text or small files into Base64 and back again.`}
       inputId="base64-input"
       inputLabel={mode === "encode" ? "Text to encode" : "Base64 or data URL to decode"}
-      placeholder={mode === "encode" ? "Hello, world!" : "SGVsbG8sIHdvcmxkIQ=="}
+      placeholder={mode === "encode" ? "Enter text to encode as Base64…" : "Paste Base64 text or a data URL to decode…"}
       input={input}
       onInput={setInput}
       output={text.output}
@@ -394,7 +395,7 @@ export function HashGenerator({ tool }: { tool: Tool }) {
         <FileIntake state={source} title="Add a file to hash" hint="Any file · Up to 100 MB" />
       )}
       <SettingsPanel title="Hashes">
-        <p role="status" className="text-sm text-muted-foreground">
+        <ToolStatus success={!busy && !!hashes && !error}>
           {busy
             ? "Working out the hashes…"
             : hashes
@@ -402,7 +403,7 @@ export function HashGenerator({ tool }: { tool: Tool }) {
               : mode === "file"
                 ? "Add a file to see its hashes."
                 : "Type some text to see its hashes."}
-        </p>
+        </ToolStatus>
         {error && (
           <p role="alert" className="text-sm text-destructive">
             {error}
@@ -438,14 +439,11 @@ export function HashGenerator({ tool }: { tool: Tool }) {
                 onChange={(e) => setExpected(e.target.value)}
               />
               {expected.trim() && (
-                <p
-                  role="status"
-                  className={match ? "text-sm font-medium text-primary" : "text-sm text-destructive"}
-                >
+                <ToolStatus success={!!match} className={match ? "" : "text-destructive"}>
                   {match
                     ? `Match: this is the same as the ${match} hash.`
                     : "No match: this is different from every hash above."}
-                </p>
+                </ToolStatus>
               )}
             </div>
           </>
@@ -559,13 +557,13 @@ export function TextCompare({ tool }: { tool: Tool }) {
             {result.error}
           </p>
         ) : (
-          <p role="status" className="text-sm text-muted-foreground">
+          <ToolStatus success={!!result}>
             {!result
               ? "Paste both texts to see the differences."
               : identical
                 ? "The two texts are the same."
                 : `${result.added} ${result.added === 1 ? "line" : "lines"} added · ${result.removed} removed · ${result.same} unchanged`}
-          </p>
+          </ToolStatus>
         )}
         {rows.length > 0 && (
           <ol

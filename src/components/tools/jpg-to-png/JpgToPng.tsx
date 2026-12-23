@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { DownloadButton, RestartButton, SettingsPanel, ToolWorkspace } from "../workspace";
@@ -57,13 +58,13 @@ export function JpgToPng({ tool }: { tool: Tool }) {
       </p>
       <PhotoCollection collection={collection} title={`Add JPG images to use ${tool.name}`} />
       <SettingsPanel title="PNG results">
-        <p role="status" className="text-sm text-muted-foreground">
+        <ToolStatus success={!busy && results.length > 0 && !error}>
           {busy
             ? "Converting JPG images…"
             : results.length
               ? `${results.length} PNG ${results.length === 1 ? "image" : "images"} ready`
               : "Add JPG images to convert them automatically."}
-        </p>
+        </ToolStatus>
         {error && (
           <p role="alert" className="text-sm text-destructive">
             {error}

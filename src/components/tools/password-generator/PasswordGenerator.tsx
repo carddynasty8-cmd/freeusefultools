@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -118,11 +119,11 @@ export function PasswordGenerator({ tool }: { tool: Tool }) {
             </Button>
           </div>
         ))}
-        <p role="status" className="text-sm text-muted-foreground">
+        <ToolStatus success={passwords.length > 0 && !error}>
           {passwords.length
             ? `${passwords.length} random ${passwords.length === 1 ? "password" : "passwords"} ready · ${options.length} characters each`
             : "Choose at least one character type."}
-        </p>
+        </ToolStatus>
         {error && (
           <p role="alert" className="text-sm text-destructive">
             {error}

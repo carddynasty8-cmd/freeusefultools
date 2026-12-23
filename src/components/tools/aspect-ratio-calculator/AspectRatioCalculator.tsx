@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -132,9 +133,9 @@ export function AspectRatioCalculator({ tool }: { tool: Tool }) {
         </div>
       </SettingsPanel>
       <SettingsPanel title="Ratio result">
-        <p role="status" className="text-3xl font-bold text-primary">
+        <ToolStatus success={!!ratio} className="text-3xl font-bold text-primary">
           {ratio ? `Aspect ratio: ${ratio}` : "Enter original dimensions"}
-        </p>
+        </ToolStatus>
         {result && (
           <>
             <p className="text-xl font-semibold">

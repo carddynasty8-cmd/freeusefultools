@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Label } from "@/components/ui/label";
@@ -171,7 +172,7 @@ export function SvgEditor({ tool }: { tool: Tool }) {
               pick.current++;
               load(e.target.value);
             }}
-            placeholder='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">…</svg>'
+            placeholder="Paste your SVG code here to edit and preview it…"
             className="mt-2 min-h-40 font-mono"
           />
         </Label>
@@ -261,13 +262,13 @@ export function SvgEditor({ tool }: { tool: Tool }) {
       )}
       <section aria-label="Edited SVG" className="min-w-0 rounded-2xl border bg-card p-5">
         <h2 className="font-sans text-sm font-semibold">Edited SVG</h2>
-        <p role="status" className="my-3 text-sm text-muted-foreground">
+        <ToolStatus success={!busy && !!result && !!edited && !error} className="my-3">
           {busy
             ? "Updating preview…"
             : result && edited
               ? `${edited.width} × ${edited.height} px · SVG ${sizeLabel(result.size)}`
               : "Add SVG code to start editing."}
-        </p>
+        </ToolStatus>
         {result && edited && (
           <div
             className="mb-4 rounded-xl border p-3"

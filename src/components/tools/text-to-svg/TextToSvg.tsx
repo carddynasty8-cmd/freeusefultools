@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -234,13 +235,13 @@ export function TextToSvg({ tool }: { tool: Tool }) {
       )}
       <section aria-label="SVG result" className="min-w-0 rounded-2xl border bg-card p-5">
         <h2 className="font-sans text-sm font-semibold">SVG result</h2>
-        <p role="status" className="my-3 text-sm text-muted-foreground">
+        <ToolStatus success={!!result && !error} className="my-3">
           {result
             ? `${result.width} × ${result.height} px · vector outlines`
             : error
               ? "Fix the settings above to prepare your SVG."
               : "Preparing your SVG…"}
-        </p>
+        </ToolStatus>
         {result && (
           <div
             className="mb-4 rounded-xl border p-3"
@@ -277,9 +278,9 @@ export function TextToSvg({ tool }: { tool: Tool }) {
           >
             Copy SVG code
           </Button>
-          <p role="status" className="text-xs text-muted-foreground">
+          <ToolStatus success={copied === "SVG code copied"}>
             {copied}
-          </p>
+          </ToolStatus>
           <RestartButton
             size="lg"
             onRestart={() => {

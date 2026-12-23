@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -57,7 +58,7 @@ export function PatternGenerator({ tool }: { tool: Tool }) {
     <SettingsPanel title="Repeating preview">
       <div role="img" aria-label="Repeating pattern preview" data-testid="pattern-preview" className="h-80 rounded-lg border bg-muted" style={{ backgroundImage: svg ? `url("${patternUrl(svg)}")` : undefined, backgroundSize: '240px 240px', backgroundRepeat: 'repeat' }} />
       <p className="text-sm text-muted-foreground">The preview repeats the same tile in both directions. Download size changes resolution, not pattern density. Transparent areas are shown against a neutral background.</p>
-      <p role="status" className="text-sm text-muted-foreground">{busy ? 'Preparing your pattern…' : svg ? 'Pattern ready. Download a tile and repeat it seamlessly.' : 'Choose a shape or add your artwork.'}</p>
+      <ToolStatus success={!busy && !!svg && !error}>{busy ? 'Preparing your pattern…' : svg ? 'Pattern ready. Download a tile and repeat it seamlessly.' : 'Choose a shape or add your artwork.'}</ToolStatus>
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       <div className="flex flex-wrap gap-2"><DownloadButton label="Download PNG tile" href={busy ? undefined : png} fileName="pattern-tile.png" /><DownloadButton label="Download SVG tile" href={svg ? patternUrl(svg) : undefined} fileName="pattern-tile.svg" /><RestartButton disabled={opening} onRestart={() => { setOptions(DEFAULT_PATTERN); setImageError(''); }}>Reset pattern</RestartButton></div>
       <p className="text-xs text-muted-foreground">SVG shape patterns stay sharp at any size. Uploaded artwork is embedded as a raster image, fitted within 512 px, with its aspect ratio preserved.</p>

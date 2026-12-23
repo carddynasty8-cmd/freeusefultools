@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -134,13 +135,13 @@ export function FaviconGenerator({ tool }: { tool: Tool }) {
         </p>
       </SettingsPanel>
       <SettingsPanel title="Favicon previews">
-        <p role="status" className="text-sm text-muted-foreground">
+        <ToolStatus success={!busy && !!result && !error}>
           {busy
             ? "Preparing favicons…"
             : result
               ? "Favicons ready"
               : "Add an image to see your favicons."}
-        </p>
+        </ToolStatus>
         {error && (
           <p role="alert" className="text-sm text-destructive">
             {error}

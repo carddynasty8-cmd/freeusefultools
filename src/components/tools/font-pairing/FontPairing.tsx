@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -37,9 +38,9 @@ function Copy({ label, value }: { label: string; value: string }) {
       <pre className="overflow-x-auto rounded-md border bg-muted p-3 text-xs select-text">
         {value}
       </pre>
-      <p role="status" className="text-xs text-muted-foreground">
+      <ToolStatus success={message === "Copied"}>
         {message}
-      </p>
+      </ToolStatus>
     </div>
   );
 }

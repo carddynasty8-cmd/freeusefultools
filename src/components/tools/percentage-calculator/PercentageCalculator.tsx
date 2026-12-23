@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -100,9 +101,9 @@ export function PercentageCalculator({ tool }: { tool: Tool }) {
       </SettingsPanel>
       <SettingsPanel title="Result">
         <div className="rounded-xl border bg-accent p-6">
-          <p role="status" className="break-words text-3xl font-bold text-primary">
+          <ToolStatus success={result !== undefined} className="text-3xl font-bold text-primary">
             {result !== undefined ? formatted : "Enter both numbers"}
-          </p>
+          </ToolStatus>
           {result !== undefined && (
             <p className="mt-3 break-words text-sm text-muted-foreground">
               {percentageExplanation(mode, Number(a), Number(b))} = {formatted}

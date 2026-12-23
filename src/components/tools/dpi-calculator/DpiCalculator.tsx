@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Input } from "@/components/ui/input";
@@ -126,9 +127,9 @@ export function DpiCalculator({ tool }: { tool: Tool }) {
           </p>
         ) : result ? (
           <>
-            <p role="status" className="my-4 text-2xl font-semibold">
+            <ToolStatus success={true} className="my-4 text-2xl">
               {result}
-            </p>
+            </ToolStatus>
             <p className="mb-4 text-sm text-muted-foreground">
               {density >= 300
                 ? "At least 300 PPI: a common target for close-view prints."

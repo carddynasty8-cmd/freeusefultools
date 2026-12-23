@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Input } from "@/components/ui/input";
@@ -213,13 +214,13 @@ export function PhotoCollageMaker({ tool }: { tool: Tool }) {
             {busy ? "Preparing your collage…" : "Add photos to see your collage."}
           </div>
         )}
-        <p role="status" className="text-sm text-muted-foreground">
+        <ToolStatus success={!busy && !!result && !error}>
           {busy
             ? "Preparing your collage…"
             : result
               ? `Collage ready · ${options.width} × ${options.height} px · ${photos.length} photos`
               : "Your preview appears automatically."}
-        </p>
+        </ToolStatus>
         {error && (
           <p role="alert" className="text-sm text-destructive">
             {error}

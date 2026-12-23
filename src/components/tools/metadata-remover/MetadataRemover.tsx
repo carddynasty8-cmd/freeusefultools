@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -116,11 +117,11 @@ export function MetadataRemover({ tool }: { tool: Tool }) {
           <SettingsPanel title="What was found">
             {result.removed.length ? (
               <>
-                <p role="status" className="text-sm font-medium">
+                <ToolStatus success={true}>
                   {result.hadLocation
                     ? "This photo contained location (GPS) details. They have been removed."
                     : "Hidden details were found and removed. No location (GPS) details were found."}
-                </p>
+                </ToolStatus>
                 <ul className="space-y-2 text-sm">
                   {result.removed.map((item) => (
                     <li
@@ -134,9 +135,9 @@ export function MetadataRemover({ tool }: { tool: Tool }) {
                 </ul>
               </>
             ) : (
-              <p role="status" className="text-sm font-medium">
+              <ToolStatus success={true}>
                 No hidden details were found in this photo. It is already clean.
-              </p>
+              </ToolStatus>
             )}
           </SettingsPanel>
           <SettingsPanel title="Clean photo">

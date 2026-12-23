@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import { LockKeyhole, LockKeyholeOpen, Shuffle } from "lucide-react";
 import type { Tool } from "@/types/tool";
@@ -75,7 +76,7 @@ export function ColorPaletteGenerator({ tool }: { tool: Tool }) {
         <Button variant="ghost" className="h-auto w-full whitespace-normal break-all px-2 py-3 font-mono text-xs" aria-label={`Copy color ${i + 1}`} onClick={() => void copy(formatColor(color, format))}>{formatColor(color, format)}</Button>
       </div>)}
     </section>
-    <p role="status" className="text-sm text-muted-foreground">{status || "Tap a color value to copy it. Lock colors to keep them when generating a new palette."}</p>
+    <ToolStatus success={status.startsWith("Copied:")}>{status || "Tap a color value to copy it. Lock colors to keep them when generating a new palette."}</ToolStatus>
     <SettingsPanel title="Copy and download">
       <textarea aria-label="Palette values" readOnly value={values} rows={5} className="w-full rounded-lg border bg-background p-3 font-mono text-sm" />
       <div className="flex flex-wrap gap-2"><Button variant="outline" onClick={() => void copy(values)}>Copy palette</Button><DownloadButton label="Download CSS" href={`data:text/css;charset=utf-8,${encodeURIComponent(cssPalette(colors))}`} fileName="palette.css" /><DownloadButton label="Download SVG" href={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgPalette(colors))}`} fileName="palette.svg" /><DownloadButton label="Download JSON" href={`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify({ colors }, null, 2))}`} fileName="palette.json" /></div>

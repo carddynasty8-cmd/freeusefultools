@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ToolStatus } from "../workspace/ToolStatus";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -35,9 +36,7 @@ export function CopyButton({
       >
         {message === "Copied" ? "Copied" : label}
       </Button>
-      <p role="status" className="text-xs text-muted-foreground">
-        {message === "Copied" ? "" : message}
-      </p>
+      {message && <ToolStatus success={message === "Copied"}>{message}</ToolStatus>}
     </div>
   );
 }
@@ -132,9 +131,9 @@ export function TextToolLayout({
             {error}
           </p>
         ) : (
-          <p role="status" className="text-sm text-muted-foreground">
+          <ToolStatus success={!!output}>
             {status ?? (output ? "Ready to copy." : "Your result appears here as you type.")}
-          </p>
+          </ToolStatus>
         )}
         <Label htmlFor={`${inputId}-result`} className="sr-only">
           {outputTitle}

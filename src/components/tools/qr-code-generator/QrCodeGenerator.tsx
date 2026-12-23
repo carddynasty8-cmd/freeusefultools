@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -90,7 +91,7 @@ export function QrCodeGenerator({ tool }: { tool: Tool }) {
           {result && !busy ? <img src={result.svg} alt="Generated QR code" width={result.size} height={result.size} className="h-auto max-h-96 w-full max-w-96 object-contain" /> : <p className="text-center text-sm text-muted-foreground">{busy ? "Generating QR code…" : error ? "Check your content or settings below." : `Enter your content to use ${tool.name}.`}</p>}
         </div>
         {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
-        <p role="status" className="mt-3 text-sm text-muted-foreground">{busy ? "Updating…" : result ? `Ready · ${result.size} × ${result.size} px` : "Your preview will appear automatically."}</p>
+        <ToolStatus success={!busy && !!result && !error} className="mt-3">{busy ? "Updating…" : result ? `Ready · ${result.size} × ${result.size} px` : "Your preview will appear automatically."}</ToolStatus>
         <div className="mt-4 flex flex-col gap-2"><DownloadButton label="Download PNG" href={!busy && result?.png ? result.png : undefined} fileName="qr-code.png" /><DownloadButton label="Download SVG" href={!busy ? result?.svg : undefined} fileName="qr-code.svg" /><RestartButton variant="outline" onRestart={reset}>Create another QR code</RestartButton></div>
         <p className="mt-4 text-xs text-muted-foreground">Static QR codes do not expire, but linked websites can change or disappear. Downloads contain the content you entered. Wi-Fi support depends on the scanning device.</p>
       </section>

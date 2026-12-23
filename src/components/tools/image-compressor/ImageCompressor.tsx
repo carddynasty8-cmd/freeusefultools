@@ -1,3 +1,4 @@
+import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -301,13 +302,13 @@ export function ImageCompressor({ tool }: { tool: Tool }) {
                 className="min-w-0 rounded-2xl border bg-card p-5"
               >
                 <h2 className="font-sans text-sm font-semibold">Compressed result</h2>
-                <p role="status" className="mt-2 text-sm text-muted-foreground">
+                <ToolStatus success={!busy && !!result && !error} className="mt-2">
                   {busy
                     ? "Compressing…"
                     : result
                       ? `${sizeLabel(result.blob.size)} · ${result.width} × ${result.height} px · ${extension(result.format).toUpperCase()}`
                       : "Preparing your result…"}
-                </p>
+                </ToolStatus>
                 {result && (
                   <>
                     <p className="mt-2 text-sm font-semibold text-primary">
