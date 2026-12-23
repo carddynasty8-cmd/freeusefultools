@@ -149,7 +149,7 @@ function HomePage() {
         </PageContainer>
       </section>
 
-      <section className="pt-16 sm:pt-20">
+      {!selectedCategory && <section className="pt-16 sm:pt-20">
         <PageContainer>
           <SectionHeading
             title="Browse by category"
@@ -166,7 +166,7 @@ function HomePage() {
             ))}
           </ul>
         </PageContainer>
-      </section>
+      </section>}
 
       <section className="pt-16 sm:pt-20">
         <PageContainer>
