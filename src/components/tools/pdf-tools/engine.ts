@@ -101,3 +101,143 @@ export async function splitPdf(bytes: Uint8Array, groups: number[][]): Promise<U
   }
   return out;
 }
+
+// ───────────── Rotate, remove pages, page numbers ─────────────
+export type Turn = 90 | 180 | 270;
+/** Adds a turn to each chosen page's existing rotation; other pages are untouched. */
+export async function rotatePdf(bytes: Uint8Array, pages: number[], turn: Turn): Promise<Uint8Array> {
+  const { degrees } = await import("pdf-lib");
+  const pdf = await load(bytes);
+  const total = pdf.getPageCount();
+  if (!pages.length) throw new Error("Choose at least one page to rotate.");
+  for (const number of new Set(pages)) {
+    if (!Number.isInteger(number) || number < 1 || number > total)
+      throw new Error(`Use page numbers from 1 to ${total}.`);
+    const page = pdf.getPage(number - 1);
+    page.setRotation(degrees((((page.getRotation().angle + turn) % 360) + 360) % 360));
+  }
+  return pdf.save();
+}
+/** The pages that stay after removing some, in their original order. */
+export function pagesToKeep(total: number, remove: number[]): number[] {
+  const gone = new Set(remove);
+  for (const page of gone)
+    if (!Number.isInteger(page) || page < 1 || page > total)
+      throw new Error(`Use page numbers from 1 to ${total}.`);
+  if (!gone.size) throw new Error("Choose at least one page to remove.");
+  const keep = Array.from({ length: total }, (_, i) => i + 1).filter((page) => !gone.has(page));
+  if (!keep.length) throw new Error("Keep at least one page. A PDF cannot be empty.");
+  return keep;
+}
+export async function removePdfPages(bytes: Uint8Array, remove: number[]): Promise<Uint8Array> {
+  const total = (await load(bytes)).getPageCount();
+  const [out] = await splitPdf(bytes, [pagesToKeep(total, remove)]);
+  if (!out) throw new Error("Could not remove these pages.");
+  return out;
+}
+/** [1,2,3,5] becomes "1-3, 5". */
+export function toRanges(pages: number[]): string {
+  const sorted = [...new Set(pages)].sort((a, b) => a - b);
+  const parts: string[] = [];
+  for (let i = 0; i < sorted.length; i++) {
+    const start = sorted[i] ?? 0;
+    let end = start;
+    while (sorted[i + 1] === end + 1) end = sorted[++i] ?? end;
+    parts.push(start === end ? `${start}` : `${start}-${end}`);
+  }
+  return parts.join(", ");
+}
+export type NumberFormat = "n" | "n-of-total" | "page-n" | "page-n-of-total";
+export type NumberPosition =
+  | "bottom-center"
+  | "bottom-right"
+  | "bottom-left"
+  | "top-center"
+  | "top-right"
+  | "top-left";
+export interface NumberOptions {
+  format: NumberFormat;
+  position: NumberPosition;
+  /** Number printed on the first numbered page. */
+  start: number;
+  /** Text size in points. */
+  size: number;
+  /** Distance from the page edge in points. */
+  margin: number;
+  /** Leave the first page (a cover) without a number. */
+  skipFirst: boolean;
+}
+export const DEFAULT_NUMBERS: NumberOptions = {
+  format: "n",
+  position: "bottom-center",
+  start: 1,
+  size: 11,
+  margin: 28,
+  skipFirst: false,
+};
+export function pageLabel(format: NumberFormat, number: number, total: number): string {
+  if (format === "n-of-total") return `${number} of ${total}`;
+  if (format === "page-n") return `Page ${number}`;
+  if (format === "page-n-of-total") return `Page ${number} of ${total}`;
+  return `${number}`;
+}
+/**
+ * Where the label starts on a page as it is displayed, measured from the
+ * bottom-left corner of the upright page.
+ */
+export function labelPoint(
+  position: NumberPosition,
+  width: number,
+  height: number,
+  textWidth: number,
+  size: number,
+  margin: number,
+): { x: number; y: number } {
+  const x = position.endsWith("left")
+    ? margin
+    : position.endsWith("right")
+      ? width - margin - textWidth
+      : (width - textWidth) / 2;
+  return { x, y: position.startsWith("top") ? height - margin - size : margin };
+}
+export async function numberPdf(bytes: Uint8Array, o: NumberOptions): Promise<Uint8Array> {
+  if (!Number.isInteger(o.start) || o.start < 0 || o.start > 99999)
+    throw new Error("Choose a starting number from 0 to 99999.");
+  if (!(o.size >= 6 && o.size <= 48)) throw new Error("Choose a text size from 6 to 48.");
+  if (!(o.margin >= 0 && o.margin <= 200)) throw new Error("Choose an edge distance from 0 to 200.");
+  const { degrees, rgb, StandardFonts } = await import("pdf-lib");
+  const pdf = await load(bytes);
+  const font = await pdf.embedFont(StandardFonts.Helvetica);
+  const pages = pdf.getPages();
+  const first = o.skipFirst ? 1 : 0;
+  const total = o.start + (pages.length - first) - 1;
+  if (pages.length - first < 1) throw new Error("There is no page left to number.");
+  pages.forEach((page, index) => {
+    if (index < first) return;
+    const text = pageLabel(o.format, o.start + index - first, total);
+    const box = page.getCropBox();
+    const turn = ((page.getRotation().angle % 360) + 360) % 360;
+    const sideways = turn === 90 || turn === 270;
+    const width = sideways ? box.height : box.width,
+      height = sideways ? box.width : box.height;
+    const point = labelPoint(o.position, width, height, font.widthOfTextAtSize(text, o.size), o.size, o.margin);
+    // Map the upright position back onto a page that is stored turned.
+    const spot =
+      turn === 90
+        ? { x: box.width - point.y, y: point.x }
+        : turn === 180
+          ? { x: box.width - point.x, y: box.height - point.y }
+          : turn === 270
+            ? { x: point.y, y: box.height - point.x }
+            : point;
+    page.drawText(text, {
+      x: box.x + spot.x,
+      y: box.y + spot.y,
+      size: o.size,
+      font,
+      color: rgb(0, 0, 0),
+      rotate: degrees(turn),
+    });
+  });
+  return pdf.save();
+}

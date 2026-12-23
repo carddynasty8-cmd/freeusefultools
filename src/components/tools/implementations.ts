@@ -46,6 +46,22 @@ import { ImageFrame } from "./image-frame/ImageFrame";
 import { PdfMerger } from "./pdf-tools/PdfMerger";
 import { PdfSplitter } from "./pdf-tools/PdfSplitter";
 import { FileSizeCalculator } from "./file-size-calculator/FileSizeCalculator";
+import {
+  CaseConverter,
+  DuplicateLineRemover,
+  JsonFormatter,
+  LoremIpsum,
+  UrlEncoder,
+} from "./text-tools/TextTools";
+import { Base64Tool, HashGenerator, TextCompare } from "./text-tools/DataTools";
+import { DeletePdfPages, PdfPageNumbers, RotatePdf } from "./pdf-tools/PdfPageTools";
+import { BlackAndWhite, FlipImage, InvertImage } from "./image-adjust/ImageAdjust";
+import { MetadataRemover } from "./metadata-remover/MetadataRemover";
+import {
+  DateCalculator,
+  DiscountCalculator,
+  TimeZoneConverter,
+} from "./everyday-calculators/Calculators";
 
 /**
  * Working tools, keyed by slug. To ship a tool, build it from the shared parts in
@@ -98,6 +114,24 @@ export const toolImplementations: Record<string, ComponentType<{ tool: Tool }>> 
   "image-frame-generator": ImageFrame,
   "pdf-merger": PdfMerger,
   "pdf-splitter": PdfSplitter,
+  "json-formatter": JsonFormatter,
+  "base64-encoder-decoder": Base64Tool,
+  "url-encoder-decoder": UrlEncoder,
+  "hash-generator": HashGenerator,
+  "case-converter": CaseConverter,
+  "text-compare": TextCompare,
+  "lorem-ipsum-generator": LoremIpsum,
+  "duplicate-line-remover": DuplicateLineRemover,
+  "rotate-pdf": RotatePdf,
+  "delete-pdf-pages": DeletePdfPages,
+  "pdf-page-numbers": PdfPageNumbers,
+  "metadata-remover": MetadataRemover,
+  "black-and-white-image": BlackAndWhite,
+  "invert-image-colors": InvertImage,
+  "flip-image": FlipImage,
+  "discount-calculator": DiscountCalculator,
+  "date-calculator": DateCalculator,
+  "time-zone-converter": TimeZoneConverter,
 };
 
 export function getToolImplementation(tool: Tool): ComponentType<{ tool: Tool }> | undefined {

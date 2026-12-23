@@ -154,6 +154,7 @@ export const COMPANIONS: Record<string, string[]> = {
   ],
   "pdf-splitter": [
     "Put pages back together in a new order with [[pdf-merger]].",
+    "Only want to drop a few pages? [[delete-pdf-pages]] lets you tap them in a preview.",
     "Save pages as pictures instead with [[pdf-to-jpg]].",
   ],
   "pdf-compressor": [
@@ -187,8 +188,88 @@ export const COMPANIONS: Record<string, string[]> = {
   "percentage-calculator": [
     "Scaling a width and height together? [[aspect-ratio-calculator]] keeps the proportions.",
     "Convert measurements with [[unit-converter]].",
+    "Shopping in a sale? [[discount-calculator]] adds sales tax too.",
   ],
   "word-counter": [
     "Turning a headline into a graphic? Try [[text-to-svg]].",
+    "Change capital letters in one go with [[case-converter]].",
+  ],
+
+  // ───────────── Privacy and quick image edits ─────────────
+  "metadata-remover": [
+    "Make the clean photo lighter to send with [[image-compressor]].",
+    "Cut out anything you would rather not show with [[image-cropper]].",
+  ],
+  "black-and-white-image": [
+    "Finish the picture with [[image-frame-generator]] or a simple [[image-border]].",
+    "For a negative instead, use [[invert-image-colors]].",
+  ],
+  "invert-image-colors": [
+    "Need a logo without its background first? Use [[background-remover]].",
+    "For shades of grey instead of opposite colors, use [[black-and-white-image]].",
+  ],
+  "flip-image": [
+    "Trim the picture afterwards with [[image-cropper]], which can also rotate it by 90°.",
+    "Sharing a photo online? Take out its hidden location details with [[metadata-remover]].",
+  ],
+
+  // ───────────── PDF pages ─────────────
+  "rotate-pdf": [
+    "Remove pages you don't need with [[delete-pdf-pages]].",
+    "Put several documents together with [[pdf-merger]].",
+  ],
+  "delete-pdf-pages": [
+    "To save some pages as their own file instead, use [[pdf-splitter]].",
+    "Number the pages that are left with [[pdf-page-numbers]].",
+  ],
+  "pdf-page-numbers": [
+    "Join your documents first with [[pdf-merger]] so the numbers run through the whole file.",
+    "Pages facing the wrong way? Fix them with [[rotate-pdf]].",
+  ],
+
+  // ───────────── Text and data ─────────────
+  "json-formatter": [
+    "Need to send JSON inside a link or a header? Encode it with [[base64-encoder-decoder]] or [[url-encoder-decoder]].",
+    "See what changed between two versions with [[text-compare]].",
+  ],
+  "base64-encoder-decoder": [
+    "Putting text into a web address? Use [[url-encoder-decoder]].",
+    "Check that a file arrived unchanged with [[hash-generator]].",
+  ],
+  "url-encoder-decoder": [
+    "Turn the finished link into a code people can scan with [[qr-code-generator]].",
+    "For data that must travel as plain text, use [[base64-encoder-decoder]].",
+  ],
+  "hash-generator": [
+    "Need a strong password rather than a checksum? Use [[password-generator]].",
+    "Turn text or a small file into plain text with [[base64-encoder-decoder]].",
+  ],
+  "case-converter": [
+    "Check the length of your text with [[word-counter]].",
+    "Tidy a list before converting it with [[duplicate-line-remover]].",
+  ],
+  "text-compare": [
+    "Comparing data? Tidy both versions first with [[json-formatter]] so matching lines line up.",
+    "Count the words in each version with [[word-counter]].",
+  ],
+  "lorem-ipsum-generator": [
+    "Check how many words and characters you made with [[word-counter]].",
+    "Choosing typefaces for the layout? Try [[font-pairing]].",
+  ],
+  "duplicate-line-remover": [
+    "Change the capitalization of the whole list with [[case-converter]].",
+    "See exactly which lines changed with [[text-compare]].",
+  ],
+
+  // ───────────── Everyday calculators ─────────────
+  "discount-calculator": [
+    "For price increases and shares of a total, use [[percentage-calculator]].",
+  ],
+  "date-calculator": [
+    "Planning across countries? Check the hour in each city with [[time-zone-converter]].",
+    "Convert the result into other measurements with [[unit-converter]].",
+  ],
+  "time-zone-converter": [
+    "Count the days until the meeting or deadline with [[date-calculator]].",
   ],
 };

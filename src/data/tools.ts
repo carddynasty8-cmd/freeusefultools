@@ -1,5 +1,24 @@
 import {
   AppWindow,
+  Binary,
+  Braces,
+  CalendarDays,
+  CaseSensitive,
+  Contrast,
+  FileX,
+  Fingerprint,
+  FlipHorizontal,
+  GitCompare,
+  Globe,
+  Link2,
+  ListFilter,
+  ListOrdered,
+  Moon,
+  Pilcrow,
+  RotateCw,
+  ShieldCheck,
+  Tag,
+
   ArrowRightLeft,
   Barcode,
   Blend,
@@ -1670,6 +1689,656 @@ export const TOOLS: Tool[] = [
       {
         question: "How is reading time estimated?",
         answer: "Reading assumes 200 words per minute and speaking assumes 130. Actual times vary.",
+      },
+    ],
+  }),
+  // ───────────── Image Tools: privacy and quick edits ─────────────
+  defineTool({
+    slug: "metadata-remover",
+    availability: "available",
+    name: "Photo Metadata Remover",
+    description: "Remove EXIF, GPS location and camera details from photos without losing quality.",
+    icon: ShieldCheck,
+    category: "image-tools",
+    popularity: 66,
+    keywords: ["exif remover", "remove gps", "strip metadata", "location", "privacy", "exif"],
+    capabilities: [
+      "Remove EXIF, GPS location, camera and date details",
+      "Remove XMP, IPTC, comments and text notes",
+      "Keeps the picture at full size and quality",
+      "Shows what was found and removed",
+    ],
+    steps: [
+      "Add a JPG, PNG or WebP photo up to 30 MB.",
+      "See which hidden details were found, including whether the photo held a GPS location.",
+      "Download the clean photo. Its quality and dimensions are unchanged.",
+    ],
+    faq: [
+      {
+        question: "How do I remove the location from a photo before sharing it?",
+        answer:
+          "Add the photo and download the clean copy. GPS coordinates are stored in the photo's EXIF details, and the tool removes that whole block along with the camera model and the date and time the photo was taken.",
+      },
+      {
+        question: "Does removing metadata reduce photo quality?",
+        answer:
+          "No. The hidden details are cut out of the file and the picture is not re-saved, so every pixel stays the same and the dimensions do not change.",
+      },
+      {
+        question: "What is kept in the photo?",
+        answer:
+          "The picture, its color profile so colors look the same, and for JPG photos the single setting that says which way up the picture is, so it does not turn sideways. Anything visible in the picture itself, such as a printed date stamp, stays.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "black-and-white-image",
+    availability: "available",
+    name: "Black and White Image Converter",
+    description: "Turn a color photo into grayscale, sepia or pure black and white.",
+    icon: Contrast,
+    category: "image-tools",
+    popularity: 62,
+    keywords: ["grayscale", "greyscale", "monochrome", "sepia", "desaturate", "b&w"],
+    capabilities: [
+      "Grayscale, sepia and pure black and white",
+      "Adjust the strength of the effect",
+      "Set the balance for scans and line drawings",
+      "Download as PNG, JPG or WebP",
+    ],
+    steps: [
+      "Add a JPG, PNG or WebP image up to 20 MB. Photos larger than 4 megapixels are reduced to fit.",
+      "Choose grayscale, sepia or pure black and white and adjust the strength.",
+      "Download the result as PNG, JPG or WebP.",
+    ],
+    faq: [
+      {
+        question: "What is the difference between grayscale and pure black and white?",
+        answer:
+          "Grayscale keeps every shade of grey, which suits photos. Pure black and white makes each pixel either black or white, which suits scans, signatures and line drawings. Move the balance slider to decide how dark a pixel must be to turn black.",
+      },
+      {
+        question: "Can I keep a little of the original color?",
+        answer: "Yes. Lower the strength and the effect is blended with the original colors.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "invert-image-colors",
+    availability: "available",
+    name: "Invert Image Colors",
+    description: "Swap every color for its opposite to make a negative or turn a dark logo light.",
+    icon: Moon,
+    category: "image-tools",
+    popularity: 58,
+    keywords: ["negative", "invert", "reverse colors", "white logo", "dark mode"],
+    capabilities: [
+      "Invert every color in one step",
+      "Keeps transparent backgrounds",
+      "Turn a dark logo into a light one",
+      "Download as PNG, JPG or WebP",
+    ],
+    steps: [
+      "Add a JPG, PNG or WebP image up to 20 MB. Photos larger than 4 megapixels are reduced to fit.",
+      "The colors are inverted automatically.",
+      "Download the result. Choose PNG to keep a transparent background.",
+    ],
+    faq: [
+      {
+        question: "How do I turn a black logo white?",
+        answer:
+          "Add the logo as a PNG with a transparent background. Black becomes white and the transparent areas stay transparent. Download it as PNG to keep the transparency.",
+      },
+      {
+        question: "Does inverting twice give me the original back?",
+        answer: "Yes. Inverting an inverted picture returns the original colors.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "flip-image",
+    availability: "available",
+    name: "Flip Image",
+    description: "Mirror an image left to right or flip it upside down.",
+    icon: FlipHorizontal,
+    category: "image-tools",
+    popularity: 60,
+    keywords: ["mirror", "horizontal flip", "vertical flip", "reverse image", "selfie"],
+    capabilities: [
+      "Mirror left to right",
+      "Flip top to bottom",
+      "Do both to turn the picture 180°",
+      "Download as PNG, JPG or WebP",
+    ],
+    steps: [
+      "Add a JPG, PNG or WebP image up to 20 MB. Photos larger than 4 megapixels are reduced to fit.",
+      "Choose to mirror left to right, flip top to bottom, or both.",
+      "Download the flipped image.",
+    ],
+    faq: [
+      {
+        question: "How do I un-mirror a selfie?",
+        answer:
+          "Add the selfie and keep “Mirror left to right” turned on. Writing in the picture reads the right way round again.",
+      },
+      {
+        question: "Is flipping the same as rotating?",
+        answer:
+          "No. Flipping creates a mirror image. Turning on both options is the same as rotating the picture by 180°.",
+      },
+    ],
+  }),
+
+  // ───────────── File Converters: PDF pages ─────────────
+  defineTool({
+    slug: "rotate-pdf",
+    availability: "available",
+    name: "Rotate PDF",
+    description: "Turn sideways or upside-down PDF pages the right way up.",
+    icon: RotateCw,
+    category: "file-converters",
+    popularity: 70,
+    keywords: ["rotate pdf pages", "turn pdf", "sideways scan", "upside down"],
+    capabilities: [
+      "Rotate right, left or upside down",
+      "Rotate every page or only the pages you list",
+      "No quality loss: pages are turned, not re-scanned",
+    ],
+    steps: [
+      "Add a PDF up to 30 MB and 500 pages.",
+      "Choose the direction and whether to turn every page or only some.",
+      "Download the rotated PDF.",
+    ],
+    faq: [
+      {
+        question: "How do I rotate only one page of a PDF?",
+        answer:
+          "Choose “Only the pages I list” and type the page number, for example 3. You can also list several pages and ranges, such as 1-3, 5.",
+      },
+      {
+        question: "Does rotating a PDF lower its quality?",
+        answer:
+          "No. Each page is given a new direction and its text and images are left exactly as they are. Text stays selectable.",
+      },
+      {
+        question: "Can I rotate a password-protected PDF?",
+        answer: "No. Remove the password first, then add the unlocked PDF.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "delete-pdf-pages",
+    availability: "available",
+    name: "Delete PDF Pages",
+    description: "Remove unwanted pages from a PDF and save a new file without them.",
+    icon: FileX,
+    category: "file-converters",
+    popularity: 68,
+    keywords: ["remove pdf pages", "delete page", "extract pages", "blank page"],
+    capabilities: [
+      "See small previews of the pages",
+      "Tap pages or type page numbers to remove them",
+      "Remaining pages are copied without quality loss",
+    ],
+    steps: [
+      "Add a PDF up to 30 MB and 500 pages.",
+      "Tap the pages you want to remove, or type their numbers.",
+      "Download the new PDF without those pages.",
+    ],
+    faq: [
+      {
+        question: "How do I delete a blank page from a PDF?",
+        answer:
+          "Add the PDF, tap the blank page in the preview grid so it is marked for removal, and download the new PDF.",
+      },
+      {
+        question: "Is my original PDF changed?",
+        answer: "No. A new PDF is created for you to download. The file on your device is untouched.",
+      },
+      {
+        question: "Why do some pages show a number instead of a preview?",
+        answer:
+          "Previews are drawn for the first 60 pages to keep things quick. Every page can still be selected by tapping it or typing its number.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "pdf-page-numbers",
+    availability: "available",
+    name: "Add Page Numbers to PDF",
+    description: "Stamp page numbers on a PDF in the corner and wording you choose.",
+    icon: ListOrdered,
+    category: "file-converters",
+    popularity: 64,
+    keywords: ["number pdf pages", "page x of y", "footer", "header", "pagination"],
+    capabilities: [
+      "Four wordings, from “1” to “Page 1 of 10”",
+      "Top or bottom, left, center or right",
+      "Choose the starting number and skip a cover page",
+      "Set the text size and distance from the edge",
+    ],
+    steps: [
+      "Add a PDF up to 30 MB and 500 pages.",
+      "Choose the wording, position, starting number and text size.",
+      "Download the numbered PDF.",
+    ],
+    faq: [
+      {
+        question: "How do I add “Page 1 of 10” to a PDF?",
+        answer:
+          "Add the PDF and choose the “Page 1 of 10” wording. The total is filled in from the number of pages being numbered.",
+      },
+      {
+        question: "Can I leave the cover page without a number?",
+        answer:
+          "Yes. Turn on “Leave the first page without a number”. Counting then begins on the second page with the starting number you chose.",
+      },
+      {
+        question: "Does adding page numbers change the rest of the page?",
+        answer:
+          "No. The number is added on top of each page and everything else is left as it is. Numbers are printed in black.",
+      },
+    ],
+  }),
+
+  // ───────────── Utilities: text and data ─────────────
+  defineTool({
+    slug: "json-formatter",
+    availability: "available",
+    name: "JSON Formatter",
+    description: "Format, validate and minify JSON, with the line and column of any mistake.",
+    icon: Braces,
+    category: "utilities",
+    popularity: 72,
+    acceptsFiles: false,
+    keywords: ["json validator", "beautify json", "pretty print", "minify json", "json lint"],
+    capabilities: [
+      "Tidy JSON with 2 spaces, 4 spaces or tabs",
+      "Minify JSON onto one line",
+      "Points to the line and column of a mistake",
+      "Sort keys A to Z",
+    ],
+    steps: [
+      "Paste your JSON.",
+      "Choose the layout: 2 spaces, 4 spaces, tabs or minified.",
+      "Copy the result or download it as a .json file.",
+    ],
+    faq: [
+      {
+        question: "How do I check whether my JSON is valid?",
+        answer:
+          "Paste it in. Valid JSON is formatted straight away. If there is a mistake, the tool tells you the line and column to look at.",
+      },
+      {
+        question: "What is the difference between formatting and minifying JSON?",
+        answer:
+          "Formatting adds line breaks and indentation so people can read it. Minifying removes all extra spaces to make the text as small as possible. The data is the same either way.",
+      },
+      {
+        question: "Why does my JSON fail with single quotes or a trailing comma?",
+        answer:
+          "Standard JSON needs double quotes around text and keys, and does not allow a comma after the last item or comments.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "base64-encoder-decoder",
+    availability: "available",
+    name: "Base64 Encoder and Decoder",
+    description: "Convert text, images and small files to Base64 and back.",
+    icon: Binary,
+    category: "utilities",
+    popularity: 67,
+    acceptsFiles: true,
+    keywords: ["base64 encode", "base64 decode", "data url", "image to base64", "data uri"],
+    capabilities: [
+      "Encode text to Base64, including emoji and accents",
+      "Decode Base64 back to text",
+      "Turn an image or file into a data URL",
+      "Save a file found inside Base64",
+    ],
+    steps: [
+      "Choose what to do: text to Base64, Base64 to text or file, or file to Base64.",
+      "Type or paste your text, or add a file up to 5 MB.",
+      "Copy the result, or download the decoded file.",
+    ],
+    faq: [
+      {
+        question: "How do I convert an image to Base64?",
+        answer:
+          "Choose “File or image to Base64” and add the image. Keep the data: prefix turned on to get a data URL you can paste into HTML or CSS.",
+      },
+      {
+        question: "Is Base64 a way to protect information?",
+        answer:
+          "No. Base64 only changes how data is written so it can travel as plain text. Anyone can decode it, so do not use it to hide passwords.",
+      },
+      {
+        question: "What is URL-safe Base64?",
+        answer:
+          "It replaces + and / with - and _ and leaves out the = padding, so the result can be used in web addresses. The decoder accepts both kinds.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "url-encoder-decoder",
+    availability: "available",
+    name: "URL Encoder and Decoder",
+    description: "Encode text for web addresses and decode %20-style codes back to readable text.",
+    icon: Link2,
+    category: "utilities",
+    popularity: 65,
+    acceptsFiles: false,
+    keywords: ["percent encoding", "urlencode", "urldecode", "query string", "%20"],
+    capabilities: [
+      "Encode one value or a whole link",
+      "Decode percent codes back to text",
+      "Optionally treat + as a space",
+    ],
+    steps: [
+      "Choose Encode or Decode.",
+      "Paste your text or link.",
+      "Copy the result.",
+    ],
+    faq: [
+      {
+        question: "What does %20 mean in a web address?",
+        answer:
+          "It is the code for a space. Web addresses cannot contain spaces and some other characters, so they are written as a percent sign followed by two characters.",
+      },
+      {
+        question: "Should I encode one value or the whole link?",
+        answer:
+          "Encode one value when the text goes inside a link, such as a search term: characters like / ? & and = are encoded too. Encode a whole link when you want to keep its structure and only fix spaces and special characters.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "hash-generator",
+    availability: "available",
+    name: "Hash Generator",
+    description: "Work out MD5, SHA-1, SHA-256 and SHA-512 checksums for text or a file.",
+    icon: Fingerprint,
+    category: "utilities",
+    popularity: 63,
+    acceptsFiles: true,
+    keywords: ["md5", "sha256", "sha1", "sha512", "checksum", "file hash", "verify download"],
+    capabilities: [
+      "MD5, SHA-1, SHA-256 and SHA-512 at once",
+      "Hash text or a file up to 100 MB",
+      "Compare with a hash you were given",
+    ],
+    steps: [
+      "Type text or add a file.",
+      "Read the MD5, SHA-1, SHA-256 and SHA-512 hashes.",
+      "Copy a hash, or paste the expected one to check that it matches.",
+    ],
+    faq: [
+      {
+        question: "How do I check that a downloaded file is genuine?",
+        answer:
+          "Add the file, then paste the checksum published by the website into the compare box. The tool tells you whether it matches one of the hashes.",
+      },
+      {
+        question: "Which hash should I use?",
+        answer:
+          "Use SHA-256 unless you were given a different kind. MD5 and SHA-1 are fine for spotting a damaged download but are not safe for protecting passwords.",
+      },
+      {
+        question: "Can a hash be turned back into the original text?",
+        answer: "No. A hash is a one-way fingerprint. The same input always gives the same hash, but the hash cannot be reversed.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "case-converter",
+    availability: "available",
+    name: "Case Converter",
+    description: "Change text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase and more.",
+    icon: CaseSensitive,
+    category: "utilities",
+    popularity: 69,
+    acceptsFiles: false,
+    keywords: ["uppercase", "lowercase", "title case", "sentence case", "camelcase", "snake case", "capitalize"],
+    capabilities: [
+      "UPPERCASE, lowercase, Title Case and Sentence case",
+      "camelCase, PascalCase, snake_case, kebab-case and CONSTANT_CASE",
+      "Updates as you type",
+    ],
+    steps: [
+      "Type or paste your text.",
+      "Pick the case you need.",
+      "Copy the converted text.",
+    ],
+    faq: [
+      {
+        question: "How do I change text typed in capitals to normal sentences?",
+        answer:
+          "Paste the text and choose Sentence case. Everything becomes lowercase, and the first letter of each sentence is capitalized. Names need capitalizing by hand afterwards.",
+      },
+      {
+        question: "What is the difference between Title Case and Sentence case?",
+        answer:
+          "Title Case capitalizes the first letter of every word. Sentence case capitalizes only the first letter of each sentence.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "text-compare",
+    availability: "available",
+    name: "Text Compare",
+    description: "Compare two texts and see which lines were added, removed or left unchanged.",
+    icon: GitCompare,
+    category: "utilities",
+    popularity: 61,
+    acceptsFiles: false,
+    keywords: ["diff", "text diff", "compare text", "difference checker", "find changes"],
+    capabilities: [
+      "Line-by-line comparison",
+      "Added and removed lines clearly marked",
+      "Ignore capital letters or extra spaces",
+      "Show only the changed lines",
+    ],
+    steps: [
+      "Paste the original text and the changed text.",
+      "Read the lines marked + (added) and − (removed).",
+      "Turn on the options to ignore case or spacing, or to show only changes.",
+    ],
+    faq: [
+      {
+        question: "How do I find the differences between two versions of a document?",
+        answer:
+          "Paste the older version as the original text and the newer one as the changed text. Lines only in the newer version are marked +, and lines only in the older version are marked −.",
+      },
+      {
+        question: "How much text can I compare?",
+        answer: "Up to 1,500 lines in each text. A line that was edited shows as one removed line and one added line.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "lorem-ipsum-generator",
+    availability: "available",
+    name: "Lorem Ipsum Generator",
+    description: "Make placeholder paragraphs, sentences or words for designs and mockups.",
+    icon: Pilcrow,
+    category: "utilities",
+    extraCategories: ["design-tools"],
+    popularity: 59,
+    acceptsFiles: false,
+    keywords: ["placeholder text", "dummy text", "filler text", "lipsum"],
+    capabilities: [
+      "Paragraphs, sentences or an exact number of words",
+      "Start with the classic “Lorem ipsum dolor sit amet”",
+      "Make different text with one tap",
+      "Copy or download as a text file",
+    ],
+    steps: [
+      "Choose paragraphs, sentences or words and how many you need.",
+      "Tap “Make different text” if you want another version.",
+      "Copy the text or download it as a text file.",
+    ],
+    faq: [
+      {
+        question: "What is Lorem Ipsum?",
+        answer:
+          "It is placeholder text based on scrambled Latin. Designers use it to show how a layout looks with text before the real words are written.",
+      },
+      {
+        question: "How much text can I make at once?",
+        answer: "Up to 50 paragraphs, 200 sentences or 2,000 words.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "duplicate-line-remover",
+    availability: "available",
+    name: "Duplicate Line Remover",
+    description: "Remove repeated lines from a list and sort it A to Z.",
+    icon: ListFilter,
+    category: "utilities",
+    popularity: 57,
+    acceptsFiles: false,
+    keywords: ["remove duplicates", "dedupe", "sort lines", "alphabetize", "unique lines", "clean list"],
+    capabilities: [
+      "Remove duplicate lines, keeping the first of each",
+      "Sort A to Z, Z to A or by length",
+      "Trim spaces and remove empty lines",
+      "Counts how many duplicates were removed",
+    ],
+    steps: [
+      "Paste your list, one item per line.",
+      "Choose what to clean up and how to sort it.",
+      "Copy the cleaned list or download it as a text file.",
+    ],
+    faq: [
+      {
+        question: "How do I remove duplicates from a list of emails or names?",
+        answer:
+          "Paste the list with one item per line. Turn on “Treat upper and lower case as the same” so Anna@example.com and anna@example.com count as one.",
+      },
+      {
+        question: "Which copy of a repeated line is kept?",
+        answer: "The first one. Later copies are removed, so the original order is kept unless you choose a sort order.",
+      },
+      {
+        question: "How are numbers sorted?",
+        answer: "By value, so item 2 comes before item 10 when sorting A to Z.",
+      },
+    ],
+  }),
+
+  // ───────────── Utilities: everyday calculators ─────────────
+  defineTool({
+    slug: "discount-calculator",
+    availability: "available",
+    name: "Discount Calculator",
+    description: "Work out a sale price, how much you save, and the total with sales tax.",
+    icon: Tag,
+    category: "utilities",
+    popularity: 71,
+    acceptsFiles: false,
+    keywords: ["percent off", "sale price", "sales tax", "coupon", "price after discount"],
+    capabilities: [
+      "Price after a percent-off discount",
+      "A second discount on top, such as a coupon",
+      "Sales tax and quantity",
+      "Shows the amount saved",
+    ],
+    steps: [
+      "Enter the original price and the discount percent.",
+      "Add an extra discount, sales tax or a quantity if you need them.",
+      "Read the final price and how much you save.",
+    ],
+    faq: [
+      {
+        question: "How do I work out 30% off a price?",
+        answer:
+          "Enter the price and 30 as the discount. For example, 30% off 85.00 saves 25.50, so you pay 59.50 before tax.",
+      },
+      {
+        question: "Is sales tax added before or after the discount?",
+        answer: "After. The tax percent is applied to the discounted price, which is how it normally works at a till.",
+      },
+      {
+        question: "Are two discounts of 20% and 10% the same as 30% off?",
+        answer:
+          "No. The second discount is taken from the already reduced price, so 20% and then 10% is 28% off in total. The calculator shows the combined discount.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "date-calculator",
+    availability: "available",
+    name: "Date Difference and Age Calculator",
+    description: "Count the days, weeks and weekdays between two dates, or work out an exact age.",
+    icon: CalendarDays,
+    category: "utilities",
+    popularity: 68,
+    acceptsFiles: false,
+    keywords: ["days between dates", "age calculator", "how many days", "business days", "date duration", "birthday"],
+    capabilities: [
+      "Years, months and days between two dates",
+      "Total days, weeks, weekdays and weekend days",
+      "Exact age and days until the next birthday",
+      "Leap years are handled",
+    ],
+    steps: [
+      "Choose whether to compare two dates or work out an age.",
+      "Pick the dates.",
+      "Read the result in years, months and days, with total days and weekdays.",
+    ],
+    faq: [
+      {
+        question: "How do I count the days between two dates?",
+        answer:
+          "Pick a start date and an end date. Turn on “Count the end date as a full day” if both the first and last day should be counted, for example for a holiday booking.",
+      },
+      {
+        question: "Does the weekday count leave out public holidays?",
+        answer: "No. It counts Monday to Friday. Public holidays are different in each country and region, so they are not removed.",
+      },
+      {
+        question: "How is age worked out for someone born on 29 February?",
+        answer: "In years that are not leap years, the birthday is counted on 28 February.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "time-zone-converter",
+    availability: "available",
+    name: "Time Zone Converter",
+    description: "See what a time in one city is in other cities, and whether it falls in working hours.",
+    icon: Globe,
+    category: "utilities",
+    popularity: 66,
+    acceptsFiles: false,
+    keywords: ["world clock", "meeting planner", "time difference", "convert time", "utc", "est to gmt"],
+    capabilities: [
+      "Compare a time across 50 major cities",
+      "Daylight saving time is taken into account",
+      "Shows next-day and previous-day results",
+      "Marks working hours for planning meetings",
+    ],
+    steps: [
+      "Pick a date and time and the city it is in.",
+      "Add or remove the cities you want to compare.",
+      "Read the matching time in each city and whether it is inside working hours.",
+    ],
+    faq: [
+      {
+        question: "How do I find a meeting time that works in several countries?",
+        answer:
+          "Add each person's city, then change the starting time until every city shows “Inside working hours”, or as many as possible.",
+      },
+      {
+        question: "Does it handle daylight saving time?",
+        answer:
+          "Yes. The result uses the clock rules your device knows for each city on the date you choose, so summer and winter time are included.",
+      },
+      {
+        question: "My city is not in the list. What should I do?",
+        answer: "Choose the nearest large city in the same time zone. Your own time zone is selected automatically when the page opens.",
       },
     ],
   }),

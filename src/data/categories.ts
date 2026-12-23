@@ -34,6 +34,14 @@ export const CATEGORIES: Category[] = [
         title: "Check a picture before printing",
         text: "[[dpi-calculator]] shows how large an image will print and how many pixels a print size needs.",
       },
+      {
+        title: "Share a photo safely",
+        text: "[[metadata-remover]] takes hidden location and camera details out of a photo before you post or send it.",
+      },
+      {
+        title: "Make a quick change",
+        text: "Mirror a picture with [[flip-image]], remove its color with [[black-and-white-image]] or swap light and dark with [[invert-image-colors]].",
+      },
     ],
   },
   {
@@ -109,16 +117,20 @@ export const CATEGORIES: Category[] = [
         title: "Organise PDF files",
         text: "Join documents with [[pdf-merger]], pull out pages with [[pdf-splitter]] and reduce file size with [[pdf-compressor]].",
       },
+      {
+        title: "Fix the pages of a PDF",
+        text: "Turn sideways pages with [[rotate-pdf]], drop the ones you don't need with [[delete-pdf-pages]] and number the rest with [[pdf-page-numbers]].",
+      },
     ],
   },
   {
     slug: "utilities",
     name: "Utilities",
-    description: "Quick generators and calculators for everyday tasks.",
+    description: "Quick generators, calculators and text tools for everyday tasks.",
     icon: Wrench,
     order: 5,
     overview: [
-      "Quick generators and calculators for the small questions that interrupt a task: a code to print, a number to work out, a password to create.",
+      "Quick generators, calculators and text tools for the small jobs that interrupt a task: a code to print, a number to work out, a list to tidy, a password to create.",
       "Everything is worked out in your browser as you type. Nothing you enter is sent anywhere, and there is no account to create.",
     ],
     tasks: [
@@ -133,6 +145,18 @@ export const CATEGORIES: Category[] = [
       {
         title: "Write and stay secure",
         text: "[[word-counter]] counts words, characters and reading time, and [[password-generator]] creates random passwords on your own device.",
+      },
+      {
+        title: "Tidy and change text",
+        text: "[[case-converter]] changes capital letters, [[duplicate-line-remover]] cleans and sorts lists, [[text-compare]] shows what changed between two versions and [[lorem-ipsum-generator]] makes placeholder text.",
+      },
+      {
+        title: "Work with data and code",
+        text: "Format and check data with [[json-formatter]], convert it with [[base64-encoder-decoder]] and [[url-encoder-decoder]], and verify a download with [[hash-generator]].",
+      },
+      {
+        title: "Plan prices, dates and times",
+        text: "[[discount-calculator]] works out sale prices with tax, [[date-calculator]] counts days and ages, and [[time-zone-converter]] compares times between cities.",
       },
     ],
   },

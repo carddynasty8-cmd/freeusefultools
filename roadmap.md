@@ -1,7 +1,6 @@
 # Current work
-- [x] Add shared WebApplication and FAQPage structured data to tool pages.
-- [x] Improve tool search titles and add practical search-intent FAQs.
-- [x] Check rendered metadata, FAQ visibility, and tests.
-- [x] Add in-text links between companion tools on every tool page.
-- [x] Add overview and common-task guides to category pages.
-- [x] Write the directory and outreach submission kit.
+- [ ] Text and data tools: JSON Formatter, Base64, URL Encoder, Hash Generator, Case Converter, Text Compare, Lorem Ipsum, Duplicate Line Remover.
+- [ ] PDF tools: Rotate PDF, Delete PDF Pages, Add Page Numbers.
+- [ ] Image tools: Metadata Remover, Black & White, Invert Colors, Flip Image.
+- [ ] Calculators: Discount, Date Difference and Age, Time Zone Converter.
+- [ ] Register all 18 with steps, questions, next-step links and tests; check each page in a browser.

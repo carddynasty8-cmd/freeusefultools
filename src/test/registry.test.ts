@@ -8,9 +8,9 @@ import { createRegistry, getToolFaq, registry } from "@/lib/registry";
 import type { Tool } from "@/types/tool";
 
 describe("tool registry data", () => {
-  it("has 45 unique tools with unique slugs", () => {
-    expect(TOOLS).toHaveLength(45);
-    expect(new Set(TOOLS.map((tool) => tool.slug)).size).toBe(45);
+  it("has 63 unique tools with unique slugs", () => {
+    expect(TOOLS).toHaveLength(63);
+    expect(new Set(TOOLS.map((tool) => tool.slug)).size).toBe(63);
   });
 
   it("only uses categories that exist", () => {
@@ -28,12 +28,12 @@ describe("tool registry data", () => {
       "file-converters",
       "utilities",
     ]);
-    expect(registry.getCategoryCount("image-tools")).toBe(11);
-    expect(registry.getCategoryCount("design-tools")).toBe(9);
+    expect(registry.getCategoryCount("image-tools")).toBe(15);
+    expect(registry.getCategoryCount("design-tools")).toBe(10);
     expect(registry.getCategoryCount("creator-tools")).toBe(8);
-    // 9 converters + SVG to PNG, which is shared with Design Tools
-    expect(registry.getCategoryCount("file-converters")).toBe(10);
-    expect(registry.getCategoryCount("utilities")).toBe(8);
+    // 12 converters + SVG to PNG, which is shared with Design Tools
+    expect(registry.getCategoryCount("file-converters")).toBe(13);
+    expect(registry.getCategoryCount("utilities")).toBe(19);
   });
 
   it("shows SVG to PNG once, in both Design Tools and File Converters", () => {
@@ -76,7 +76,7 @@ describe("search", () => {
     expect(registry.searchTools("transparent").map((tool) => tool.slug)).toContain(
       "background-remover",
     );
-    expect(registry.searchTools("utilities")).toHaveLength(8);
+    expect(registry.searchTools("utilities")).toHaveLength(19);
   });
 
   it("returns nothing for an empty or unmatched query", () => {
@@ -104,7 +104,7 @@ describe("adding a tool", () => {
   const extended = createRegistry([...TOOLS, newTool], CATEGORIES);
 
   it("appears everywhere from the single registry entry", () => {
-    expect(extended.getToolCount()).toBe(46);
+    expect(extended.getToolCount()).toBe(64);
     expect(extended.getAllTools().map((tool) => tool.slug)).toContain("meme-maker");
     expect(extended.getTool("meme-maker")?.name).toBe("Meme Maker");
     expect(extended.getCategoryCount("creator-tools")).toBe(9);
@@ -147,7 +147,7 @@ describe("related tools and sitemap", () => {
 
   it("lists every public page and never the admin area", () => {
     const paths = registry.getSitemapPaths();
-    expect(paths).toHaveLength(7 + 5 + 45);
+    expect(paths).toHaveLength(7 + 5 + 63);
     expect(paths.some((path) => path.startsWith("/admin"))).toBe(false);
   });
 });
