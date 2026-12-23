@@ -66,8 +66,9 @@ function HomePage() {
           <p className="mx-auto inline-flex items-center rounded-full border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
             {registry.getToolCount()} tools across {categories.length} categories
           </p>
-          <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold text-foreground sm:text-5xl lg:text-6xl">
-            Everything you need. <span className="text-primary">All in one place.</span>
+          <h1 className="mx-auto mt-6 max-w-3xl text-[clamp(1.25rem,6vw,2.25rem)] font-extrabold text-foreground sm:text-5xl lg:text-6xl">
+            <span className="block">Everything you need.</span>
+            <span className="block text-primary">All in one place.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
             {brand.description}
