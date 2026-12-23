@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
+import { ChevronDown } from "lucide-react";
 
 import { Logo } from "@/components/common/Logo";
 import { MobileNav } from "@/components/navigation/MobileNav";
 import { getCategoryNavItems } from "@/components/navigation/nav-items";
 import { SearchField, SearchIconButton } from "@/components/search/SearchTrigger";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { brand } from "@/config/brand";
 
 const linkClass =
@@ -28,11 +30,25 @@ export function SiteHeader() {
           <Link to="/tools" className={linkClass} activeOptions={{ exact: true }}>
             All Tools
           </Link>
-          {getCategoryNavItems().map((item) => (
-            <Link key={item.slug} to="/category/$slug" params={{ slug: item.slug }} className={linkClass}>
-              {item.label}
-            </Link>
-          ))}
+          <DropdownMenu>
+            <DropdownMenuTrigger className={`${linkClass} inline-flex items-center gap-1.5`}>
+              Categories
+              <ChevronDown className="size-4" aria-hidden="true" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-64">
+              {getCategoryNavItems().map((item) => {
+                const Icon = item.icon;
+                return (
+                  <DropdownMenuItem key={item.slug} asChild>
+                    <Link to="/category/$slug" params={{ slug: item.slug }} className="min-h-11">
+                      <Icon aria-hidden="true" />
+                      {item.label}
+                    </Link>
+                  </DropdownMenuItem>
+                );
+              })}
+            </DropdownMenuContent>
+          </DropdownMenu>
           <Link to="/pricing" className={linkClass}>
             Pricing
           </Link>

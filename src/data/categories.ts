@@ -1,4 +1,4 @@
-import { FileOutput, Image, Palette, Sparkles, Wrench } from "lucide-react";
+import { Braces, Calculator, FileOutput, FileText, Image, Palette, Sparkles, Wrench } from "lucide-react";
 
 import type { Category } from "@/types/tool";
 
@@ -49,7 +49,7 @@ export const CATEGORIES: Category[] = [
     name: "Design Tools",
     description: "Colours, gradients, fonts and vector helpers for everyday design work.",
     icon: Palette,
-    order: 2,
+    order: 3,
     overview: [
       "Small helpers for color, type and vector graphics, for the moments when opening a full design program is more than the job needs.",
       "What you enter and the files you open stay in your browser. Font Pairing is the one exception worth knowing about: it loads its preview typefaces from Google Fonts.",
@@ -74,7 +74,7 @@ export const CATEGORIES: Category[] = [
     name: "Creator Tools",
     description: "Make sticker sheets, patterns, collages and print-ready layouts.",
     icon: Sparkles,
-    order: 3,
+    order: 4,
     overview: [
       "Layout tools for people who make things to print, sell or post: sticker sheets, photo pages, repeating patterns, collages and simple mockups.",
       "Your images are arranged in your browser and stay on your device. Downloads are ordinary PNG, JPG or PDF files you can print or upload anywhere.",
@@ -95,68 +95,123 @@ export const CATEGORIES: Category[] = [
     ],
   },
   {
-    slug: "file-converters",
-    name: "File Converters",
-    description: "Convert between image formats and work with PDF files.",
-    icon: FileOutput,
-    order: 4,
+    slug: "pdf-tools",
+    name: "PDF Tools",
+    description: "Merge, split, compress and organize PDFs, or convert between PDFs and images.",
+    icon: FileText,
+    order: 2,
     overview: [
-      "Each converter does one job, so you can go straight to the one that matches the file you have and the file you need.",
-      "Files are converted in your browser and are not uploaded, which also suits documents you would rather not send to a website.",
+      "Prepare a document to share, arrange its pages or turn pictures into a PDF. Choose the tool for the task instead of opening a full document editor.",
+      "Your documents are processed in your browser and are not uploaded. No account or installation is needed.",
     ],
     tasks: [
       {
-        title: "Change an image's format",
-        text: "Use [[jpg-to-png]] or [[png-to-jpg]] for the two most common formats, [[png-to-webp]] and [[webp-converter]] for WEBP, and [[svg-to-png]] for vector files.",
+        title: "Combine, extract and reduce documents",
+        text: "Join files with [[pdf-merger]], extract selected pages with [[pdf-splitter]] and try lossless size reduction with [[pdf-compressor]].",
+      },
+      {
+        title: "Fix and organize pages",
+        text: "Turn sideways pages with [[rotate-pdf]], remove unwanted pages with [[delete-pdf-pages]] and add numbering with [[pdf-page-numbers]].",
       },
       {
         title: "Move between images and PDF",
-        text: "[[image-to-pdf]] combines pictures into one document, and [[pdf-to-jpg]] saves PDF pages as JPG images.",
+        text: "Combine pictures into a document with [[image-to-pdf]], or save document pages as images with [[pdf-to-jpg]].",
+      },
+    ],
+  },
+  {
+    slug: "text-tools",
+    name: "Text & Data Tools",
+    description: "Format data, encode text, compare writing and tidy lists in your browser.",
+    icon: Braces,
+    order: 5,
+    overview: [
+      "Small helpers for writers, developers and anyone working with text: check JSON, change capitalization, compare versions or clean up a list.",
+      "Text and files are handled on your device without uploads or registration. Avoid sharing passwords or other secrets when copying results elsewhere.",
+    ],
+    tasks: [
+      {
+        title: "Check and convert data",
+        text: "Format and validate data with [[json-formatter]], encode or decode with [[base64-encoder-decoder]] and [[url-encoder-decoder]], and calculate checksums with [[hash-generator]].",
       },
       {
-        title: "Organise PDF files",
-        text: "Join documents with [[pdf-merger]], pull out pages with [[pdf-splitter]] and reduce file size with [[pdf-compressor]].",
+        title: "Edit and compare writing",
+        text: "Change capitalization with [[case-converter]], check length and reading time with [[word-counter]], and see differences between versions with [[text-compare]].",
       },
       {
-        title: "Fix the pages of a PDF",
-        text: "Turn sideways pages with [[rotate-pdf]], drop the ones you don't need with [[delete-pdf-pages]] and number the rest with [[pdf-page-numbers]].",
+        title: "Prepare lists and sample content",
+        text: "Clean and sort lists with [[duplicate-line-remover]], and create placeholder copy for layouts with [[lorem-ipsum-generator]].",
+      },
+    ],
+  },
+  {
+    slug: "calculators",
+    name: "Everyday Calculators",
+    description: "Work out prices, percentages, measurements, dates and time zones.",
+    icon: Calculator,
+    order: 6,
+    overview: [
+      "Quick calculators for everyday decisions, from a sale price to the time between two dates or the dimensions of an image.",
+      "Enter your own values and see the result in your browser. No account is needed and your inputs are not uploaded.",
+    ],
+    tasks: [
+      {
+        title: "Check prices and percentages",
+        text: "Work out a sale price and tax with [[discount-calculator]], or calculate shares and changes with [[percentage-calculator]].",
+      },
+      {
+        title: "Plan dates and meeting times",
+        text: "Count days and calculate an age with [[date-calculator]], then compare city times with [[time-zone-converter]].",
+      },
+      {
+        title: "Convert measurements and sizes",
+        text: "Convert measurements with [[unit-converter]], match image proportions with [[aspect-ratio-calculator]] and work out storage or download sizes with [[file-size-calculator]].",
+      },
+    ],
+  },
+  {
+    slug: "file-converters",
+    name: "File Converters",
+    description: "Convert between JPG, PNG and WEBP, or save SVG graphics as PNG.",
+    icon: FileOutput,
+    order: 7,
+    overview: [
+      "Go straight to the converter that matches the image you have and the format you need. PDF conversion has its own PDF Tools category.",
+      "Files are converted in your browser and are not uploaded. Choose a format for the website, design or document you are preparing.",
+    ],
+    tasks: [
+      {
+        title: "Switch between JPG and PNG",
+        text: "Use [[jpg-to-png]] when you need PNG output, or [[png-to-jpg]] when you need a JPG with a solid background.",
+      },
+      {
+        title: "Prepare WEBP images",
+        text: "Convert a PNG with [[png-to-webp]], or switch to and from WEBP with [[webp-converter]].",
+      },
+      {
+        title: "Save a vector graphic as a picture",
+        text: "Turn a static SVG into an image with [[svg-to-png]]. For document conversion, use [[image-to-pdf]] or [[pdf-to-jpg]].",
       },
     ],
   },
   {
     slug: "utilities",
     name: "Utilities",
-    description: "Quick generators, calculators and text tools for everyday tasks.",
+    description: "Create QR codes, product barcodes and random passwords on your device.",
     icon: Wrench,
-    order: 5,
+    order: 8,
     overview: [
-      "Quick generators, calculators and text tools for the small jobs that interrupt a task: a code to print, a number to work out, a list to tidy, a password to create.",
-      "Everything is worked out in your browser as you type. Nothing you enter is sent anywhere, and there is no account to create.",
+      "Useful generators for a link to scan, a product label to print or a random password to create.",
+      "Codes and passwords are generated in your browser with no account required. Keep generated passwords somewhere safe rather than sharing them.",
     ],
     tasks: [
       {
         title: "Create codes to scan",
-        text: "[[qr-code-generator]] makes codes for links, text and Wi-Fi, and [[barcode-generator]] makes standard barcodes for products and inventory.",
+        text: "Make codes for links, text and Wi-Fi with [[qr-code-generator]], or standard product and inventory labels with [[barcode-generator]].",
       },
       {
-        title: "Work out a number",
-        text: "Use [[percentage-calculator]] for shares and changes, [[unit-converter]] for measurements, [[aspect-ratio-calculator]] for matching widths and heights, and [[file-size-calculator]] for bytes, KB, MB and GB.",
-      },
-      {
-        title: "Write and stay secure",
-        text: "[[word-counter]] counts words, characters and reading time, and [[password-generator]] creates random passwords on your own device.",
-      },
-      {
-        title: "Tidy and change text",
-        text: "[[case-converter]] changes capital letters, [[duplicate-line-remover]] cleans and sorts lists, [[text-compare]] shows what changed between two versions and [[lorem-ipsum-generator]] makes placeholder text.",
-      },
-      {
-        title: "Work with data and code",
-        text: "Format and check data with [[json-formatter]], convert it with [[base64-encoder-decoder]] and [[url-encoder-decoder]], and verify a download with [[hash-generator]].",
-      },
-      {
-        title: "Plan prices, dates and times",
-        text: "[[discount-calculator]] works out sale prices with tax, [[date-calculator]] counts days and ages, and [[time-zone-converter]] compares times between cities.",
+        title: "Create a random password",
+        text: "Choose the length and character options in [[password-generator]] to generate a password on your own device.",
       },
     ],
   },

@@ -24,7 +24,7 @@ export const Route = createFileRoute("/tools/")({
   head: () => ({
     meta: seo({
       title: "The Toolbox",
-      description: `Browse every tool on ${brand.name}: image tools, design tools, creator tools, file converters and utilities. Search, filter and sort to find what you need.`,
+      description: `Browse every tool on ${brand.name}: ${registry.getCategories().map((category) => category.name).join(", ")}. Search, filter and sort to find what you need.`,
     }),
   }),
   component: AllToolsPage,

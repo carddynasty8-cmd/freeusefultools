@@ -92,7 +92,7 @@ function HomePage() {
           <nav aria-label="Tool categories" className="mb-10">
             <div className="mb-3 flex items-center justify-between gap-3">
               <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Browse categories</p>
-              <p className="text-xs text-muted-foreground sm:hidden">Swipe to browse</p>
+              <p className="text-xs text-muted-foreground"><span className="sm:hidden">Swipe to browse</span><span className="hidden sm:inline">Scroll to browse</span></p>
             </div>
             <div className="relative overflow-x-auto border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <ul className="flex w-max min-w-full">

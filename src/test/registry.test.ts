@@ -20,20 +20,26 @@ describe("tool registry data", () => {
     }
   });
 
-  it("lists the specified number of tools in each of the five categories", () => {
+  it("lists the specified number of tools in each focused category", () => {
     expect(registry.getCategories().map((category) => category.slug)).toEqual([
       "image-tools",
+      "pdf-tools",
       "design-tools",
       "creator-tools",
+      "text-tools",
+      "calculators",
       "file-converters",
       "utilities",
     ]);
     expect(registry.getCategoryCount("image-tools")).toBe(15);
     expect(registry.getCategoryCount("design-tools")).toBe(9);
     expect(registry.getCategoryCount("creator-tools")).toBe(8);
-    // 12 converters + SVG to PNG, which is shared with Design Tools
-    expect(registry.getCategoryCount("file-converters")).toBe(13);
-    expect(registry.getCategoryCount("utilities")).toBe(19);
+    // Four image converters + SVG to PNG, shared with Design Tools
+    expect(registry.getCategoryCount("file-converters")).toBe(5);
+    expect(registry.getCategoryCount("utilities")).toBe(3);
+    expect(registry.getCategoryCount("pdf-tools")).toBe(8);
+    expect(registry.getCategoryCount("text-tools")).toBe(9);
+    expect(registry.getCategoryCount("calculators")).toBe(7);
   });
 
   it("shows SVG to PNG once, in both Design Tools and File Converters", () => {
@@ -76,7 +82,15 @@ describe("search", () => {
     expect(registry.searchTools("transparent").map((tool) => tool.slug)).toContain(
       "background-remover",
     );
-    expect(registry.searchTools("utilities")).toHaveLength(19);
+    expect(registry.searchTools("utilities")).toHaveLength(3);
+  });
+
+  it("finds tools through the new category names", () => {
+    expect(registry.searchTools("text data")).toHaveLength(9);
+    expect(registry.searchTools("everyday calculators")).toHaveLength(7);
+    for (const tool of registry.getToolsByCategory("pdf-tools")) {
+      expect(registry.searchTools("pdf tools").map((match) => match.slug)).toContain(tool.slug);
+    }
   });
 
   it("returns nothing for an empty or unmatched query", () => {
@@ -147,7 +161,10 @@ describe("related tools and sitemap", () => {
 
   it("lists every public page and never the admin area", () => {
     const paths = registry.getSitemapPaths();
-    expect(paths).toHaveLength(7 + 5 + 63);
+    expect(paths).toHaveLength(7 + 8 + 63);
     expect(paths.some((path) => path.startsWith("/admin"))).toBe(false);
+    for (const category of CATEGORIES) {
+      expect(paths).toContain(`/category/${category.slug}`);
+    }
   });
 });

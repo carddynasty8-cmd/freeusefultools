@@ -6,3 +6,5 @@
 - [x] Registered all 18 with steps, questions, next-step links and tests; each page checked in a phone-sized browser.
 
 - [x] Make tool success confirmations prominent and replace unclear empty-field examples with instructions; checked success, waiting and invalid-input states on phone and desktop.
+
+- [x] Expand to eight focused categories; verified all category tabs, filters, menus, guides and counts on phone and desktop, with existing tool URLs unchanged.
