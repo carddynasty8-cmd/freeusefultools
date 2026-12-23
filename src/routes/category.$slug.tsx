@@ -61,7 +61,6 @@ function CategoryPage() {
 
   const Icon = category.icon;
   const tools = registry.getToolsByCategory(category.slug);
-  const others = registry.getCategories().filter((other) => other.slug !== category.slug);
 
   return (
     <PageContainer className="py-8 sm:py-12">
@@ -145,28 +144,6 @@ function CategoryPage() {
           ) : null}
         </section>
       ) : null}
-
-      <section aria-labelledby="other-categories" className="mt-14">
-        <h2 id="other-categories" className="text-xl font-bold text-foreground">
-          Other categories
-        </h2>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {others.map((other) => (
-            <li key={other.slug}>
-              <Link
-                to="/category/$slug"
-                params={{ slug: other.slug }}
-                className="inline-flex min-h-10 items-center gap-2 rounded-full border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
-              >
-                {other.name}
-                <span className="text-xs text-muted-foreground">
-                  {registry.getCategoryCount(other.slug)}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
     </PageContainer>
   );
 }
