@@ -4,6 +4,9 @@ import { registry, getToolFaq } from "@/lib/registry";
 import { serializeJsonLd, toolStructuredData } from "@/lib/seo";
 
 describe("tool structured data", () => {
+  it("uses the owner's production domain on Vercel", () => {
+    expect(brand.siteUrl).toBe("https://freeusefultools.com");
+  });
   it("describes every available tool as free and uses the same FAQ as its page", () => {
     for (const tool of registry.getAllTools()) {
       const faq = getToolFaq(tool);

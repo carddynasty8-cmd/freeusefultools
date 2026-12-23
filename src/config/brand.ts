@@ -4,7 +4,7 @@
  */
 export const brand = {
   name: "Toolbox",
-  siteUrl: "https://freeusefultools.lovable.app",
+  siteUrl: "https://freeusefultools.com",
   freeToolsLabel: "100% Free Useful Tools",
   tagline: "Everything you need. All in one place.",
   description:
