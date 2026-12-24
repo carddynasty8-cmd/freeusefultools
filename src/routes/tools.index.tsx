@@ -22,6 +22,7 @@ const searchSchema = z.object({
 export const Route = createFileRoute("/tools/")({
   validateSearch: searchSchema,
   head: () => ({
+    links: [{ rel: "canonical", href: `${brand.siteUrl}/tools` }],
     meta: seo({
       title: "The Toolbox",
       description: `Browse every tool on ${brand.name}: ${registry.getCategories().map((category) => category.name).join(", ")}. Search, filter and sort to find what you need.`,

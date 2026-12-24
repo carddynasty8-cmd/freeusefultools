@@ -7,6 +7,7 @@ import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
+    links: [{ rel: "canonical", href: `${brand.siteUrl}/privacy` }],
     meta: seo({
       title: "Privacy Policy (draft)",
       description: `Draft privacy policy for ${brand.name}. This placeholder will be replaced with the final policy before launch.`,

@@ -7,6 +7,7 @@ import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
+    links: [{ rel: "canonical", href: `${brand.siteUrl}/about` }],
     meta: seo({
       title: "About",
       description: `${brand.name} is a growing collection of free, browser-based tools for images, design, file conversion and everyday tasks.`,

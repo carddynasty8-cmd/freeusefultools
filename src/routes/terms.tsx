@@ -7,6 +7,7 @@ import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
+    links: [{ rel: "canonical", href: `${brand.siteUrl}/terms` }],
     meta: seo({
       title: "Terms of Service (draft)",
       description: `Draft terms of service for ${brand.name}. This placeholder will be replaced with the final terms before launch.`,

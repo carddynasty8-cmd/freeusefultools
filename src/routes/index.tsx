@@ -16,6 +16,7 @@ export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { category?: string } =>
     typeof search["category"] === "string" ? { category: search["category"] } : {},
   head: () => ({
+    links: [{ rel: "canonical", href: `${brand.siteUrl}/` }],
     meta: seo({
       title: `${brand.name}: free online tools for images, design and files`,
       description: brand.description,
