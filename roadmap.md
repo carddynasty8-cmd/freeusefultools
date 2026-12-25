@@ -1,12 +1,6 @@
 # Current work
-- [x] Text and data tools: JSON Formatter, Base64, URL Encoder, Hash Generator, Case Converter, Text Compare, Lorem Ipsum, Duplicate Line Remover.
-- [x] PDF tools: Rotate PDF, Delete PDF Pages, Add Page Numbers.
-- [x] Image tools: Photo Metadata Remover, Black and White, Invert Colors, Flip Image.
-- [x] Calculators: Discount, Date Difference and Age, Time Zone Converter.
-- [x] Registered all 18 with steps, questions, next-step links and tests; each page checked in a phone-sized browser.
-
-- [x] Make tool success confirmations prominent and replace unclear empty-field examples with instructions; checked success, waiting and invalid-input states on phone and desktop.
-
-- [x] Expand to eight focused categories; verified all category tabs, filters, menus, guides and counts on phone and desktop, with existing tool URLs unchanged.
-
-- [x] Five high-demand tools: Tip and Bill Split Calculator, CSV to JSON Converter, Markdown to HTML Converter, Meme Generator, Image Redactor; registered with steps, questions, next-step links and tests, and each tried on phone and desktop sizes.
+- [x] Build the original 20 requested tools: six calculators, four PDF tools, two image tools, two design tools, two utilities and four text/data tools.
+- [x] Register all 20 with descriptions, steps, FAQs, companion links and category guides; retain all existing tool addresses.
+- [x] Try every new tool at phone and desktop sizes; check signed, reordered and invoice PDF downloads.
+- [x] Verify signature dragging, regex timeout and recovery, clear input instructions and mobile amount layout.
+- [x] Run the regression tests and check the site builds without errors.

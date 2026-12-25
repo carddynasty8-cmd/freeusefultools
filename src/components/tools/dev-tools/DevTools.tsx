@@ -23,7 +23,6 @@ import {
   readTimestamp,
   REGEX_FLAGS,
   relativeTime,
-  runRegex,
   type RegexResult,
   type UuidVersion,
 } from "./engine";
@@ -302,12 +301,12 @@ function useRegex(pattern: string, flags: string, text: string, replacement: str
       worker.current = null;
       pending.current = false;
     };
-    const direct = () => {
-      try {
-        setState({ result: runRegex(pattern, flags, text, replacement), error: "", busy: false });
-      } catch (e) {
-        setState({ error: message(e, "This pattern could not be run."), busy: false });
-      }
+    const unavailable = () => {
+      stop();
+      setState({
+        error: "Your browser could not start the pattern tester safely. Reload the page or try another browser.",
+        busy: false,
+      });
     };
     const timer = setTimeout(() => {
       try {
@@ -330,7 +329,7 @@ function useRegex(pattern: string, flags: string, text: string, replacement: str
           if (current !== run.current) return;
           clearTimeout(limit);
           stop();
-          direct();
+          unavailable();
         };
         pending.current = true;
         active.postMessage({ id: current, pattern, flags, text, ...(replacement === undefined ? {} : { replacement }) });
@@ -340,7 +339,7 @@ function useRegex(pattern: string, flags: string, text: string, replacement: str
           setState({ error: SLOW, busy: false });
         }, 2500);
       } catch {
-        direct();
+        unavailable();
       }
     }, 200);
     return () => {
