@@ -296,4 +296,94 @@ export const COMPANIONS: Record<string, string[]> = {
     "Photos can also carry hidden location and camera details. Remove them with [[metadata-remover]].",
     "Cut the picture down to the part you want to share with [[image-cropper]].",
   ],
+
+  // ───────────── Money, health and time calculators ─────────────
+  "mortgage-calculator": [
+    "See how the money you keep could grow with [[compound-interest-calculator]].",
+    "Check what you earn each month before choosing a payment with [[salary-calculator]].",
+  ],
+  "compound-interest-calculator": [
+    "Borrowing rather than saving? Work out the payments with [[mortgage-calculator]].",
+    "For a one-off rise or fall between two amounts, use [[percentage-calculator]].",
+  ],
+  "bmi-calculator": [
+    "Switch between kilograms and pounds, or centimetres and feet, with [[unit-converter]].",
+    "Work out an exact age from a date of birth with [[date-calculator]].",
+  ],
+  "sales-tax-calculator": [
+    "Buying something on sale? [[discount-calculator]] takes the percent off first, then adds the tax.",
+    "Charging a customer? [[invoice-generator]] adds the tax and makes a PDF invoice.",
+  ],
+  "salary-calculator": [
+    "Paid by the hour? Add up a week of shifts with [[hours-calculator]].",
+    "See what a regular amount set aside could grow to with [[compound-interest-calculator]].",
+  ],
+  "hours-calculator": [
+    "Turn your hourly pay into a monthly or yearly figure with [[salary-calculator]].",
+    "Billing a client for the hours? Make the PDF with [[invoice-generator]].",
+  ],
+
+  // ───────────── More PDF tools ─────────────
+  "sign-pdf": [
+    "Need to send several signed documents as one file? Join them with [[pdf-merger]].",
+    "Make the signed file smaller to email with [[pdf-compressor]].",
+  ],
+  "reorder-pdf-pages": [
+    "Remove pages you do not need with [[delete-pdf-pages]].",
+    "Turn sideways pages the right way up with [[rotate-pdf]], then number them with [[pdf-page-numbers]].",
+  ],
+  "pdf-to-text": [
+    "Check the length and reading time of the text with [[word-counter]].",
+    "Compare the text of two versions of a document with [[text-compare]].",
+  ],
+  "invoice-generator": [
+    "Billing by the hour? Add up the time first with [[hours-calculator]].",
+    "Check a tax amount on its own with [[sales-tax-calculator]], or add your signature with [[sign-pdf]].",
+  ],
+
+  // ───────────── More image and design tools ─────────────
+  "circle-crop": [
+    "For a square with softened corners instead of a full circle, use [[rounded-corners]].",
+    "Remove a plain backdrop from the photo first with [[background-remover]].",
+  ],
+  "exif-viewer": [
+    "Take the location and camera details out before sharing with [[metadata-remover]].",
+    "Hide a face or an address in the picture itself with [[image-redactor]].",
+  ],
+  "contrast-checker": [
+    "Build a set of colors that work together with [[color-palette-generator]].",
+    "Need the color in RGB or HSL? Switch notation with [[hex-rgb-hsl-converter]].",
+  ],
+  "box-shadow-generator": [
+    "Give the box a blended background with [[gradient-generator]].",
+    "Check that text on the box is readable with [[contrast-checker]].",
+  ],
+
+  // ───────────── More utilities ─────────────
+  "qr-code-reader": [
+    "Make a QR code of your own for a link, text or Wi-Fi with [[qr-code-generator]].",
+    "Crop a busy photo down to just the code first with [[image-cropper]].",
+  ],
+  "random-number-generator": [
+    "Need random letters and symbols instead? Use [[password-generator]].",
+    "For random IDs that never repeat, use [[uuid-generator]].",
+  ],
+
+  // ───────────── More text and data tools ─────────────
+  "uuid-generator": [
+    "Make a fingerprint of text or a file instead with [[hash-generator]].",
+    "Need a random secret rather than an ID? Use [[password-generator]].",
+  ],
+  "timestamp-converter": [
+    "Count the days between two dates with [[date-calculator]].",
+    "See the same moment in other cities with [[time-zone-converter]].",
+  ],
+  "regex-tester": [
+    "Tidy a list before or after matching with [[duplicate-line-remover]].",
+    "See exactly what a replacement changed with [[text-compare]].",
+  ],
+  "jwt-decoder": [
+    "Format or check the decoded JSON with [[json-formatter]].",
+    "Decode other Base64 text with [[base64-encoder-decoder]], or convert a token's dates with [[timestamp-converter]].",
+  ],
 };

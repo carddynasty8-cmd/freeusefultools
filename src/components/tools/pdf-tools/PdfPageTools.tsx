@@ -100,7 +100,7 @@ export function RotatePdf({ tool }: { tool: Tool }) {
 
 const THUMBNAIL_LIMIT = 60;
 /** Small page pictures so pages can be recognised; numbers alone are used when they cannot be drawn. */
-function usePageThumbnails(file: PdfFile | null) {
+export function usePageThumbnails(file: PdfFile | null) {
   const [thumbnails, setThumbnails] = useState<Record<number, string>>({});
   useEffect(() => {
     setThumbnails({});

@@ -6,7 +6,7 @@ export const MAX_TOTAL_PAGES = 500;
 export const MAX_SPLIT_FILES = 200;
 const UNREADABLE =
   "could not be opened. It may be password-protected or damaged. Try an unlocked PDF.";
-async function load(bytes: Uint8Array, label = "This PDF") {
+export async function load(bytes: Uint8Array, label = "This PDF") {
   validatePdfBytes(bytes);
   const { PDFDocument } = await import("pdf-lib");
   try {
@@ -240,4 +240,53 @@ export async function numberPdf(bytes: Uint8Array, o: NumberOptions): Promise<Ui
     });
   });
   return pdf.save();
+}
+
+// ───────────── Reorder pages ─────────────
+/**
+ * "3, 1, 5-4" becomes [3, 1, 5, 4]. Ranges may run high to low. Pages that are
+ * left out follow afterwards in their original order, so no page is lost.
+ */
+export function parseOrder(value: string, total: number): number[] {
+  if (!Number.isInteger(total) || total < 1) throw new Error("Add a PDF first.");
+  if (!value.trim()) throw new Error("Enter the page numbers in the order you want, for example 3, 1, 2.");
+  const order: number[] = [];
+  const seen = new Set<number>();
+  for (const part of value.split(",")) {
+    const match = /^\s*(\d+)\s*(?:-\s*(\d+))?\s*$/.exec(part);
+    if (!match) throw new Error("Use page numbers or ranges separated by commas, for example 3, 1, 5-4.");
+    const start = Number(match[1]),
+      end = Number(match[2] ?? match[1]);
+    if (start < 1 || end < 1 || start > total || end > total)
+      throw new Error(`Use page numbers from 1 to ${total}.`);
+    const step = end >= start ? 1 : -1;
+    for (let page = start; page !== end + step; page += step) {
+      if (seen.has(page)) throw new Error(`Page ${page} is listed twice. List each page once.`);
+      seen.add(page);
+      order.push(page);
+    }
+  }
+  for (let page = 1; page <= total; page++) if (!seen.has(page)) order.push(page);
+  return order;
+}
+/** Moves the page at `index` one place earlier (-1) or later (+1). */
+export function movePage(order: number[], index: number, by: -1 | 1): number[] {
+  const target = index + by;
+  const a = order[index],
+    b = order[target];
+  if (a === undefined || b === undefined) return order;
+  const next = [...order];
+  next[index] = b;
+  next[target] = a;
+  return next;
+}
+export const isOriginalOrder = (order: number[]) => order.every((page, index) => page === index + 1);
+/** Saves the pages in a new order. Every page must be listed exactly once. */
+export async function reorderPdf(bytes: Uint8Array, order: number[]): Promise<Uint8Array> {
+  const total = (await load(bytes)).getPageCount();
+  if (order.length !== total || new Set(order).size !== total)
+    throw new Error("List every page once to reorder this PDF.");
+  const [out] = await splitPdf(bytes, [order]);
+  if (!out) throw new Error("Could not reorder these pages.");
+  return out;
 }

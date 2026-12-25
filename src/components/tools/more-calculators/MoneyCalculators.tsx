@@ -170,7 +170,7 @@ export function MortgageCalculator({ tool }: { tool: Tool }) {
           </Waiting>
         ) : "payment" in result ? (
           <>
-            <div aria-live="polite" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div aria-live="polite" className="grid gap-3 sm:grid-cols-3">
               <Stat
                 strong
                 label={result.upkeep > 0 ? "Monthly payment with tax and insurance" : "Monthly payment"}
@@ -271,7 +271,7 @@ export function CompoundInterestCalculator({ tool }: { tool: Tool }) {
           <Waiting>Enter a starting or monthly amount and the interest rate to see the result.</Waiting>
         ) : "final" in result ? (
           <>
-            <div aria-live="polite" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div aria-live="polite" className="grid gap-3 sm:grid-cols-3">
               <Stat strong label="Final balance" value={money(result.final)} />
               <Stat label="Total you put in" value={money(result.contributed)} />
               <Stat label="Interest earned" value={money(result.interest)} />

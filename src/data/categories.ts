@@ -24,7 +24,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         title: "Tidy up a product or profile picture",
-        text: "Trim to the subject with [[image-cropper]], then clear a plain backdrop with [[background-remover]] or soften a busy one with [[background-blur]].",
+        text: "Trim to the subject with [[image-cropper]], or cut a round avatar with [[circle-crop]]. Then clear a plain backdrop with [[background-remover]] or soften a busy one with [[background-blur]].",
       },
       {
         title: "Add finishing touches",
@@ -36,7 +36,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         title: "Share a photo safely",
-        text: "[[metadata-remover]] takes hidden location and camera details out of a photo before you post or send it, and [[image-redactor]] covers faces, addresses and other private details in the picture itself.",
+        text: "[[exif-viewer]] shows the hidden location and camera details a photo carries, and [[metadata-remover]] takes them out before you post or send it. [[image-redactor]] covers faces, addresses and other private details in the picture itself.",
       },
       {
         title: "Make a quick change",
@@ -65,7 +65,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         title: "Set up the look of a website",
-        text: "Find a heading and body typeface that work together with [[font-pairing]], then make the browser-tab icons with [[favicon-generator]].",
+        text: "Find a heading and body typeface that work together with [[font-pairing]], then make the browser-tab icons with [[favicon-generator]]. Check that text is readable on its background with [[contrast-checker]], and shape card shadows with [[box-shadow-generator]].",
       },
     ],
   },
@@ -111,7 +111,11 @@ export const CATEGORIES: Category[] = [
       },
       {
         title: "Fix and organize pages",
-        text: "Turn sideways pages with [[rotate-pdf]], remove unwanted pages with [[delete-pdf-pages]] and add numbering with [[pdf-page-numbers]].",
+        text: "Turn sideways pages with [[rotate-pdf]], put pages in a new order with [[reorder-pdf-pages]], remove unwanted pages with [[delete-pdf-pages]] and add numbering with [[pdf-page-numbers]].",
+      },
+      {
+        title: "Sign, bill and reuse",
+        text: "Add your signature to a form with [[sign-pdf]], make a PDF invoice for a customer with [[invoice-generator]], and copy the words out of a document with [[pdf-to-text]].",
       },
       {
         title: "Move between images and PDF",
@@ -142,16 +146,20 @@ export const CATEGORIES: Category[] = [
         title: "Prepare lists and sample content",
         text: "Clean and sort lists with [[duplicate-line-remover]], and create placeholder copy for layouts with [[lorem-ipsum-generator]].",
       },
+      {
+        title: "Everyday developer checks",
+        text: "Try a pattern against sample text with [[regex-tester]], read what a login token holds with [[jwt-decoder]], make unique IDs with [[uuid-generator]] and turn epoch numbers into dates with [[timestamp-converter]].",
+      },
     ],
   },
   {
     slug: "calculators",
     name: "Everyday Calculators",
-    description: "Work out prices, percentages, measurements, dates and time zones.",
+    description: "Work out prices, loans, pay, percentages, measurements, dates and time zones.",
     icon: Calculator,
     order: 6,
     overview: [
-      "Quick calculators for everyday decisions, from a sale price to the time between two dates or the dimensions of an image.",
+      "Quick calculators for everyday decisions, from a sale price or a loan payment to the hours you worked or the time between two dates.",
       "Enter your own values and see the result in your browser. No account is needed and your inputs are not uploaded.",
     ],
     tasks: [
@@ -166,6 +174,14 @@ export const CATEGORIES: Category[] = [
       {
         title: "Convert measurements and sizes",
         text: "Convert measurements with [[unit-converter]], match image proportions with [[aspect-ratio-calculator]] and work out storage or download sizes with [[file-size-calculator]].",
+      },
+      {
+        title: "Plan borrowing, saving and tax",
+        text: "See a monthly payment and the total interest with [[mortgage-calculator]], watch savings grow with [[compound-interest-calculator]], and add or remove tax from a price with [[sales-tax-calculator]].",
+      },
+      {
+        title: "Work, pay and health",
+        text: "Add up a week of shifts with [[hours-calculator]], compare hourly and yearly pay with [[salary-calculator]], and check a height and weight with [[bmi-calculator]].",
       },
     ],
   },
@@ -197,21 +213,21 @@ export const CATEGORIES: Category[] = [
   {
     slug: "utilities",
     name: "Utilities",
-    description: "Create QR codes, product barcodes and random passwords on your device.",
+    description: "Create and read QR codes, and make barcodes, passwords and random numbers on your device.",
     icon: Wrench,
     order: 8,
     overview: [
-      "Useful generators for a link to scan, a product label to print or a random password to create.",
+      "Useful generators for a link to scan, a product label to print, a random password or a fair draw, plus a reader for QR codes you are sent.",
       "Codes and passwords are generated in your browser with no account required. Keep generated passwords somewhere safe rather than sharing them.",
     ],
     tasks: [
       {
         title: "Create codes to scan",
-        text: "Make codes for links, text and Wi-Fi with [[qr-code-generator]], or standard product and inventory labels with [[barcode-generator]].",
+        text: "Make codes for links, text and Wi-Fi with [[qr-code-generator]], or standard product and inventory labels with [[barcode-generator]]. See what a code says before opening it with [[qr-code-reader]].",
       },
       {
-        title: "Create a random password",
-        text: "Choose the length and character options in [[password-generator]] to generate a password on your own device.",
+        title: "Create a random password or number",
+        text: "Choose the length and character options in [[password-generator]] to generate a password on your own device, or draw fair numbers for a game or raffle with [[random-number-generator]].",
       },
     ],
   },

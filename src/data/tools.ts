@@ -23,6 +23,26 @@ import {
   HandCoins,
   Laugh,
   Table2,
+  ArrowUpDown,
+  Camera,
+  CircleUser,
+  Clock,
+  Dices,
+  Eye,
+  FileText,
+  HeartPulse,
+  IdCard,
+  KeySquare,
+  Landmark,
+  Layers,
+  Receipt,
+  ReceiptText,
+  Regex,
+  ScanQrCode,
+  Signature,
+  Timer,
+  TrendingUp,
+  Wallet,
 
   ArrowRightLeft,
   Barcode,
@@ -2539,6 +2559,792 @@ export const TOOLS: Tool[] = [
         question: "Can someone undo the redaction in the downloaded picture?",
         answer:
           "The download is a new, flat image: the covered pixels are replaced, not hidden under a layer, so there is nothing underneath to reveal. Your original file is not changed.",
+      },
+    ],
+  }),
+
+  // ───────────── Money, health and time calculators ─────────────
+  defineTool({
+    slug: "mortgage-calculator",
+    availability: "available",
+    name: "Mortgage and Loan Calculator",
+    description: "Work out the monthly payment, total interest and payoff time for a mortgage or loan.",
+    icon: Landmark,
+    category: "calculators",
+    popularity: 78,
+    acceptsFiles: false,
+    keywords: ["mortgage payment", "loan payment", "car loan", "amortization", "monthly payment", "home loan", "interest"],
+    capabilities: [
+      "Monthly payment for a mortgage, car loan or personal loan",
+      "Total interest and total repaid",
+      "See how paying extra each month shortens the loan",
+      "Balance left at the end of every year",
+    ],
+    steps: [
+      "Choose a mortgage or another kind of loan.",
+      "Enter the amount, the interest rate and the number of years.",
+      "Read the monthly payment, the total interest and the yearly balance.",
+    ],
+    faq: [
+      {
+        question: "How is a monthly loan payment worked out?",
+        answer:
+          "From the amount borrowed, the yearly interest rate divided by twelve, and the number of monthly payments. For example, 200,000 over 30 years at 6% is 1,199.10 a month.",
+      },
+      {
+        question: "How much do I save by paying extra each month?",
+        answer:
+          "Enter the extra amount and the calculator shows the interest saved and how much sooner the loan ends. Extra payments go straight to the balance, so less interest builds up afterwards.",
+      },
+      {
+        question: "Does the mortgage payment include tax and insurance?",
+        answer:
+          "Only if you add them. Enter the yearly property tax and home insurance to see them spread across the monthly payment. Lender fees and mortgage insurance are not included.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "compound-interest-calculator",
+    availability: "available",
+    name: "Compound Interest Calculator",
+    description: "See how savings grow over time with compound interest and regular monthly deposits.",
+    icon: TrendingUp,
+    category: "calculators",
+    popularity: 70,
+    acceptsFiles: false,
+    keywords: ["savings calculator", "investment growth", "interest on interest", "future value", "monthly deposit", "apy"],
+    capabilities: [
+      "Final balance from a starting amount and a yearly rate",
+      "Add a regular monthly deposit",
+      "Interest added yearly, quarterly, monthly or daily",
+      "Balance and interest earned for every year",
+    ],
+    steps: [
+      "Enter the amount you start with and what you add each month.",
+      "Enter the yearly interest rate and the number of years.",
+      "Read the final balance, what you put in and the interest earned.",
+    ],
+    faq: [
+      {
+        question: "What is compound interest?",
+        answer:
+          "Interest that is added to your balance and then earns interest itself. For example, 1,000 at 5% a year grows to 1,628.89 after 10 years, instead of 1,500 with simple interest.",
+      },
+      {
+        question: "Does it matter how often interest is added?",
+        answer:
+          "A little. The more often it is added, the faster the balance grows: 1,000 at 5% for 10 years becomes 1,628.89 when added yearly and 1,647.01 when added monthly.",
+      },
+      {
+        question: "Are taxes, fees and inflation included?",
+        answer:
+          "No. The result assumes the same rate every year with nothing taken out. Real savings and investments can earn more or less than this.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "bmi-calculator",
+    availability: "available",
+    name: "BMI Calculator",
+    description: "Work out your body mass index from your height and weight, in metric or imperial units.",
+    icon: HeartPulse,
+    category: "calculators",
+    popularity: 76,
+    acceptsFiles: false,
+    keywords: ["body mass index", "healthy weight", "bmi chart", "weight for height", "kg cm", "feet pounds"],
+    capabilities: [
+      "Centimetres and kilograms, or feet, inches and pounds",
+      "Shows which standard adult range the result falls in",
+      "Healthy weight range for your height",
+      "Nothing you enter is stored or sent anywhere",
+    ],
+    steps: [
+      "Choose metric or imperial units.",
+      "Enter your height and weight.",
+      "Read your BMI, its range and the healthy weight range for your height.",
+    ],
+    faq: [
+      {
+        question: "How is BMI calculated?",
+        answer:
+          "Weight in kilograms divided by height in metres squared. For example, 70 kg at 175 cm is 70 ÷ (1.75 × 1.75), which gives a BMI of 22.9.",
+      },
+      {
+        question: "What is a healthy BMI?",
+        answer:
+          "For adults, 18.5 to 24.9 is the healthy weight range. Below 18.5 is underweight, 25 to 29.9 is overweight and 30 or above is obesity.",
+      },
+      {
+        question: "Is BMI accurate for everyone?",
+        answer:
+          "No. It cannot tell muscle from fat, so it is less reliable for athletes, older adults, children and teenagers, and during pregnancy. It is a general guide, not a diagnosis.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "sales-tax-calculator",
+    availability: "available",
+    name: "Sales Tax and VAT Calculator",
+    description: "Add sales tax or VAT to a price, or work out the price before tax from a total.",
+    icon: Receipt,
+    category: "calculators",
+    popularity: 68,
+    acceptsFiles: false,
+    keywords: ["vat calculator", "gst", "tax included", "reverse sales tax", "price before tax", "add tax", "remove vat"],
+    capabilities: [
+      "Add tax to a price",
+      "Take tax out of a price that already includes it",
+      "Works for sales tax, VAT and GST at any rate",
+      "Shows the price before tax, the tax and the total",
+    ],
+    steps: [
+      "Choose whether to add tax or take it out.",
+      "Enter the price and the tax rate.",
+      "Read the price before tax, the tax amount and the total.",
+    ],
+    faq: [
+      {
+        question: "How do I work out the price before tax?",
+        answer:
+          "Choose the option to take tax out and enter the total. The total is divided by 1 plus the rate: 120.00 including 20% VAT is 120 ÷ 1.20, so 100.00 before tax and 20.00 of tax.",
+      },
+      {
+        question: "How do I add sales tax to a price?",
+        answer:
+          "Enter the price and the rate. The tax is the price multiplied by the rate: 8.25% on 100.00 is 8.25, which makes 108.25.",
+      },
+      {
+        question: "Which tax rate should I use?",
+        answer:
+          "The rate where the sale happens. Rates differ between countries, states and cities, and sometimes between products, so check your local rate.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "salary-calculator",
+    availability: "available",
+    name: "Hourly to Salary Calculator",
+    description: "Convert an hourly wage to a yearly salary, or a salary to hourly, weekly and monthly pay.",
+    icon: Wallet,
+    category: "calculators",
+    popularity: 69,
+    acceptsFiles: false,
+    keywords: ["salary to hourly", "hourly wage", "annual salary", "paycheck", "yearly pay", "wage converter", "monthly pay"],
+    capabilities: [
+      "Hourly, daily, weekly, two-weekly, monthly and yearly pay",
+      "Start from any of them",
+      "Set your own hours per week and weeks per year",
+      "Useful for comparing job offers",
+    ],
+    steps: [
+      "Enter your pay and how often you are paid it.",
+      "Adjust the hours and weeks you work if they differ from 40 and 52.",
+      "Read the same pay for every other period.",
+    ],
+    faq: [
+      {
+        question: "How do I turn an hourly wage into a yearly salary?",
+        answer:
+          "Multiply the hourly wage by the hours you work in a week and the weeks you work in a year. At 40 hours and 52 weeks, 25.00 an hour is 52,000.00 a year.",
+      },
+      {
+        question: "How do I turn a salary into an hourly rate?",
+        answer:
+          "Divide the salary by the hours worked in a year. A salary of 60,000.00 at 40 hours a week for 52 weeks is 2,080 hours, or 28.85 an hour.",
+      },
+      {
+        question: "Is this before or after tax?",
+        answer:
+          "Before tax. The amounts are gross pay, with no tax or other deductions taken off, because those depend on where you live and your circumstances.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "hours-calculator",
+    availability: "available",
+    name: "Hours and Timesheet Calculator",
+    description: "Add up hours worked between start and end times, with breaks, for a day or a week.",
+    icon: Clock,
+    category: "calculators",
+    popularity: 67,
+    acceptsFiles: false,
+    keywords: ["time card", "work hours", "hours between times", "timesheet", "overtime", "time clock", "hours worked"],
+    capabilities: [
+      "Time between a start and an end time",
+      "Takes unpaid breaks off",
+      "Adds up to 14 days into one total",
+      "Total in hours and minutes and in decimal hours, with pay",
+    ],
+    steps: [
+      "Enter a start time, an end time and any break for each day.",
+      "Add more days if you need a weekly total.",
+      "Read the total time, and enter an hourly rate to see the pay.",
+    ],
+    faq: [
+      {
+        question: "How do I work out hours worked with a lunch break?",
+        answer:
+          "Enter the start and end times and the break in minutes. From 09:00 to 17:30 with a 30 minute break is 8 hours.",
+      },
+      {
+        question: "Does it work for night shifts?",
+        answer:
+          "Yes. If the end time is earlier than the start time, it is counted as the next day. A shift from 22:00 to 06:00 is 8 hours.",
+      },
+      {
+        question: "What are decimal hours?",
+        answer:
+          "Hours written as one number, which payroll and invoices usually need. 7 hours 30 minutes is 7.50 hours and 7 hours 45 minutes is 7.75 hours.",
+      },
+    ],
+  }),
+
+  // ───────────── More PDF tools ─────────────
+  defineTool({
+    slug: "sign-pdf",
+    availability: "available",
+    name: "Sign PDF",
+    description: "Draw or type your signature and place it on a PDF, without printing or scanning.",
+    icon: Signature,
+    category: "pdf-tools",
+    popularity: 79,
+    acceptsFiles: true,
+    keywords: ["esign", "e-signature", "add signature to pdf", "sign document online", "fill and sign", "electronic signature"],
+    capabilities: [
+      "Draw your signature with a finger, stylus or mouse",
+      "Or type your name in a handwriting style",
+      "Or use a picture of your signature",
+      "Drag it into place and resize it on any page",
+    ],
+    steps: [
+      "Add the PDF you need to sign.",
+      "Draw or type your signature, then drag it to where it belongs on the page.",
+      "Download the signed PDF.",
+    ],
+    faq: [
+      {
+        question: "How do I sign a PDF without printing it?",
+        answer:
+          "Add the PDF, draw your signature in the box or type your name, drag it onto the signature line and download the result. The signature becomes part of the page.",
+      },
+      {
+        question: "Is my document uploaded anywhere?",
+        answer:
+          "No. The PDF is opened and signed in your browser, on your device. Neither the document nor your signature is sent to a server or stored.",
+      },
+      {
+        question: "Is this a legally binding digital signature?",
+        answer:
+          "It adds a picture of your signature, which many everyday forms and letters accept. It is not a certificate-based digital signature, so check what the recipient requires for contracts and official documents.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "reorder-pdf-pages",
+    availability: "available",
+    name: "Reorder PDF Pages",
+    description: "Move the pages of a PDF into a new order and download the rearranged file.",
+    icon: ArrowUpDown,
+    category: "pdf-tools",
+    popularity: 66,
+    acceptsFiles: true,
+    keywords: ["rearrange pdf", "organize pdf", "move pdf pages", "sort pages", "reverse pdf", "change page order"],
+    capabilities: [
+      "Move pages earlier or later one step at a time",
+      "Or type the whole new order",
+      "Reverse every page in one tap",
+      "Pages are copied as they are, with no loss of quality",
+    ],
+    steps: [
+      "Add the PDF you want to rearrange.",
+      "Move pages with the arrows, or type the new order.",
+      "Download the reordered PDF.",
+    ],
+    faq: [
+      {
+        question: "How do I change the order of pages in a PDF?",
+        answer:
+          "Add the PDF, then use the arrows beside each page to move it earlier or later. You can also type the order you want, such as 3, 1, 2.",
+      },
+      {
+        question: "How do I reverse a PDF that was scanned back to front?",
+        answer: "Add the PDF and choose Reverse the order. The last page becomes the first.",
+      },
+      {
+        question: "Does reordering reduce the quality?",
+        answer:
+          "No. Pages are copied exactly as they are, so text stays sharp and selectable. Bookmarks and links between pages may not carry over.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "pdf-to-text",
+    availability: "available",
+    name: "Extract Text from PDF",
+    description: "Pull the text out of a PDF so you can copy it, edit it or save it as a text file.",
+    icon: FileText,
+    category: "pdf-tools",
+    popularity: 70,
+    acceptsFiles: true,
+    keywords: ["pdf to text", "copy text from pdf", "pdf to txt", "convert pdf to text", "get words from pdf"],
+    capabilities: [
+      "Text from every page, in page order",
+      "Copy it or download a .txt file",
+      "Optional marker where each page starts",
+      "Word count for the whole document",
+    ],
+    steps: [
+      "Add the PDF you want the text from.",
+      "Wait a moment while each page is read.",
+      "Copy the text or download it as a text file.",
+    ],
+    faq: [
+      {
+        question: "How do I copy text from a PDF?",
+        answer:
+          "Add the PDF and its text appears in a box, ready to copy or download. This also works when a PDF viewer makes selecting text awkward.",
+      },
+      {
+        question: "Why does my scanned PDF give no text?",
+        answer:
+          "A scan is a picture of a page, so it holds no letters to copy. This tool reads the text stored in a PDF; it does not recognise words in pictures.",
+      },
+      {
+        question: "Is the layout kept?",
+        answer:
+          "Line breaks are kept where the PDF marks them. Columns, tables and footnotes come out as plain lines and may need tidying.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "invoice-generator",
+    availability: "available",
+    name: "Invoice Generator",
+    description: "Fill in your details and items to make a clean PDF invoice, with tax and totals worked out.",
+    icon: ReceiptText,
+    category: "pdf-tools",
+    popularity: 77,
+    acceptsFiles: false,
+    keywords: ["invoice maker", "invoice template", "create invoice", "billing", "receipt maker", "freelance invoice", "pdf invoice"],
+    capabilities: [
+      "Your details, your customer and up to 40 items",
+      "Subtotal, discount, tax and total worked out for you",
+      "Preview of the finished page",
+      "Downloads as a PDF with no watermark",
+    ],
+    steps: [
+      "Enter your business details and who the invoice is for.",
+      "Add each item with its quantity and price, and any tax or discount.",
+      "Check the preview and download the PDF.",
+    ],
+    faq: [
+      {
+        question: "How do I make an invoice?",
+        answer:
+          "Enter your name or business, your customer, an invoice number and date, then list what you are charging for. The totals are worked out and the invoice downloads as a PDF.",
+      },
+      {
+        question: "Are my invoices saved?",
+        answer:
+          "No. The invoice is made in your browser and nothing is stored or sent anywhere, so keep the PDF you download. Closing the page clears the form.",
+      },
+      {
+        question: "What should an invoice include?",
+        answer:
+          "Usually your name and contact details, the customer's name, a unique invoice number, the date, what was supplied, the amounts and how to pay. Some countries also require a tax number, so check your local rules.",
+      },
+    ],
+  }),
+
+  // ───────────── More image and design tools ─────────────
+  defineTool({
+    slug: "circle-crop",
+    availability: "available",
+    name: "Circle Crop Image",
+    description: "Crop a photo into a circle for a profile picture, avatar or logo, with transparent corners.",
+    icon: CircleUser,
+    category: "image-tools",
+    popularity: 71,
+    acceptsFiles: true,
+    keywords: ["round profile picture", "circle image", "avatar maker", "crop to circle", "round photo", "profile photo"],
+    capabilities: [
+      "Drag and resize the circle over the part to keep",
+      "Transparent corners in PNG or WebP",
+      "Or fill the corners with any color",
+      "Save at common avatar sizes",
+    ],
+    steps: [
+      "Add a photo from your device.",
+      "Drag the circle over your face or subject and resize it.",
+      "Download the round picture as a PNG, JPG or WebP image.",
+    ],
+    faq: [
+      {
+        question: "How do I make a round profile picture?",
+        answer:
+          "Add your photo, drag the circle over your face and download it as a PNG. The corners are transparent, so the picture looks round wherever you use it.",
+      },
+      {
+        question: "Why does my circle have white corners?",
+        answer:
+          "JPG files cannot be transparent, so their corners are filled with white. Download as PNG or WebP to keep the corners see-through.",
+      },
+      {
+        question: "What size should a profile picture be?",
+        answer:
+          "400 × 400 px or larger suits most sites. Choose a saved size such as 400 or 512 px, or keep the circle's own size for the best quality.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "exif-viewer",
+    availability: "available",
+    name: "Photo Metadata Viewer",
+    description: "See the hidden EXIF details inside a photo: camera, settings, date and GPS location.",
+    icon: Camera,
+    category: "image-tools",
+    popularity: 62,
+    acceptsFiles: true,
+    keywords: ["exif viewer", "exif data", "photo location", "image metadata", "when was photo taken", "camera settings", "gps"],
+    capabilities: [
+      "Camera, lens and editing software",
+      "Date and time the photo was taken",
+      "Shutter speed, aperture, ISO and focal length",
+      "Warns when a photo stores its GPS location",
+    ],
+    steps: [
+      "Add the original photo file.",
+      "Read the camera, date, settings and location it carries.",
+      "Copy the details if you need them.",
+    ],
+    faq: [
+      {
+        question: "How can I see where and when a photo was taken?",
+        answer:
+          "Add the original photo. If the camera or phone saved them, the date, time and GPS coordinates are shown, with a link to see the place on a map.",
+      },
+      {
+        question: "Why does my photo show no details?",
+        answer:
+          "Messaging apps and social networks usually remove these details, and screenshots never have them. Use the original file from the camera or phone.",
+      },
+      {
+        question: "Is my photo uploaded to read its details?",
+        answer:
+          "No. The file is read in your browser and stays on your device. Only the map link, if you choose to open it, sends the coordinates to the map site.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "contrast-checker",
+    availability: "available",
+    name: "Color Contrast Checker",
+    description: "Check whether text and background colors are readable, against WCAG AA and AAA.",
+    icon: Eye,
+    category: "design-tools",
+    popularity: 63,
+    acceptsFiles: false,
+    keywords: ["wcag contrast", "accessibility checker", "contrast ratio", "readable colors", "aa aaa", "a11y", "text contrast"],
+    capabilities: [
+      "Contrast ratio between two colors",
+      "Pass or fail for WCAG AA and AAA",
+      "Separate results for normal text, large text and icons",
+      "Live preview of the text on the background",
+    ],
+    steps: [
+      "Choose the text color and the background color.",
+      "Read the contrast ratio and which checks pass.",
+      "Adjust a color until the checks you need pass.",
+    ],
+    faq: [
+      {
+        question: "What contrast ratio do I need for readable text?",
+        answer:
+          "WCAG level AA asks for at least 4.5:1 for normal text and 3:1 for large text. Level AAA asks for 7:1 and 4.5:1.",
+      },
+      {
+        question: "What counts as large text?",
+        answer: "Text of about 24 px or more, or about 19 px or more when it is bold.",
+      },
+      {
+        question: "How is the contrast ratio worked out?",
+        answer:
+          "From how light each color is, on a scale where black on white is 21:1 and two identical colors are 1:1. The formula comes from the Web Content Accessibility Guidelines.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "box-shadow-generator",
+    availability: "available",
+    name: "CSS Box Shadow Generator",
+    description: "Design a box shadow with sliders, preview it live and copy the CSS code.",
+    icon: Layers,
+    category: "design-tools",
+    popularity: 61,
+    acceptsFiles: false,
+    keywords: ["css shadow", "drop shadow", "box-shadow", "shadow css code", "inset shadow", "card shadow", "neumorphism"],
+    capabilities: [
+      "Sliders for position, blur, spread and opacity",
+      "Up to four layered shadows",
+      "Outer and inner (inset) shadows",
+      "Ready-made starting points and copy-ready CSS",
+    ],
+    steps: [
+      "Start from a ready-made shadow or the default.",
+      "Move the sliders and watch the preview.",
+      "Copy the CSS into your stylesheet.",
+    ],
+    faq: [
+      {
+        question: "What do the box-shadow values mean?",
+        answer:
+          "In order: how far right, how far down, how blurred and how far the shadow spreads, followed by its color. Negative numbers move it left or up, or shrink it.",
+      },
+      {
+        question: "How do I make a soft, natural shadow?",
+        answer:
+          "Use a low opacity, a large blur and a small negative spread, and layer two or three shadows rather than one dark one. The Soft and Subtle starting points show this.",
+      },
+      {
+        question: "What is an inset shadow?",
+        answer: "A shadow drawn inside the box instead of outside it, which makes the box look pressed in.",
+      },
+    ],
+  }),
+
+  // ───────────── More utilities ─────────────
+  defineTool({
+    slug: "qr-code-reader",
+    availability: "available",
+    name: "QR Code Reader",
+    description: "Read a QR code from a photo or screenshot and see what it says before you open it.",
+    icon: ScanQrCode,
+    category: "utilities",
+    popularity: 72,
+    acceptsFiles: true,
+    keywords: ["qr scanner", "scan qr code from image", "decode qr", "qr code scanner online", "read qr from screenshot"],
+    capabilities: [
+      "Reads QR codes from photos and screenshots",
+      "Shows links, Wi-Fi details, contacts and plain text",
+      "See the full web address before opening it",
+      "Copy the contents in one tap",
+    ],
+    steps: [
+      "Add a photo or screenshot that shows the QR code.",
+      "Read what the code contains.",
+      "Copy the contents, or open the link if you trust it.",
+    ],
+    faq: [
+      {
+        question: "How do I scan a QR code that is on my own screen?",
+        answer:
+          "Take a screenshot of it, then add the screenshot here. The code is read from the picture, so you do not need a second device.",
+      },
+      {
+        question: "Is it safe to open the link in a QR code?",
+        answer:
+          "The reader shows the full address first so you can check it. Only open links from codes you trust, and be careful with addresses that look unusual.",
+      },
+      {
+        question: "Why can't my QR code be read?",
+        answer:
+          "The picture may be blurred, cut off or taken at a steep angle. Use a sharp picture with the whole code and a little empty space around it.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "random-number-generator",
+    availability: "available",
+    name: "Random Number Generator",
+    description: "Pick one random number or a list from any range, with or without repeats.",
+    icon: Dices,
+    category: "utilities",
+    popularity: 70,
+    acceptsFiles: false,
+    keywords: ["random number", "number picker", "dice roller", "raffle draw", "lottery numbers", "pick a number", "rng"],
+    capabilities: [
+      "Any range of whole numbers, including negatives",
+      "Up to 1000 numbers at once",
+      "With or without repeats",
+      "Uses your device's secure random source",
+    ],
+    steps: [
+      "Enter the lowest and highest numbers.",
+      "Choose how many numbers you want and whether repeats are allowed.",
+      "Press Generate numbers, then copy the result.",
+    ],
+    faq: [
+      {
+        question: "How do I pick a random number between 1 and 100?",
+        answer: "Leave the range at 1 to 100 and press Generate numbers. Press it again for a new number.",
+      },
+      {
+        question: "How do I draw raffle winners with no repeats?",
+        answer:
+          "Set the range to your ticket numbers, choose how many winners you need and turn on No repeats. Each number can then appear only once.",
+      },
+      {
+        question: "Are the numbers truly random?",
+        answer:
+          "They come from the secure random source built into your device, the same one used for security keys, and every number in the range is equally likely.",
+      },
+    ],
+  }),
+
+  // ───────────── More text and data tools ─────────────
+  defineTool({
+    slug: "uuid-generator",
+    availability: "available",
+    name: "UUID Generator",
+    description: "Generate one random UUID or hundreds at once, in version 4 or version 7.",
+    icon: IdCard,
+    category: "text-tools",
+    popularity: 64,
+    acceptsFiles: false,
+    keywords: ["guid generator", "uuid v4", "uuid v7", "unique id", "random id", "bulk uuid", "guid"],
+    capabilities: [
+      "Version 4 (random) and version 7 (time-ordered)",
+      "Up to 500 at once",
+      "Capital letters, no hyphens or braces",
+      "Copy the list or download it as a text file",
+    ],
+    steps: [
+      "Choose how many UUIDs you need and which version.",
+      "Adjust the format if your system needs capitals or braces.",
+      "Copy the list or download it.",
+    ],
+    faq: [
+      {
+        question: "What is a UUID?",
+        answer:
+          "A 128-bit identifier written as 32 hexadecimal digits in five groups. It can be created anywhere without a central list and still be unique. A GUID is the same thing under another name.",
+      },
+      {
+        question: "What is the difference between version 4 and version 7?",
+        answer:
+          "Version 4 is entirely random. Version 7 starts with the time it was made, so newer IDs sort after older ones, which suits database keys.",
+      },
+      {
+        question: "Could two UUIDs ever be the same?",
+        answer:
+          "In practice, no. A version 4 UUID has 122 random bits, so the chance of a repeat is negligible even across billions of IDs.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "timestamp-converter",
+    availability: "available",
+    name: "Unix Timestamp Converter",
+    description: "Convert a Unix timestamp to a readable date and time, or a date to a timestamp.",
+    icon: Timer,
+    category: "text-tools",
+    popularity: 62,
+    acceptsFiles: false,
+    keywords: ["epoch converter", "unix time", "epoch time", "timestamp to date", "date to timestamp", "posix time"],
+    capabilities: [
+      "Timestamp to date and date to timestamp",
+      "Seconds, milliseconds, microseconds and nanoseconds",
+      "Local time, UTC and ISO 8601",
+      "One tap for the current time",
+    ],
+    steps: [
+      "Enter a timestamp, or choose a date and time.",
+      "Read the result in local time, UTC and ISO 8601.",
+      "Copy the value you need.",
+    ],
+    faq: [
+      {
+        question: "What is a Unix timestamp?",
+        answer:
+          "The number of seconds since midnight UTC on 1 January 1970. For example, 1700000000 is 14 November 2023 at 22:13:20 UTC.",
+      },
+      {
+        question: "How do I tell seconds from milliseconds?",
+        answer:
+          "By length: current timestamps in seconds have 10 digits and in milliseconds have 13. The converter recognises the unit for you and says which it used.",
+      },
+      {
+        question: "Which time zone is used?",
+        answer:
+          "A timestamp is the same moment everywhere. The result is shown both in UTC and in the time zone your device is set to.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "regex-tester",
+    availability: "available",
+    name: "Regex Tester",
+    description: "Test a regular expression against your text, with matches highlighted as you type.",
+    icon: Regex,
+    category: "text-tools",
+    popularity: 65,
+    acceptsFiles: false,
+    keywords: ["regular expression", "regex checker", "regexp", "pattern matching", "regex replace", "test regex online"],
+    capabilities: [
+      "Matches highlighted in your text as you type",
+      "Each match listed with its groups",
+      "Optional find and replace preview",
+      "Ready-made examples for emails, dates and links",
+    ],
+    steps: [
+      "Enter your pattern and choose its flags.",
+      "Type or paste the text to test.",
+      "Read the highlighted matches and their groups.",
+    ],
+    faq: [
+      {
+        question: "Which kind of regular expressions does it use?",
+        answer:
+          "JavaScript's, the same ones used in web browsers and many editors. Most patterns work unchanged elsewhere, but details such as lookbehind and named groups differ between languages.",
+      },
+      {
+        question: "What do the flags do?",
+        answer:
+          "g finds every match instead of only the first, i ignores upper and lower case, m makes ^ and $ match at each line, s lets a dot match line breaks, and u turns on full Unicode support.",
+      },
+      {
+        question: "Why was my pattern stopped?",
+        answer:
+          "Some patterns, such as nested repeats like (a+)+, take an extremely long time on certain text. The tester stops them after a few seconds so the page keeps working.",
+      },
+    ],
+  }),
+  defineTool({
+    slug: "jwt-decoder",
+    availability: "available",
+    name: "JWT Decoder",
+    description: "Decode a JSON Web Token to read its header, payload and expiry date.",
+    icon: KeySquare,
+    category: "text-tools",
+    popularity: 60,
+    acceptsFiles: false,
+    keywords: ["json web token", "decode jwt", "jwt parser", "token decoder", "bearer token", "jwt expiry", "jwt payload"],
+    capabilities: [
+      "Header and payload as readable JSON",
+      "Expiry, issued and not-before dates in plain words",
+      "Says whether the token has expired",
+      "The token is decoded on your device and never sent anywhere",
+    ],
+    steps: [
+      "Paste your token.",
+      "Read the header, the payload and the dates.",
+      "Copy the part you need.",
+    ],
+    faq: [
+      {
+        question: "Is it safe to paste a token here?",
+        answer:
+          "The token is decoded in your browser and is not sent anywhere. Even so, treat a working token like a password and avoid pasting live tokens on a shared computer.",
+      },
+      {
+        question: "Does it verify the signature?",
+        answer:
+          "No. Verifying needs the secret or public key held by the server that issued the token. The decoder shows what the token says, not whether it is genuine.",
+      },
+      {
+        question: "Can anyone read what is inside a JWT?",
+        answer:
+          "Yes. The header and payload are only encoded, not encrypted, so never put passwords or other secrets in them.",
       },
     ],
   }),

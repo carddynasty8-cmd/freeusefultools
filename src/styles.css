@@ -148,3 +148,18 @@
     letter-spacing: -0.02em;
   }
 }
+
+/* Sign PDF: the page stays fully visible while the signature box is placed on it. */
+.signature-placement {
+  --rc-drag-handle-mobile-size: 18px;
+}
+.signature-placement .ReactCrop__crop-mask {
+  display: none;
+}
+.signature-placement .ReactCrop__crop-selection {
+  outline: 1px dashed var(--color-primary);
+}
+.signature-placement .ReactCrop__drag-handle {
+  background-color: var(--color-primary);
+  border-color: var(--color-background);
+}

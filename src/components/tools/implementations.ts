@@ -66,6 +66,24 @@ import {
 import { CsvJsonConverter, MarkdownConverter } from "./text-tools/ConvertTools";
 import { MemeGenerator } from "./meme-generator/MemeGenerator";
 import { ImageRedactor } from "./image-redactor/ImageRedactor";
+import {
+  CompoundInterestCalculator,
+  MortgageCalculator,
+  SalaryCalculator,
+  SalesTaxCalculator,
+} from "./more-calculators/MoneyCalculators";
+import { BmiCalculator, HoursCalculator } from "./more-calculators/LifeCalculators";
+import { SignPdf } from "./sign-pdf/SignPdf";
+import { ReorderPdf } from "./pdf-tools/ReorderPdf";
+import { PdfToText } from "./pdf-to-text/PdfToText";
+import { InvoiceGenerator } from "./invoice-generator/InvoiceGenerator";
+import { CircleCrop } from "./circle-crop/CircleCrop";
+import { ExifViewer } from "./exif-viewer/ExifViewer";
+import { ContrastChecker } from "./contrast-checker/ContrastChecker";
+import { BoxShadowGenerator } from "./box-shadow-generator/BoxShadowGenerator";
+import { QrCodeReader } from "./qr-code-reader/QrCodeReader";
+import { RandomNumberGenerator } from "./random-number-generator/RandomNumberGenerator";
+import { JwtDecoder, RegexTester, TimestampConverter, UuidGenerator } from "./dev-tools/DevTools";
 
 /**
  * Working tools, keyed by slug. To ship a tool, build it from the shared parts in
@@ -141,6 +159,26 @@ export const toolImplementations: Record<string, ComponentType<{ tool: Tool }>> 
   "markdown-converter": MarkdownConverter,
   "meme-generator": MemeGenerator,
   "image-redactor": ImageRedactor,
+  "mortgage-calculator": MortgageCalculator,
+  "compound-interest-calculator": CompoundInterestCalculator,
+  "bmi-calculator": BmiCalculator,
+  "sales-tax-calculator": SalesTaxCalculator,
+  "salary-calculator": SalaryCalculator,
+  "hours-calculator": HoursCalculator,
+  "sign-pdf": SignPdf,
+  "reorder-pdf-pages": ReorderPdf,
+  "pdf-to-text": PdfToText,
+  "invoice-generator": InvoiceGenerator,
+  "circle-crop": CircleCrop,
+  "exif-viewer": ExifViewer,
+  "contrast-checker": ContrastChecker,
+  "box-shadow-generator": BoxShadowGenerator,
+  "qr-code-reader": QrCodeReader,
+  "random-number-generator": RandomNumberGenerator,
+  "uuid-generator": UuidGenerator,
+  "timestamp-converter": TimestampConverter,
+  "regex-tester": RegexTester,
+  "jwt-decoder": JwtDecoder,
 };
 
 export function getToolImplementation(tool: Tool): ComponentType<{ tool: Tool }> | undefined {
