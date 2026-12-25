@@ -34,7 +34,7 @@ const MAX_BASE64_FILE = 5 * 1024 * 1024;
 const MAX_HASH_FILE = 100 * 1024 * 1024;
 
 /** One local file read with the same phone fallbacks as the other tools. */
-function useLocalFile(maxBytes: number) {
+export function useLocalFile(maxBytes: number) {
   const [file, setFile] = useState<{ name: string; type: string; bytes: Uint8Array } | null>(null),
     [opening, setOpening] = useState(false),
     [error, setError] = useState("");
@@ -76,7 +76,7 @@ function useLocalFile(maxBytes: number) {
   return { file, opening, error, upload, reset };
 }
 
-function FileIntake({
+export function FileIntake({
   state,
   title,
   hint,

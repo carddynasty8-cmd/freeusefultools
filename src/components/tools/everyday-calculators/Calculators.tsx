@@ -22,7 +22,7 @@ import {
   type TipRounding,
 } from "./engine";
 
-function Field({
+export function Field({
   id,
   label,
   value,
@@ -54,7 +54,7 @@ function Field({
     </div>
   );
 }
-function Stat({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
+export function Stat({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
   return (
     <div className={strong ? "rounded-xl border-2 border-primary bg-accent p-4" : "rounded-xl border bg-accent p-4"}>
       <p className="text-xs text-muted-foreground">{label}</p>
