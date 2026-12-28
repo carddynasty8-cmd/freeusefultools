@@ -5,6 +5,7 @@ import { CategoryCard } from "@/components/cards/CategoryCard";
 import { FeatureCard } from "@/components/cards/FeatureCard";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { CategoryRail } from "@/components/navigation/CategoryRail";
 import { ToolBrowser } from "@/components/tools/ToolBrowser";
 import { brand } from "@/config/brand";
 import { registry } from "@/lib/registry";
@@ -115,15 +116,14 @@ function HomePage() {
           </Link>
         )}
         toolbar={
-          <nav
-            aria-label="Tool categories"
-            className="no-scrollbar flex gap-4 overflow-x-auto pb-2 text-xs"
-          >
+          <CategoryRail activeKey={selectedCategory?.slug ?? "all"}>
             <Link
               to="/"
               search={{ ...(search.q ? { q: search.q } : {}) }}
               resetScroll={false}
-              className={`shrink-0 border-b-2 pb-1 ${!selectedCategory ? "border-primary text-foreground" : "border-transparent text-muted-foreground"}`}
+              aria-current={!selectedCategory ? "true" : undefined}
+              data-selected={!selectedCategory}
+              className="category-tab"
             >
               All tools
             </Link>
@@ -133,13 +133,17 @@ function HomePage() {
                 to="/"
                 search={{ ...(search.q ? { q: search.q } : {}), category: category.slug }}
                 resetScroll={false}
-                className={`shrink-0 border-b-2 pb-1 ${selectedCategory?.slug === category.slug ? "border-primary text-foreground" : "border-transparent text-muted-foreground"}`}
+                aria-current={selectedCategory?.slug === category.slug ? "true" : undefined}
+                data-selected={selectedCategory?.slug === category.slug}
+                className="category-tab"
               >
                 {category.name}{" "}
-                <span className="opacity-60">{registry.getCategoryCount(category.slug)}</span>
+                <span className="category-tab-count">
+                  {registry.getCategoryCount(category.slug)}
+                </span>
               </Link>
             ))}
-          </nav>
+          </CategoryRail>
         }
       />
 

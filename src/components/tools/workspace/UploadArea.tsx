@@ -86,8 +86,10 @@ export function UploadArea({
         {...(accept ? { accept } : {})}
         onChange={(event) => deliver(event.target.files)}
       />
-      <p className="mt-4 text-xs text-muted-foreground">
-        Your files stay on your device. Nothing is uploaded.
+      <p className="mt-4 max-w-md text-xs leading-relaxed text-muted-foreground">
+        <span className="block font-semibold text-foreground">Private by design</span>
+        Your files never leave your device. All editing and converting happens locally inside your
+        browser—no uploads, no servers, no accounts, and nothing saved after you close the tab.
       </p>
     </div>
   );

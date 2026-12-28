@@ -54,8 +54,9 @@ function PricingPage() {
       <div className="mx-auto mt-8 flex max-w-4xl gap-3 rounded-2xl border bg-muted p-5">
         <ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
         <p className="min-w-0 text-sm text-muted-foreground">
-          <span className="font-semibold text-foreground">Free to use, private by design.</span>{" "}
-          Your files are processed in your browser.
+          <span className="block font-semibold text-foreground">Private by design</span>
+          Your files never leave your device. All editing and converting happens locally inside your
+          browser—no uploads, no servers, no accounts, and nothing saved after you close the tab.
         </p>
       </div>
     </PageContainer>
