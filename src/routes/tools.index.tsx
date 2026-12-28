@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
+import { CategoryRail } from "@/components/navigation/CategoryRail";
 import { ToolBrowser } from "@/components/tools/ToolBrowser";
 import { brand } from "@/config/brand";
 import { registry } from "@/lib/registry";
@@ -86,33 +87,56 @@ function AllToolsPage() {
         </Link>
       )}
       toolbar={
-        <div className="flex flex-wrap gap-2" aria-label="Sort tools">
-          {[
-            { value: "popular", label: "Most popular" },
-            { value: "az", label: "A–Z" },
-          ].map((option) => (
-            <Link
-              key={option.value}
-              to="/tools"
-              search={{ ...search, sort: option.value }}
-              resetScroll={false}
-              className={`rounded-full px-3 py-1.5 text-xs font-medium ${(search.sort === "az" ? "az" : "popular") === option.value ? "bg-foreground text-background" : "bg-card text-muted-foreground"}`}
-            >
-              {option.label}
-            </Link>
-          ))}
-          {category ? (
+        <div className="space-y-2">
+          <div className="flex flex-wrap gap-2" aria-label="Sort tools">
+            {[
+              { value: "popular", label: "Most popular" },
+              { value: "az", label: "A–Z" },
+            ].map((option) => (
+              <Link
+                key={option.value}
+                to="/tools"
+                search={{ ...search, sort: option.value }}
+                resetScroll={false}
+                className={`inline-flex min-h-11 items-center rounded-full px-4 py-2 text-xs font-medium ${(search.sort === "az" ? "az" : "popular") === option.value ? "bg-foreground text-background" : "bg-card text-muted-foreground"}`}
+              >
+                {option.label}
+              </Link>
+            ))}
+          </div>
+          <CategoryRail activeKey={category?.slug ?? "all"}>
             <Link
               to="/tools"
               search={{
                 ...(search.q ? { q: search.q } : {}),
                 ...(search.sort ? { sort: search.sort } : {}),
               }}
-              className="rounded-full border px-3 py-1.5 text-xs"
+              resetScroll={false}
+              aria-current={!category ? "true" : undefined}
+              data-selected={!category}
+              className="category-tab"
             >
-              All categories
+              All tools
             </Link>
-          ) : null}
+            {registry.getCategories().map((item) => (
+              <Link
+                key={item.slug}
+                to="/tools"
+                search={{
+                  ...(search.q ? { q: search.q } : {}),
+                  ...(search.sort ? { sort: search.sort } : {}),
+                  category: item.slug,
+                }}
+                resetScroll={false}
+                aria-current={category?.slug === item.slug ? "true" : undefined}
+                data-selected={category?.slug === item.slug}
+                className="category-tab"
+              >
+                {item.name}
+                <span className="category-tab-count">{registry.getCategoryCount(item.slug)}</span>
+              </Link>
+            ))}
+          </CategoryRail>
         </div>
       }
     />

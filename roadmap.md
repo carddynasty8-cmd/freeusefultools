@@ -1,4 +1,5 @@
 # Current work
+- [x] Add category tabs to The Toolbox sorting page; check categories with both sorting options on phone and desktop.
 - [x] Improve phone category touch targets and scrolling; verify swipe, arrow controls, selection, and desktop layout.
 - [x] Apply the chosen #2 privacy note throughout the site and check phone layouts.
 - [x] Emphasize tool category headings with subtle distinct colour accents; check both themes.
