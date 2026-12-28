@@ -90,6 +90,7 @@
   --background: oklch(0.985 0.004 290);
   --foreground: oklch(0.21 0.02 290);
   --card: oklch(1 0 0);
+  --category-heading-shade: oklch(1 0 0);
   --card-foreground: oklch(0.21 0.02 290);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
@@ -133,6 +134,7 @@
   --background: oklch(0.155 0.025 290);
   --foreground: oklch(0.97 0.005 290);
   --card: oklch(0.205 0.028 290);
+  --category-heading-shade: oklch(1 0 0);
   --card-foreground: oklch(0.97 0.005 290);
   --popover: oklch(0.22 0.03 290);
   --popover-foreground: oklch(0.97 0.005 290);
@@ -221,7 +223,7 @@
 /* App-style browser: the tool list and the working tool always share one screen. */
 .tool-browser { padding: 1.25rem 1rem; }
 .tool-directory-header { padding-bottom: 1rem; }
-.tool-group-title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.5rem; margin-bottom: 0.75rem; padding: 0.55rem 0.75rem; color: var(--foreground); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.015em; }
+.tool-group-title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.5rem; margin-bottom: 0.75rem; padding: 0.55rem 0.75rem; border-left: 3px solid color-mix(in oklch, var(--category-heading-shade) 65%, var(--foreground)); border-radius: 0.65rem; background: linear-gradient(90deg, color-mix(in oklch, var(--category-heading-shade) 12%, transparent), color-mix(in oklch, var(--category-heading-shade) 3%, transparent)); color: var(--foreground); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.015em; }
 .tool-group-count { position: relative; font-size: 0.7rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .tool-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
 .tool-browser-card { display: flex; flex-direction: column; height: 100%; min-height: 10.5rem; border-radius: 1.4rem; padding: 1rem; transition: background-color 150ms, box-shadow 150ms; }
