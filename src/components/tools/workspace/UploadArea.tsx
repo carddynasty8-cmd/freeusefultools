@@ -49,12 +49,12 @@ export function UploadArea({
       onDragLeave={() => setDragging(false)}
       onDrop={onDrop}
       className={cn(
-        "flex flex-col items-center justify-center rounded-2xl border-2 border-dashed bg-muted px-6 py-12 text-center transition-colors",
+        "flex flex-col items-center justify-center rounded-3xl border-2 border-dashed bg-muted bg-stripes px-6 py-12 text-center transition-colors",
         dragging ? "border-primary bg-accent" : "border-border",
         disabled && "opacity-60",
       )}
     >
-      <span className="flex size-12 items-center justify-center rounded-xl bg-background text-primary shadow-card">
+      <span className="flex size-14 items-center justify-center rounded-full bg-background text-primary shadow-card">
         <UploadCloud className="size-6" aria-hidden="true" />
       </span>
       <p className="mt-4 text-base font-semibold text-foreground">{title}</p>

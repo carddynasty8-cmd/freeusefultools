@@ -10,7 +10,7 @@ const linkClass =
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t bg-muted">
+    <footer className="mt-20 border-t bg-card/50">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-8 px-4 py-12 sm:px-6 lg:grid-cols-5 lg:px-8">
         <div className="col-span-2">
           <Logo />
@@ -30,7 +30,7 @@ export function SiteFooter() {
             href={brand.supportUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="mt-4 inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-2xl bg-primary bg-brand-gradient px-5 py-3 text-sm font-semibold text-primary-foreground transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <Coffee className="size-4" aria-hidden="true" />
             Buy me a coffee

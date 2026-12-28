@@ -36,7 +36,7 @@ use the editor.
 - **Registry is the only source of tools.** `src/data/tools.ts` and `src/data/categories.ts`, read through `src/lib/registry.ts`. Never hard-code a tool list, count or tool URL elsewhere. Why: adding a tool must be a one-entry change.
 - **Availability and access are separate fields** on a tool (`availability`, `access`, `premiumFeatures`). Why: a tool can be available while some features are Premium.
 - **Working tools** are composed from `src/components/tools/workspace/*` and registered in `src/components/tools/implementations.ts`; unregistered tools render `ComingSoonPanel`. Never render non-working controls. Why: no fake interfaces.
-- **Branding** lives in `src/config/brand.ts` and the tokens in `src/styles.css`; components use semantic tokens only. Light theme only.
+- **Branding** lives in `src/config/brand.ts` and the tokens in `src/styles.css`; components use semantic tokens only. Dark is the default theme (`dark` class on `<html>`, `.dark` tokens); the sidebar toggle switches to the light `:root` tokens and stores the choice in `localStorage`. Why: owner asked for the dark sidebar-and-cards look.
 - **Page metadata** goes through `seo()` in `src/lib/seo.ts`.
 - **Local PDF and archive processing.** Load PDF.js with its bundled worker, pdf-lib and fflate from browser handlers or effects; never use a remote worker or upload documents. Why: standalone portability and on-device processing.
 - **`/admin` is unprotected.** Unlinked and noindex is not security: no sensitive data or working management actions there until auth exists. `__root.tsx` skips the site header and footer for `/admin`.
@@ -44,3 +44,4 @@ use the editor.
 - **Links between tools in copy** are `[[tool-slug]]` tokens in `src/data/companions.ts` and category `tasks`, rendered by `LinkedText`; never write a tool name or URL into that copy. Why: names and links must follow the registry.
 - **Rendered user HTML is sanitized.** Markdown (`marked`) and pasted HTML go through DOMPurify in `src/components/tools/text-tools/markdown.ts` before any `dangerouslySetInnerHTML`; `turndown` is loaded on demand in the browser. Why: visitor text must never run script on the page.
 - **Regex execution stays in a terminable browser worker.** Never fall back to running visitor patterns on the UI thread. Why: pathological expressions must time out without freezing the page.
+- **Site navigation** is one list, `src/components/navigation/SidebarNav.tsx`, shown in the fixed sidebar at `xl` and in the `MobileNav` sheet below it. Why: the two menus must never drift apart.

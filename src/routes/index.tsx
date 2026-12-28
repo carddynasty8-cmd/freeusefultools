@@ -62,9 +62,9 @@ function HomePage() {
 
   return (
     <>
-      <section className="border-b bg-muted">
+      <section className="border-b border-border/60">
         <PageContainer className="py-16 text-center sm:py-24">
-          <p className="mx-auto inline-flex items-center rounded-full border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
+          <p className="mx-auto inline-flex items-center rounded-full border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
             {registry.getToolCount()} tools across {categories.length} categories
           </p>
           <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold text-foreground sm:text-5xl lg:text-6xl">

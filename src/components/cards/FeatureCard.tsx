@@ -10,8 +10,8 @@ export function FeatureCard({
   description: string;
 }) {
   return (
-    <div className="rounded-2xl border bg-card p-6">
-      <span className="flex size-10 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+    <div className="rounded-3xl border border-border/60 bg-card p-6">
+      <span className="flex size-10 items-center justify-center rounded-xl bg-accent text-accent-foreground">
         <Icon className="size-5" aria-hidden="true" />
       </span>
       <h3 className="mt-4 text-base font-semibold text-foreground">{title}</h3>

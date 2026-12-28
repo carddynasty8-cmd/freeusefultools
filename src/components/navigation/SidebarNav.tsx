@@ -1,0 +1,105 @@
+import { Link } from "@tanstack/react-router";
+import { Coffee, ExternalLink, Home, LayoutGrid, ShieldCheck } from "lucide-react";
+
+import { getCategoryNavItems } from "@/components/navigation/nav-items";
+import { ThemeToggle } from "@/components/navigation/ThemeToggle";
+import { brand } from "@/config/brand";
+import { registry } from "@/lib/registry";
+
+const itemClass =
+  "flex min-h-11 items-center gap-3 rounded-2xl px-3.5 text-[0.95rem] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40 data-[status=active]:bg-foreground data-[status=active]:text-background data-[status=active]:shadow-card-hover";
+const countClass = "ml-auto text-xs tabular-nums opacity-70";
+const headingClass = "mt-5 px-3.5 pb-1 text-xs font-semibold text-muted-foreground";
+
+/** The site's navigation list, shared by the desktop sidebar and the phone menu. */
+export function SidebarNav({ label, onNavigate }: { label: string; onNavigate?: () => void }) {
+  const click = onNavigate ? { onClick: onNavigate } : {};
+
+  return (
+    <nav aria-label={label} className="flex shrink-0 grow flex-col gap-1">
+      <Link to="/" {...click} className={itemClass} activeOptions={{ exact: true, includeSearch: false }}>
+        <Home className="size-5 shrink-0" aria-hidden="true" />
+        Home
+      </Link>
+      <Link
+        to="/tools"
+        {...click}
+        className={`${itemClass} border border-primary/35 bg-primary/10 font-semibold text-foreground`}
+        activeOptions={{ exact: true, includeSearch: false }}
+      >
+        <LayoutGrid className="size-5 shrink-0" aria-hidden="true" />
+        The Toolbox
+        <span className={countClass}>
+          {registry.getToolCount()}
+          <span className="sr-only"> tools</span>
+        </span>
+      </Link>
+
+      <p className={headingClass}>Categories</p>
+      {getCategoryNavItems().map((item) => {
+        const Icon = item.icon;
+        return (
+          <Link
+            key={item.slug}
+            to="/category/$slug"
+            params={{ slug: item.slug }}
+            {...click}
+            className={itemClass}
+          >
+            <Icon className="size-5 shrink-0" aria-hidden="true" />
+            <span className="min-w-0 truncate">{item.label}</span>
+            <span className={countClass}>
+              {registry.getCategoryCount(item.slug)}
+              <span className="sr-only"> tools</span>
+            </span>
+          </Link>
+        );
+      })}
+
+      <p className={headingClass}>Popular</p>
+      {registry.getPopularTools(3).map((tool) => {
+        const Icon = tool.icon;
+        return (
+          <Link
+            key={tool.slug}
+            to="/tools/$slug"
+            params={{ slug: tool.slug }}
+            {...click}
+            className={itemClass}
+          >
+            <Icon className="size-5 shrink-0" aria-hidden="true" />
+            <span className="min-w-0 truncate">{tool.name}</span>
+          </Link>
+        );
+      })}
+
+      <div className="my-3 border-t border-border/60" />
+      <Link to="/pricing" {...click} className={itemClass}>
+        Pricing
+      </Link>
+      <a
+        href={brand.supportUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        {...click}
+        className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-primary bg-brand-gradient px-3 py-3 text-sm font-semibold text-primary-foreground transition-[filter] hover:brightness-110 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40"
+      >
+        <Coffee className="size-4 shrink-0" aria-hidden="true" />
+        Buy me a coffee
+        <ExternalLink className="size-4 shrink-0" aria-hidden="true" />
+        <span className="sr-only">(opens in a new tab)</span>
+      </a>
+
+      <div className="mt-auto pt-5">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-2xl bg-card p-4">
+          <ShieldCheck className="mt-0.5 size-5 text-primary" aria-hidden="true" />
+          <p className="text-sm text-muted-foreground">
+            <span className="block font-semibold text-foreground">Private by design</span>
+            Your files stay on your device. Nothing is uploaded.
+          </p>
+        </div>
+        <ThemeToggle className={`${itemClass} mt-2 w-full`} />
+      </div>
+    </nav>
+  );
+}

@@ -22,9 +22,9 @@ export function ResultPreview({
   errorMessage = "Something went wrong. Please try again.",
 }: ResultPreviewProps) {
   return (
-    <section aria-label="Result" aria-live="polite" className="rounded-2xl border bg-card p-5">
+    <section aria-label="Result" aria-live="polite" className="rounded-3xl border border-border/60 bg-card p-5">
       <h2 className="font-sans text-sm font-semibold tracking-normal text-foreground">Result</h2>
-      <div className="mt-4 flex min-h-48 flex-col items-center justify-center rounded-xl bg-muted p-4 text-center">
+      <div className="mt-4 flex min-h-48 flex-col items-center justify-center rounded-2xl bg-muted p-4 text-center">
         {status === "idle" ? (
           <>
             <ImageIcon className="size-7 text-muted-foreground" aria-hidden="true" />

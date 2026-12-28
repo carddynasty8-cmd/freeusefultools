@@ -33,8 +33,8 @@ export const Route = createFileRoute("/tools/")({
 
 const chipClass =
   "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40";
-const chipOn = "border-primary bg-primary text-primary-foreground";
-const chipOff = "bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground";
+const chipOn = "border-transparent bg-foreground text-background";
+const chipOff = "bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground";
 
 function AllToolsPage() {
   const search = Route.useSearch();
@@ -76,7 +76,7 @@ function AllToolsPage() {
       <div className="mt-8 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
           <input
@@ -85,7 +85,7 @@ function AllToolsPage() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search tools by name"
             aria-label="Search tools"
-            className="h-11 w-full rounded-xl border border-input bg-background pl-10 pr-10 text-base text-foreground shadow-card placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/30 [&::-webkit-search-cancel-button]:hidden"
+            className="h-12 w-full rounded-full border border-input bg-card pl-11 pr-11 text-base text-foreground shadow-card placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/30 [&::-webkit-search-cancel-button]:hidden"
           />
           {query ? (
             <button
@@ -99,7 +99,7 @@ function AllToolsPage() {
           ) : null}
         </div>
 
-        <div role="group" aria-label="Sort tools" className="inline-flex rounded-xl border bg-muted p-1">
+        <div role="group" aria-label="Sort tools" className="inline-flex rounded-full border bg-card p-1">
           {(
             [
               { value: "popular", label: "Most popular" },
@@ -117,9 +117,9 @@ function AllToolsPage() {
               }}
               aria-current={sort === option.value ? "true" : undefined}
               className={cn(
-                "inline-flex min-h-9 flex-1 items-center justify-center rounded-lg px-3.5 text-sm font-medium transition-colors",
+                "inline-flex min-h-9 flex-1 items-center justify-center whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors",
                 sort === option.value
-                  ? "bg-background text-foreground shadow-card"
+                  ? "bg-foreground text-background shadow-card"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >

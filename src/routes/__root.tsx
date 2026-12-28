@@ -134,11 +134,17 @@ gtag('js', new Date());`,
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body className="antialiased">
+        {/* Dark is the default look; apply a saved light choice before the page paints. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}`,
+          }}
+        />
         {children}
         <Scripts />
       </body>

@@ -12,8 +12,8 @@ export function SearchField({ size = "md", className }: { size?: "md" | "lg"; cl
       onClick={openSearch}
       aria-label="Search tools"
       className={cn(
-        "flex w-full cursor-text items-center gap-3 rounded-xl border border-input bg-background text-left text-muted-foreground shadow-card transition-colors hover:border-primary/50 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40",
-        size === "lg" ? "h-14 px-5 text-base" : "h-10 px-3 text-sm",
+        "flex w-full cursor-text items-center gap-3 rounded-full border border-input bg-card text-left text-muted-foreground shadow-card transition-colors hover:border-primary/50 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40",
+        size === "lg" ? "h-14 px-6 text-base" : "h-11 px-4 text-sm",
         className,
       )}
     >
@@ -21,7 +21,7 @@ export function SearchField({ size = "md", className }: { size?: "md" | "lg"; cl
       <span className="min-w-0 flex-1 truncate">
         {size === "lg" ? "Search tools, e.g. “compress image” or “QR code”" : "Search tools"}
       </span>
-      <kbd className="hidden rounded-md border bg-muted px-1.5 py-0.5 font-sans text-xs text-muted-foreground sm:inline">
+      <kbd className="hidden rounded-full border bg-muted px-2 py-0.5 font-sans text-xs text-muted-foreground sm:inline">
         Ctrl K
       </kbd>
     </button>

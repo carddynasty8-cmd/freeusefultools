@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { SearchX } from "lucide-react";
+import { ArrowLeft, SearchX } from "lucide-react";
 
 import { EmptyState } from "@/components/common/EmptyState";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -58,6 +58,13 @@ function ToolPage() {
 
   return (
     <PageContainer className="py-8 sm:py-12">
+      <Link
+        to="/tools"
+        className="mb-5 inline-flex min-h-10 items-center gap-2 rounded-full bg-secondary px-4 text-sm font-medium text-secondary-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" />
+        All tools
+      </Link>
       <Breadcrumbs
         items={[
           {
