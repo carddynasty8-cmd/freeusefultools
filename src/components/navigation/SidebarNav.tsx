@@ -17,7 +17,12 @@ export function SidebarNav({ label, onNavigate }: { label: string; onNavigate?: 
 
   return (
     <nav aria-label={label} className="flex shrink-0 grow flex-col gap-1">
-      <Link to="/" {...click} className={itemClass} activeOptions={{ exact: true, includeSearch: false }}>
+      <Link
+        to="/"
+        {...click}
+        className={itemClass}
+        activeOptions={{ exact: true, includeSearch: false }}
+      >
         <Home className="size-5 shrink-0" aria-hidden="true" />
         Home
       </Link>
@@ -95,7 +100,9 @@ export function SidebarNav({ label, onNavigate }: { label: string; onNavigate?: 
           <ShieldCheck className="mt-0.5 size-5 text-primary" aria-hidden="true" />
           <p className="text-sm text-muted-foreground">
             <span className="block font-semibold text-foreground">Private by design</span>
-            Your files stay on your device. Nothing is uploaded.
+            Your files never leave your device. All editing and converting happens locally inside
+            your browser—no uploads, no servers, no accounts, and nothing saved after you close the
+            tab.
           </p>
         </div>
         <ThemeToggle className={`${itemClass} mt-2 w-full`} />
