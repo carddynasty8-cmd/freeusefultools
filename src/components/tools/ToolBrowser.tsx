@@ -98,23 +98,16 @@ export function ToolBrowser({
         </header>
         <div ref={directory} className="tool-directory-scroll">
           {groups.map((group) => (
-            <section
-              key={group.name}
-              className="tool-category-group mb-7"
-              data-tone={
-                Math.max(
-                  0,
-                  registry.getCategories().findIndex((category) => category.name === group.name),
-                ) + 1
-              }
-            >
-              <h2 className="tool-group-title">
-                <span>{group.name}</span>
-                <span className="tool-group-count">
-                  {group.tools.length}
-                  <span className="sr-only"> tools</span>
-                </span>
-              </h2>
+            <section key={group.name} className="tool-category-group mb-7">
+              {title === "The Toolbox" && !query.trim() ? (
+                <h2 className="tool-group-title">
+                  <span>{group.name}</span>
+                  <span className="tool-group-count">
+                    {group.tools.length}
+                    <span className="sr-only"> tools</span>
+                  </span>
+                </h2>
+              ) : null}
               <ul className="tool-card-grid">
                 {group.tools.map((tool) => {
                   const Icon = tool.icon;

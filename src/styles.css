@@ -127,14 +127,6 @@
   --gradient-primary: linear-gradient(135deg, oklch(0.5 0.25 285), oklch(0.58 0.25 305));
   --page-glow: oklch(0.52 0.24 290 / 0.1);
   --stripe: oklch(0.21 0.02 290 / 0.035);
-  --category-1: oklch(0.48 0.19 293);
-  --category-2: oklch(0.46 0.15 20);
-  --category-3: oklch(0.44 0.11 190);
-  --category-4: oklch(0.46 0.16 340);
-  --category-5: oklch(0.47 0.17 255);
-  --category-6: oklch(0.46 0.11 75);
-  --category-7: oklch(0.45 0.13 150);
-  --category-8: oklch(0.46 0.16 310);
 }
 
 .dark {
@@ -173,14 +165,6 @@
   --gradient-primary: linear-gradient(135deg, oklch(0.52 0.25 285), oklch(0.6 0.25 305));
   --page-glow: oklch(0.6 0.24 293 / 0.24);
   --stripe: oklch(1 0 0 / 0.03);
-  --category-1: oklch(0.8 0.13 293);
-  --category-2: oklch(0.8 0.12 20);
-  --category-3: oklch(0.8 0.1 190);
-  --category-4: oklch(0.8 0.12 340);
-  --category-5: oklch(0.8 0.11 255);
-  --category-6: oklch(0.83 0.12 75);
-  --category-7: oklch(0.8 0.12 150);
-  --category-8: oklch(0.8 0.12 310);
   color-scheme: dark;
 }
 
@@ -237,15 +221,7 @@
 /* App-style browser: the tool list and the working tool always share one screen. */
 .tool-browser { padding: 1.25rem 1rem; }
 .tool-directory-header { padding-bottom: 1rem; }
-.tool-category-group { --category-accent: var(--category-1); }
-.tool-category-group[data-tone="2"] { --category-accent: var(--category-2); }
-.tool-category-group[data-tone="3"] { --category-accent: var(--category-3); }
-.tool-category-group[data-tone="4"] { --category-accent: var(--category-4); }
-.tool-category-group[data-tone="5"] { --category-accent: var(--category-5); }
-.tool-category-group[data-tone="6"] { --category-accent: var(--category-6); }
-.tool-category-group[data-tone="7"] { --category-accent: var(--category-7); }
-.tool-category-group[data-tone="8"] { --category-accent: var(--category-8); }
-.tool-group-title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.5rem; margin-bottom: 0.75rem; padding: 0.55rem 0.75rem; border-left: 3px solid var(--category-accent); border-radius: 0 0.65rem 0.65rem 0; background: linear-gradient(to right, color-mix(in oklch, var(--category-accent) 12%, transparent), transparent); color: var(--category-accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.015em; }
+.tool-group-title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.5rem; margin-bottom: 0.75rem; padding: 0.55rem 0.75rem; color: var(--foreground); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.015em; }
 .tool-group-count { position: relative; font-size: 0.7rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .tool-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
 .tool-browser-card { display: flex; flex-direction: column; height: 100%; min-height: 10.5rem; border-radius: 1.4rem; padding: 1rem; transition: background-color 150ms, box-shadow 150ms; }
