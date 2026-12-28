@@ -217,3 +217,41 @@
   background-color: var(--color-primary);
   border-color: var(--color-background);
 }
+
+/* App-style browser: directory and workspace scroll independently on desktop. */
+.tool-browser { padding: 1.25rem 1rem; scroll-margin-top: 4rem; }
+.tool-directory-header { padding-bottom: 1.25rem; }
+.tool-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+.tool-browser-card { display: flex; flex-direction: column; height: 100%; min-height: 10.5rem; border-radius: 1.4rem; padding: 1rem; transition: background-color 150ms, box-shadow 150ms; }
+.tool-browser-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.tool-panel-shell { border: 1px solid var(--border); border-radius: 1.8rem; background: var(--card); overflow: hidden; }
+.tool-panel-scroll { padding: 1.25rem; container-type: inline-size; }
+.tool-panel { container-type: inline-size; }
+@container (max-width: 640px) {
+  .tool-panel .grid:is([class*="sm:grid-cols-"], [class*="md:grid-cols-"], [class*="lg:grid-cols-"], [class*="xl:grid-cols-"]) { grid-template-columns: minmax(0, 1fr); }
+  .tool-panel [class*="sm:col-span-"], .tool-panel [class*="lg:col-span-"] { grid-column: auto; }
+  .tool-panel [class*="sm:flex-row"] { flex-direction: column; }
+  .tool-panel-scroll > div > section > ol.grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1279px) {
+  .tool-panel-shell { display: none; }
+  .has-selected-tool .tool-directory { display: none; }
+  .has-selected-tool .tool-panel-shell { display: block; }
+}
+@media (min-width: 1280px) {
+  .tool-browser { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 40%); gap: 1.5rem; height: 100dvh; min-height: 640px; padding: 1.5rem 1.5rem 1.5rem 0.75rem; }
+  .tool-directory { display: flex; flex-direction: column; min-height: 0; }
+  .tool-directory-header { flex-shrink: 0; }
+  .tool-directory-scroll { min-height: 0; overflow-y: auto; padding: 0.25rem 0.7rem 1rem 0.25rem; scrollbar-width: thin; }
+  .tool-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tool-panel-shell { display: flex; flex-direction: column; min-height: 0; }
+  .tool-panel-scroll { min-height: 0; overflow-y: auto; scrollbar-width: thin; overscroll-behavior-y: contain; }
+}
+@media (min-width: 1600px) {
+  .tool-browser { grid-template-columns: minmax(0, 1fr) minmax(400px, 36%); }
+  .tool-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.expanded-tool .tool-directory { display: none; }
+.expanded-tool { display: block; }
+.expanded-tool .tool-panel-shell { display: flex; max-width: 1100px; height: 100%; margin-inline: auto; }
+.expanded-tool .tool-panel { container-type: normal; }

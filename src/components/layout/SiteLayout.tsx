@@ -5,7 +5,6 @@ import { Logo } from "@/components/common/Logo";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SidebarNav } from "@/components/navigation/SidebarNav";
-import { SearchField } from "@/components/search/SearchTrigger";
 import { brand } from "@/config/brand";
 
 /** Sidebar (top bar and menu on smaller screens), page content and footer for every public page. */
@@ -18,7 +17,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col gap-5 overflow-y-auto border-r border-border/60 p-5 xl:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col gap-5 overflow-y-auto p-4 xl:flex">
         <Link
           to="/"
           aria-label={`${brand.name} home`}
@@ -26,10 +25,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         >
           <Logo showFreeToolsLabel />
         </Link>
-        <SearchField className="shrink-0" />
         <SidebarNav label="Main" />
       </aside>
-      <div className="flex min-w-0 flex-1 flex-col xl:pl-72">
+      <div className="flex min-w-0 flex-1 flex-col xl:pl-60">
         <SiteHeader />
         <main id="main" className="flex-1">
           {children}

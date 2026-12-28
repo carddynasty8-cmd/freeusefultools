@@ -1,0 +1,225 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowLeft, ArrowUpRight, Maximize2, Minimize2, Search, ShieldCheck } from "lucide-react";
+import { useEffect, useRef, type ReactNode } from "react";
+
+import { getToolImplementation } from "@/components/tools/implementations";
+import { ComingSoonPanel } from "@/components/tools/ComingSoonPanel";
+import { HowItWorks, NextSteps, ToolFaq } from "@/components/tools/ToolInfoSections";
+import { registry, getToolSteps, getToolFaq, getToolCompanions } from "@/lib/registry";
+import type { Tool } from "@/types/tool";
+
+/** Presentation only: every workspace is the existing registered implementation. */
+export function ToolBrowser({
+  title,
+  tools,
+  selectedSlug,
+  query = "",
+  onQuery,
+  renderToolLink,
+  renderBackLink,
+  renderExpandLink,
+  toolbar,
+  toolPage = false,
+  expanded = false,
+}: {
+  title: string;
+  tools: Tool[];
+  selectedSlug?: string | undefined;
+  query?: string | undefined;
+  onQuery: (value: string) => void;
+  renderToolLink: (
+    tool: Tool,
+    children: ReactNode,
+    className: string,
+    active: boolean,
+  ) => ReactNode;
+  renderBackLink: (children: ReactNode, className: string) => ReactNode;
+  renderExpandLink: (tool: Tool, children: ReactNode, className: string) => ReactNode;
+  toolbar?: ReactNode;
+  toolPage?: boolean;
+  expanded?: boolean;
+}) {
+  const selected = (selectedSlug ? registry.getTool(selectedSlug) : undefined) ?? tools[0];
+  const Implementation = selected ? getToolImplementation(selected) : undefined;
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (panel.current) panel.current.scrollTop = 0;
+    if (selectedSlug && window.matchMedia("(max-width: 1279px)").matches) {
+      panel.current
+        ?.closest(".tool-browser")
+        ?.scrollIntoView({ behavior: "instant", block: "start" });
+    }
+  }, [selected?.slug, selectedSlug]);
+  const groups =
+    query.trim() || title !== "The Toolbox"
+      ? [{ name: query.trim() ? "Search results" : title, tools }]
+      : registry
+          .getCategories()
+          .map((category) => ({
+            name: category.name,
+            tools: tools.filter((tool) => tool.category === category.slug),
+          }))
+          .filter((group) => group.tools.length);
+
+  return (
+    <div
+      className={`tool-browser ${selectedSlug ? "has-selected-tool" : ""} ${expanded ? "expanded-tool" : ""}`}
+    >
+      <section aria-label="Browse tools" className="tool-directory min-w-0">
+        <header className="tool-directory-header">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+            {toolPage ? (
+              <h2 className="text-3xl font-semibold">{title}</h2>
+            ) : (
+              <h1 className="text-3xl font-semibold">{title}</h1>
+            )}
+            <span className="rounded-full border bg-card px-3 py-1 text-xs text-muted-foreground">
+              {tools.length} {tools.length === 1 ? "tool" : "tools"}
+            </span>
+          </div>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Free everyday tools. All in one place.
+          </p>
+          <div className="relative mt-5">
+            <Search
+              className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              aria-label="Search tools"
+              placeholder="Search for a tool…"
+              value={query}
+              onChange={(event) => onQuery(event.target.value)}
+              className="h-11 w-full rounded-full border bg-card pl-11 pr-4 text-sm placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+            />
+          </div>
+          {toolbar ? <div className="mt-4">{toolbar}</div> : null}
+        </header>
+        <div className="tool-directory-scroll">
+          {groups.map((group) => (
+            <section key={group.name} className="mb-7">
+              <h2 className="mb-3 text-xs font-semibold text-muted-foreground">{group.name}</h2>
+              <ul className="tool-card-grid">
+                {group.tools.map((tool) => {
+                  const Icon = tool.icon;
+                  const active = selected?.slug === tool.slug;
+                  return (
+                    <li key={tool.slug}>
+                      {renderToolLink(
+                        tool,
+                        <>
+                          <div className="flex items-center justify-between gap-2">
+                            <Icon className="size-4 opacity-80" aria-hidden="true" />
+                            <ArrowUpRight className="size-4 opacity-60" aria-hidden="true" />
+                          </div>
+                          <h3 className="mt-3 text-base font-semibold leading-snug">{tool.name}</h3>
+                          <p
+                            className={`mt-2 flex-1 text-xs leading-relaxed ${active ? "text-primary-foreground/85" : "text-muted-foreground"}`}
+                          >
+                            {tool.description}
+                          </p>
+                          <span className="mt-3 flex items-center justify-between gap-2 text-[0.65rem] font-medium">
+                            <span>Free</span>
+                            <span>{active ? "Selected" : "Use tool"}</span>
+                          </span>
+                        </>,
+                        `tool-browser-card ${active ? "bg-primary bg-brand-gradient text-primary-foreground shadow-card-hover" : "bg-card text-card-foreground hover:bg-secondary"}`,
+                        active,
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
+          {!tools.length ? (
+            <p
+              role="status"
+              className="rounded-2xl border bg-card p-6 text-sm text-muted-foreground"
+            >
+              No tools found. Try another search.
+            </p>
+          ) : null}
+        </div>
+      </section>
+      <section aria-label="Selected tool" className="tool-panel-shell min-w-0">
+        {selected ? (
+          <>
+            <div className="flex items-center justify-between gap-3 border-b px-5 py-3">
+              <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                <ShieldCheck className="size-4 text-primary" aria-hidden="true" />
+                Private · On your device
+              </span>
+              {renderExpandLink(
+                selected,
+                expanded ? (
+                  <Minimize2 className="size-4" aria-hidden="true" />
+                ) : (
+                  <Maximize2 className="size-4" aria-hidden="true" />
+                ),
+                "flex size-9 items-center justify-center rounded-full bg-secondary text-secondary-foreground hover:bg-accent",
+              )}
+            </div>
+            <div ref={panel} className="tool-panel-scroll">
+              {renderBackLink(
+                <>
+                  <ArrowLeft className="size-4" aria-hidden="true" />
+                  Back to tools
+                </>,
+                "mb-5 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground xl:hidden",
+              )}
+              <header id="tool-start" className="mb-6 scroll-mt-4">
+                {toolPage ? (
+                  <h1 className="text-2xl font-semibold">{selected.name}</h1>
+                ) : (
+                  <h2 className="text-2xl font-semibold">{selected.name}</h2>
+                )}
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {selected.description}
+                </p>
+              </header>
+              <div className="tool-panel" key={selected.slug}>
+                {Implementation ? (
+                  <Implementation tool={selected} />
+                ) : (
+                  <ComingSoonPanel
+                    tool={selected}
+                    category={registry.getCategory(selected.category)}
+                  />
+                )}
+              </div>
+              <div className="mt-10 space-y-8">
+                <HowItWorks title={`How to use ${selected.name}`} steps={getToolSteps(selected)} />
+                <NextSteps
+                  title={`What to do after using ${selected.name}`}
+                  items={getToolCompanions(selected)}
+                />
+                <ToolFaq items={getToolFaq(selected)} />
+                <section aria-label="Related tools">
+                  <h2 className="mb-4 text-xl font-semibold">Related tools</h2>
+                  <ul className="space-y-2">
+                    {registry.getRelatedTools(selected.slug).map((tool) => (
+                      <li key={tool.slug}>
+                        <Link
+                          to="/tools/$slug"
+                          params={{ slug: tool.slug }}
+                          className="flex items-center justify-between rounded-xl border p-3 text-sm hover:bg-secondary"
+                        >
+                          {tool.name}
+                          <ArrowUpRight className="size-4" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="p-6 text-sm text-muted-foreground">Choose a tool to get started.</div>
+        )}
+      </section>
+    </div>
+  );
+}

@@ -7,7 +7,7 @@ import { brand } from "@/config/brand";
 import { registry } from "@/lib/registry";
 
 const itemClass =
-  "flex min-h-11 items-center gap-3 rounded-2xl px-3.5 text-[0.95rem] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40 data-[status=active]:bg-foreground data-[status=active]:text-background data-[status=active]:shadow-card-hover";
+  "flex min-h-11 items-center gap-2.5 rounded-2xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40 data-[status=active]:bg-foreground data-[status=active]:text-background data-[status=active]:shadow-card-hover";
 const countClass = "ml-auto text-xs tabular-nums opacity-70";
 const headingClass = "mt-5 px-3.5 pb-1 text-xs font-semibold text-muted-foreground";
 
@@ -47,7 +47,7 @@ export function SidebarNav({ label, onNavigate }: { label: string; onNavigate?: 
             className={itemClass}
           >
             <Icon className="size-5 shrink-0" aria-hidden="true" />
-            <span className="min-w-0 truncate">{item.label}</span>
+            <span className="min-w-0 leading-snug">{item.label}</span>
             <span className={countClass}>
               {registry.getCategoryCount(item.slug)}
               <span className="sr-only"> tools</span>
@@ -68,7 +68,7 @@ export function SidebarNav({ label, onNavigate }: { label: string; onNavigate?: 
             className={itemClass}
           >
             <Icon className="size-5 shrink-0" aria-hidden="true" />
-            <span className="min-w-0 truncate">{tool.name}</span>
+            <span className="min-w-0 leading-snug">{tool.name}</span>
           </Link>
         );
       })}

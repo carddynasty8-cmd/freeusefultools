@@ -1,6 +1,5 @@
 # Current work
-- [x] Build the original 20 requested tools: six calculators, four PDF tools, two image tools, two design tools, two utilities and four text/data tools.
-- [x] Register all 20 with descriptions, steps, FAQs, companion links and category guides; retain all existing tool addresses.
-- [x] Try every new tool at phone and desktop sizes; check signed, reordered and invoice PDF downloads.
-- [x] Verify signature dragging, regex timeout and recovery, clear input instructions and mobile amount layout.
-- [x] Run the regression tests and check the site builds without errors.
+- [x] Replace the listing layout with a shared middle tool browser and live right-hand workspace.
+- [x] Apply the layout to the homepage, directory, categories and direct tool pages without changing tool functions or metadata.
+- [x] Check desktop and phone navigation, tool switching, search, image and PDF downloads, restart scrolling, light theme and input-preserving full-width mode; open all 88 direct tool pages and eight categories at both sizes.
+- [x] Run all 371 tests and check the latest build result; save the changes.

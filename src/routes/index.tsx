@@ -1,20 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MonitorSmartphone, MousePointerClick, ShieldCheck, UserX, Zap } from "lucide-react";
+import { MonitorSmartphone, MousePointerClick, ShieldCheck, UserX, Zap } from "lucide-react";
 
 import { CategoryCard } from "@/components/cards/CategoryCard";
 import { FeatureCard } from "@/components/cards/FeatureCard";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { PageContainer } from "@/components/layout/PageContainer";
-import { SearchField } from "@/components/search/SearchTrigger";
-import { ToolGrid } from "@/components/tools/ToolGrid";
-import { Button } from "@/components/ui/button";
+import { ToolBrowser } from "@/components/tools/ToolBrowser";
 import { brand } from "@/config/brand";
 import { registry } from "@/lib/registry";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  validateSearch: (search: Record<string, unknown>): { category?: string } =>
-    typeof search["category"] === "string" ? { category: search["category"] } : {},
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { category?: string; q?: string; tool?: string; full?: boolean } => ({
+    ...(typeof search["category"] === "string" ? { category: search["category"] } : {}),
+    ...(typeof search["q"] === "string" ? { q: search["q"] } : {}),
+    ...(typeof search["tool"] === "string" ? { tool: search["tool"] } : {}),
+    ...(search["full"] === true ? { full: true } : {}),
+  }),
   head: () => ({
     links: [{ rel: "canonical", href: `${brand.siteUrl}/` }],
     meta: seo({
@@ -54,120 +58,123 @@ const REASONS = [
 ];
 
 function HomePage() {
-  const { category: categorySlug } = Route.useSearch();
-  const selectedCategory = categorySlug ? registry.getCategory(categorySlug) : undefined;
-  const popular = registry.getPopularTools();
-  const displayedTools = selectedCategory ? registry.getToolsByCategory(selectedCategory.slug) : popular;
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const selectedCategory = search.category ? registry.getCategory(search.category) : undefined;
   const categories = registry.getCategories();
-
+  const matched = search.q?.trim()
+    ? registry.searchTools(search.q)
+    : registry.sortTools(registry.getAllTools(), "popular");
+  const displayedTools = selectedCategory
+    ? matched.filter((tool) => registry.categoriesOf(tool).includes(selectedCategory.slug))
+    : matched;
   return (
     <>
-      <section className="border-b border-border/60">
-        <PageContainer className="py-16 text-center sm:py-24">
-          <p className="mx-auto inline-flex items-center rounded-full border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-            {registry.getToolCount()} tools across {categories.length} categories
-          </p>
-          <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold text-foreground sm:text-5xl lg:text-6xl">
-            <span className="block">Everything you need.</span>
-            <span className="block text-primary">All in one place.</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
-            {brand.description}
-          </p>
-          <div className="mx-auto mt-8 max-w-xl">
-            <SearchField size="lg" />
-          </div>
-          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button asChild size="lg">
-              <Link to="/tools">
-                Explore The Toolbox
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
-          </div>
-        </PageContainer>
-      </section>
-
-      <section id="popular" className="scroll-mt-20 pt-8 sm:pt-12">
-        <PageContainer>
-          <nav aria-label="Tool categories" className="mb-10">
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Browse categories</p>
-              <p className="text-xs text-muted-foreground"><span className="sm:hidden">Swipe to browse</span><span className="hidden sm:inline">Scroll to browse</span></p>
-            </div>
-            <div className="relative overflow-x-auto border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <ul className="flex w-max min-w-full">
-              <li className="shrink-0 sm:flex-1">
-                <Link
-                  to="/"
-                  search={{}}
-                  resetScroll={false}
-                  aria-current={!selectedCategory ? "true" : undefined}
-                  className={`flex min-h-14 items-center justify-center gap-2.5 whitespace-nowrap border-b-2 px-5 py-4 text-sm font-medium transition-colors hover:border-primary hover:bg-accent/40 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${!selectedCategory ? "border-primary text-primary" : "border-transparent text-muted-foreground"}`}
-                >
-                  Popular
-                </Link>
-              </li>
-              {categories.map((category) => {
-                const Icon = category.icon;
-                return (
-                  <li key={category.slug} className="shrink-0 sm:flex-1">
-                    <Link
-                      to="/"
-                      search={{ category: category.slug }}
-                      resetScroll={false}
-                      aria-current={selectedCategory?.slug === category.slug ? "true" : undefined}
-                      className={`flex min-h-14 items-center justify-center gap-2.5 whitespace-nowrap border-b-2 px-5 py-4 text-sm font-medium transition-colors hover:border-primary hover:bg-accent/40 hover:text-primary focus-visible:border-primary focus-visible:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${selectedCategory?.slug === category.slug ? "border-primary text-primary" : "border-transparent text-muted-foreground"}`}
-                    >
-                      <Icon className="size-4 shrink-0" aria-hidden="true" />
-                      {category.name}
-                      <span className="rounded-md bg-muted px-1.5 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">
-                        {registry.getCategoryCount(category.slug)}
-                        <span className="sr-only"> tools</span>
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-            </div>
-          </nav>
-          <SectionHeading
-            title={selectedCategory?.name ?? "Popular tools"}
-            description={selectedCategory?.description ?? "The tools people reach for most."}
-            action={
-              <Button asChild variant="ghost">
-                <Link to="/tools">
-                  View all tools
-                  <ArrowRight aria-hidden="true" />
-                </Link>
-              </Button>
-            }
-          />
-          <div className="mt-8">
-            <ToolGrid tools={displayedTools} />
-          </div>
-        </PageContainer>
-      </section>
-
-      {!selectedCategory && <section className="pt-16 sm:pt-20">
-        <PageContainer>
-          <SectionHeading
-            title="Browse by category"
-            description="Find the right tool for the job."
-          />
-          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ToolBrowser
+        title={selectedCategory?.name ?? "The Toolbox"}
+        tools={displayedTools}
+        selectedSlug={search.tool}
+        query={search.q}
+        expanded={search.full === true}
+        onQuery={(q) => {
+          void navigate({
+            to: ".",
+            search: (prev) => {
+              const next = { ...prev };
+              if (q) next.q = q;
+              else delete next.q;
+              return next;
+            },
+            replace: true,
+            resetScroll: false,
+          });
+        }}
+        renderExpandLink={(tool, children, className) => (
+          <Link
+            to="/"
+            search={{ ...search, tool: tool.slug, full: !search.full }}
+            resetScroll={false}
+            className={className}
+            aria-label={search.full ? "Collapse tool" : "Expand tool"}
+          >
+            {children}
+          </Link>
+        )}
+        renderToolLink={(tool, children, className, active) => (
+          <Link
+            to="/"
+            search={{ ...search, tool: tool.slug, full: false }}
+            resetScroll={false}
+            className={className}
+            aria-label={`Use ${tool.name}`}
+            aria-current={active ? "true" : undefined}
+          >
+            {children}
+          </Link>
+        )}
+        renderBackLink={(children, className) => (
+          <Link
+            to="/"
+            search={{
+              ...(search.q ? { q: search.q } : {}),
+              ...("category" in search && search.category ? { category: search.category } : {}),
+              ...("sort" in search && search.sort ? { sort: search.sort } : {}),
+            }}
+            resetScroll={false}
+            className={className}
+          >
+            {children}
+          </Link>
+        )}
+        toolbar={
+          <nav
+            aria-label="Tool categories"
+            className="flex gap-4 overflow-x-auto pb-2 text-xs [scrollbar-width:thin]"
+          >
+            <Link
+              to="/"
+              search={{ ...(search.q ? { q: search.q } : {}) }}
+              resetScroll={false}
+              className={`shrink-0 border-b-2 pb-1 ${!selectedCategory ? "border-primary text-foreground" : "border-transparent text-muted-foreground"}`}
+            >
+              All tools
+            </Link>
             {categories.map((category) => (
-              <li key={category.slug}>
-                <CategoryCard
-                  category={category}
-                  count={registry.getCategoryCount(category.slug)}
-                />
-              </li>
+              <Link
+                key={category.slug}
+                to="/"
+                search={{ ...(search.q ? { q: search.q } : {}), category: category.slug }}
+                resetScroll={false}
+                className={`shrink-0 border-b-2 pb-1 ${selectedCategory?.slug === category.slug ? "border-primary text-foreground" : "border-transparent text-muted-foreground"}`}
+              >
+                {category.name}{" "}
+                <span className="opacity-60">{registry.getCategoryCount(category.slug)}</span>
+              </Link>
             ))}
-          </ul>
-        </PageContainer>
-      </section>}
+          </nav>
+        }
+      />
+
+      {!selectedCategory && !search.tool && (
+        <section className="pt-16 sm:pt-20">
+          <PageContainer>
+            <SectionHeading
+              title="Browse by category"
+              description="Find the right tool for the job."
+            />
+            <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {categories.map((category) => (
+                <li key={category.slug}>
+                  <CategoryCard
+                    category={category}
+                    count={registry.getCategoryCount(category.slug)}
+                  />
+                </li>
+              ))}
+            </ul>
+          </PageContainer>
+        </section>
+      )}
 
       <section className="pt-16 sm:pt-20">
         <PageContainer>

@@ -1,19 +1,19 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, SearchX } from "lucide-react";
+import { SearchX } from "lucide-react";
 
 import { EmptyState } from "@/components/common/EmptyState";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { PageContainer } from "@/components/layout/PageContainer";
-import { ComingSoonPanel } from "@/components/tools/ComingSoonPanel";
-import { getToolImplementation } from "@/components/tools/implementations";
-import { HowItWorks, NextSteps, RelatedTools, ToolFaq } from "@/components/tools/ToolInfoSections";
-import { ToolPageHeader } from "@/components/tools/ToolPageHeader";
+import { ToolBrowser } from "@/components/tools/ToolBrowser";
 import { Button } from "@/components/ui/button";
 import { brand } from "@/config/brand";
-import { getToolCompanions, getToolFaq, getToolSteps, registry } from "@/lib/registry";
+import { getToolFaq, registry } from "@/lib/registry";
 import { seo, serializeJsonLd, toolStructuredData } from "@/lib/seo";
 
 export const Route = createFileRoute("/tools/$slug")({
+  validateSearch: (search: Record<string, unknown>): { full?: boolean; q?: string } => ({
+    ...(search["full"] === true ? { full: true } : {}),
+    ...(typeof search["q"] === "string" ? { q: search["q"] } : {}),
+  }),
   loader: ({ params }) => {
     const tool = registry.getTool(params.slug);
     if (!tool) throw notFound();
@@ -37,10 +37,12 @@ export const Route = createFileRoute("/tools/$slug")({
         })
       : seo({ title: "Tool not found", description: "This tool does not exist.", noindex: true }),
     links: loaderData ? [{ rel: "canonical", href: loaderData.url }] : [],
-    scripts: loaderData ? toolStructuredData(loaderData, loaderData.faq, loaderData.url).map((data) => ({
-      type: "application/ld+json",
-      children: serializeJsonLd(data),
-    })) : [],
+    scripts: loaderData
+      ? toolStructuredData(loaderData, loaderData.faq, loaderData.url).map((data) => ({
+          type: "application/ld+json",
+          children: serializeJsonLd(data),
+        }))
+      : [],
   }),
   component: ToolPage,
   notFoundComponent: ToolNotFound,
@@ -49,70 +51,67 @@ export const Route = createFileRoute("/tools/$slug")({
 
 function ToolPage() {
   const { slug } = Route.useParams();
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
   const tool = registry.getTool(slug);
   if (!tool) return <ToolNotFound />;
 
-  const category = registry.getCategory(tool.category);
-  const Implementation = getToolImplementation(tool);
-  const comingSoon = !Implementation;
-
   return (
-    <PageContainer className="py-8 sm:py-12">
-      <Link
-        to="/tools"
-        className="mb-5 inline-flex min-h-10 items-center gap-2 rounded-full bg-secondary px-4 text-sm font-medium text-secondary-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40"
-      >
-        <ArrowLeft className="size-4" aria-hidden="true" />
-        All tools
-      </Link>
-      <Breadcrumbs
-        items={[
-          {
-            label: "Home",
-            link: (children, className) => (
-              <Link to="/" className={className}>
-                {children}
-              </Link>
-            ),
+    <ToolBrowser
+      title="The Toolbox"
+      toolPage
+      expanded={search.full === true}
+      tools={
+        search.q?.trim()
+          ? registry.searchTools(search.q)
+          : registry.sortTools(registry.getAllTools(), "popular")
+      }
+      selectedSlug={tool.slug}
+      query={search.q}
+      onQuery={(q) => {
+        void navigate({
+          to: ".",
+          search: (prev) => {
+            const next = { ...prev };
+            if (q) next.q = q;
+            else delete next.q;
+            return next;
           },
-          ...(category
-            ? [
-                {
-                  label: category.name,
-                  link: (children: React.ReactNode, className: string) => (
-                    <Link to="/category/$slug" params={{ slug: category.slug }} className={className}>
-                      {children}
-                    </Link>
-                  ),
-                },
-              ]
-            : []),
-          { label: tool.name },
-        ]}
-      />
-
-      <div className="mt-6">
-        <ToolPageHeader tool={tool} />
-      </div>
-
-      <div className="mt-8">
-        {Implementation ? (
-          <Implementation tool={tool} />
-        ) : (
-          <ComingSoonPanel tool={tool} category={category} />
-        )}
-      </div>
-
-      <div className="mt-14 space-y-14">
-        <HowItWorks
-          title={comingSoon ? "How it will work" : `How to use ${tool.name}`}
-          steps={getToolSteps(tool)}
-        />
-        <NextSteps title={`What to do after using ${tool.name}`} items={getToolCompanions(tool)} />
-        <ToolFaq items={getToolFaq(tool)} />
-        <RelatedTools tools={registry.getRelatedTools(tool.slug)} />
-      </div>
-    </PageContainer>
+          replace: true,
+          resetScroll: false,
+        });
+      }}
+      renderToolLink={(entry, children, className, active) => (
+        <Link
+          to="/tools/$slug"
+          params={{ slug: entry.slug }}
+          search={{ ...(search.q ? { q: search.q } : {}) }}
+          resetScroll={false}
+          className={className}
+          aria-label={`Use ${entry.name}`}
+          aria-current={active ? "true" : undefined}
+        >
+          {children}
+        </Link>
+      )}
+      renderBackLink={(children, className) => (
+        <Link to="/tools" className={className}>
+          {children}
+        </Link>
+      )}
+      renderExpandLink={(entry, children, className) => (
+        <Link
+          to="/tools/$slug"
+          params={{ slug: entry.slug }}
+          search={{ ...search, full: !search.full }}
+          resetScroll={false}
+          className={className}
+          aria-label={search.full ? "Collapse tool" : "Expand tool"}
+        >
+          {children}
+        </Link>
+      )}
+    />
   );
 }
 

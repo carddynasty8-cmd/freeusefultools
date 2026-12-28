@@ -3,15 +3,21 @@ import { FolderSearch } from "lucide-react";
 
 import { EmptyState } from "@/components/common/EmptyState";
 import { LinkedText } from "@/components/common/LinkedText";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { PageContainer } from "@/components/layout/PageContainer";
-import { ToolGrid } from "@/components/tools/ToolGrid";
+import { ToolBrowser } from "@/components/tools/ToolBrowser";
 import { Button } from "@/components/ui/button";
 import { brand } from "@/config/brand";
 import { registry } from "@/lib/registry";
 import { categoryStructuredData, seo, serializeJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/category/$slug")({
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { q?: string; tool?: string; full?: boolean } => ({
+    ...(typeof search["q"] === "string" ? { q: search["q"] } : {}),
+    ...(typeof search["tool"] === "string" ? { tool: search["tool"] } : {}),
+    ...(search["full"] === true ? { full: true } : {}),
+  }),
   loader: ({ params }) => {
     const category = registry.getCategory(params.slug);
     if (!category) throw notFound();
@@ -59,92 +65,104 @@ function CategoryPage() {
   const category = registry.getCategory(slug);
   if (!category) return <CategoryNotFound />;
 
-  const Icon = category.icon;
-  const tools = registry.getToolsByCategory(category.slug);
-
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const tools = search.q?.trim()
+    ? registry
+        .searchTools(search.q)
+        .filter((tool) => registry.categoriesOf(tool).includes(category.slug))
+    : registry.getToolsByCategory(category.slug);
   return (
-    <PageContainer className="py-8 sm:py-12">
-      <Breadcrumbs
-        items={[
-          {
-            label: "Home",
-            link: (children, className) => (
-              <Link to="/" className={className}>
-                {children}
-              </Link>
-            ),
-          },
-          {
-            label: "The Toolbox",
-            link: (children, className) => (
-              <Link to="/tools" className={className}>
-                {children}
-              </Link>
-            ),
-          },
-          { label: category.name },
-        ]}
-      />
-
-      <header className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4 sm:gap-5">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground sm:size-14">
-          <Icon className="size-6 sm:size-7" aria-hidden="true" />
-        </span>
-        <div className="min-w-0">
-          <h1 className="text-3xl font-bold text-foreground sm:text-4xl">{category.name}</h1>
-          <p className="mt-2 max-w-2xl text-base text-muted-foreground sm:text-lg">
-            {category.description}
-          </p>
-          <p className="mt-3 text-sm font-medium text-muted-foreground">
-            {tools.length} {tools.length === 1 ? "tool" : "tools"}
-          </p>
-        </div>
-      </header>
-
-      <div className="mt-8">
-        {tools.length > 0 ? (
-          <ToolGrid tools={tools} />
-        ) : (
-          <EmptyState
-            icon={FolderSearch}
-            title="No tools here yet"
-            description="Tools in this category are on the way."
-            action={
-              <Button asChild variant="outline">
-                <Link to="/tools">Browse all tools</Link>
-              </Button>
-            }
-          />
+    <>
+      <ToolBrowser
+        title={category.name}
+        tools={tools}
+        selectedSlug={search.tool}
+        query={search.q}
+        expanded={search.full === true}
+        onQuery={(q) => {
+          void navigate({
+            to: ".",
+            search: (prev) => {
+              const next = { ...prev };
+              if (q) next.q = q;
+              else delete next.q;
+              return next;
+            },
+            replace: true,
+            resetScroll: false,
+          });
+        }}
+        renderExpandLink={(tool, children, className) => (
+          <Link
+            to="/category/$slug"
+            params={{ slug }}
+            search={{ ...search, tool: tool.slug, full: !search.full }}
+            resetScroll={false}
+            className={className}
+            aria-label={search.full ? "Collapse tool" : "Expand tool"}
+          >
+            {children}
+          </Link>
         )}
-      </div>
-
-      {category.overview?.length || category.tasks?.length ? (
-        <section aria-labelledby="about-category" className="mt-14">
-          <h2 id="about-category" className="text-2xl font-bold text-foreground">
-            What you can do with {category.name}
-          </h2>
-          {category.overview?.length ? (
-            <div className="mt-4 max-w-3xl space-y-3 text-base leading-relaxed text-muted-foreground">
-              {category.overview.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          ) : null}
-          {category.tasks?.length ? (
-            <ul className="mt-6 grid gap-4 md:grid-cols-2">
-              {category.tasks.map((task) => (
-                <li key={task.title} className="rounded-2xl border bg-card p-5">
-                  <h3 className="text-base font-semibold text-foreground">{task.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    <LinkedText text={task.text} />
-                  </p>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </section>
-      ) : null}
-    </PageContainer>
+        renderToolLink={(tool, children, className, active) => (
+          <Link
+            to="/category/$slug"
+            params={{ slug }}
+            search={{ ...search, tool: tool.slug, full: false }}
+            resetScroll={false}
+            className={className}
+            aria-label={`Use ${tool.name}`}
+            aria-current={active ? "true" : undefined}
+          >
+            {children}
+          </Link>
+        )}
+        renderBackLink={(children, className) => (
+          <Link
+            to="/category/$slug"
+            params={{ slug }}
+            search={{
+              ...(search.q ? { q: search.q } : {}),
+              ...("category" in search && search.category ? { category: search.category } : {}),
+              ...("sort" in search && search.sort ? { sort: search.sort } : {}),
+            }}
+            resetScroll={false}
+            className={className}
+          >
+            {children}
+          </Link>
+        )}
+      />
+      <PageContainer className="py-8 sm:py-12">
+        {category.overview?.length || category.tasks?.length ? (
+          <section aria-labelledby="about-category" className="mt-14">
+            <h2 id="about-category" className="text-2xl font-bold text-foreground">
+              What you can do with {category.name}
+            </h2>
+            {category.overview?.length ? (
+              <div className="mt-4 max-w-3xl space-y-3 text-base leading-relaxed text-muted-foreground">
+                {category.overview.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            ) : null}
+            {category.tasks?.length ? (
+              <ul className="mt-6 grid gap-4 md:grid-cols-2">
+                {category.tasks.map((task) => (
+                  <li key={task.title} className="rounded-2xl border bg-card p-5">
+                    <h3 className="text-base font-semibold text-foreground">{task.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      <LinkedText text={task.text} />
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </section>
+        ) : null}
+      </PageContainer>
+    </>
   );
 }
 
