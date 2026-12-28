@@ -117,7 +117,7 @@ function HomePage() {
         toolbar={
           <nav
             aria-label="Tool categories"
-            className="flex gap-4 overflow-x-auto pb-2 text-xs [scrollbar-width:thin]"
+            className="no-scrollbar flex gap-4 overflow-x-auto pb-2 text-xs"
           >
             <Link
               to="/"
