@@ -94,16 +94,14 @@ function ToolPage() {
           {children}
         </Link>
       )}
-      renderBackLink={(children, className) => (
-        <Link to="/tools" className={className}>
-          {children}
-        </Link>
-      )}
       renderExpandLink={(entry, children, className) => (
         <Link
           to="/tools/$slug"
           params={{ slug: entry.slug }}
-          search={{ ...search, full: !search.full }}
+          search={{
+            ...(search.q ? { q: search.q } : {}),
+            ...(search.full ? {} : { full: true }),
+          }}
           resetScroll={false}
           className={className}
           aria-label={search.full ? "Collapse tool" : "Expand tool"}

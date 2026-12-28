@@ -3,3 +3,4 @@
 - [x] Apply the layout to the homepage, directory, categories and direct tool pages without changing tool functions or metadata.
 - [x] Check desktop and phone navigation, tool switching, search, image and PDF downloads, restart scrolling, light theme and input-preserving full-width mode; open all 88 direct tool pages and eight categories at both sizes.
 - [x] Run all 371 tests and check the latest build result; save the changes.
+- [x] Phone and tablet: keep the tool list on screen and swap the working tool in place when a card is tapped; check on phone, tablet and desktop.

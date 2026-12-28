@@ -218,13 +218,13 @@
   border-color: var(--color-background);
 }
 
-/* App-style browser: directory and workspace scroll independently on desktop. */
-.tool-browser { padding: 1.25rem 1rem; scroll-margin-top: 4rem; }
-.tool-directory-header { padding-bottom: 1.25rem; }
+/* App-style browser: the tool list and the working tool always share one screen. */
+.tool-browser { padding: 1.25rem 1rem; }
+.tool-directory-header { padding-bottom: 1rem; }
 .tool-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
 .tool-browser-card { display: flex; flex-direction: column; height: 100%; min-height: 10.5rem; border-radius: 1.4rem; padding: 1rem; transition: background-color 150ms, box-shadow 150ms; }
 .tool-browser-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
-.tool-panel-shell { border: 1px solid var(--border); border-radius: 1.8rem; background: var(--card); overflow: hidden; }
+.tool-panel-shell { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 1.8rem; background: var(--card); overflow: hidden; }
 .tool-panel-scroll { padding: 1.25rem; container-type: inline-size; }
 .tool-panel { container-type: inline-size; }
 @container (max-width: 640px) {
@@ -233,19 +233,28 @@
   .tool-panel [class*="sm:flex-row"] { flex-direction: column; }
   .tool-panel-scroll > div > section > ol.grid { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 1279px) {
-  .tool-panel-shell { display: none; }
-  .has-selected-tool .tool-directory { display: none; }
-  .has-selected-tool .tool-panel-shell { display: block; }
+/* Phones: tools become a swipeable strip above the working tool, so a tap swaps the tool in place. */
+@media (max-width: 899px) {
+  .tool-directory-header > p { display: none; }
+  .tool-directory-scroll { display: flex; gap: 1rem; overflow-x: auto; padding: 0.25rem 0.25rem 0.75rem; scrollbar-width: thin; overscroll-behavior-x: contain; }
+  .tool-directory-scroll > section { flex: none; margin-bottom: 0; }
+  .tool-card-grid { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: 9.5rem; gap: 0.5rem; }
+  .tool-browser-card { min-height: 0; padding: 0.75rem; border-radius: 1.1rem; }
+  .tool-browser-card > p, .tool-browser-card > span { display: none; }
+  .tool-browser-card h3 { margin-top: 0.5rem; font-size: 0.8rem; }
+  .tool-panel-shell { margin-top: 0.75rem; }
 }
-@media (min-width: 1280px) {
-  .tool-browser { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 40%); gap: 1.5rem; height: 100dvh; min-height: 640px; padding: 1.5rem 1.5rem 1.5rem 0.75rem; }
+@media (min-width: 900px) {
+  .tool-browser { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 46%); gap: 1.25rem; height: calc(100dvh - 4.1rem); min-height: 560px; }
   .tool-directory { display: flex; flex-direction: column; min-height: 0; }
   .tool-directory-header { flex-shrink: 0; }
   .tool-directory-scroll { min-height: 0; overflow-y: auto; padding: 0.25rem 0.7rem 1rem 0.25rem; scrollbar-width: thin; }
-  .tool-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tool-panel-shell { display: flex; flex-direction: column; min-height: 0; }
+  .tool-panel-shell { min-height: 0; }
   .tool-panel-scroll { min-height: 0; overflow-y: auto; scrollbar-width: thin; overscroll-behavior-y: contain; }
+}
+@media (min-width: 1280px) {
+  .tool-browser { grid-template-columns: minmax(0, 1fr) minmax(360px, 40%); gap: 1.5rem; height: 100dvh; min-height: 640px; padding: 1.5rem 1.5rem 1.5rem 0.75rem; }
+  .tool-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 1600px) {
   .tool-browser { grid-template-columns: minmax(0, 1fr) minmax(400px, 36%); }

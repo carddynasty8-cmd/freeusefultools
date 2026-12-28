@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight, Maximize2, Minimize2, Search, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Maximize2, Minimize2, Search, ShieldCheck } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 
 import { getToolImplementation } from "@/components/tools/implementations";
@@ -16,7 +16,6 @@ export function ToolBrowser({
   query = "",
   onQuery,
   renderToolLink,
-  renderBackLink,
   renderExpandLink,
   toolbar,
   toolPage = false,
@@ -33,7 +32,6 @@ export function ToolBrowser({
     className: string,
     active: boolean,
   ) => ReactNode;
-  renderBackLink: (children: ReactNode, className: string) => ReactNode;
   renderExpandLink: (tool: Tool, children: ReactNode, className: string) => ReactNode;
   toolbar?: ReactNode;
   toolPage?: boolean;
@@ -42,14 +40,18 @@ export function ToolBrowser({
   const selected = (selectedSlug ? registry.getTool(selectedSlug) : undefined) ?? tools[0];
   const Implementation = selected ? getToolImplementation(selected) : undefined;
   const panel = useRef<HTMLDivElement>(null);
+  const directory = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (panel.current) panel.current.scrollTop = 0;
-    if (selectedSlug && window.matchMedia("(max-width: 1279px)").matches) {
-      panel.current
-        ?.closest(".tool-browser")
-        ?.scrollIntoView({ behavior: "instant", block: "start" });
-    }
-  }, [selected?.slug, selectedSlug]);
+    // Keep the chosen card in sight inside the list without moving the page.
+    const box = directory.current;
+    const card = box?.querySelector("[aria-current]");
+    if (!box || !card) return;
+    const b = box.getBoundingClientRect();
+    const c = card.getBoundingClientRect();
+    if (c.left < b.left || c.right > b.right) box.scrollLeft += c.left - b.left - 12;
+    if (c.top < b.top || c.bottom > b.bottom) box.scrollTop += c.top - b.top - 12;
+  }, [selected?.slug]);
   const groups =
     query.trim() || title !== "The Toolbox"
       ? [{ name: query.trim() ? "Search results" : title, tools }]
@@ -62,9 +64,7 @@ export function ToolBrowser({
           .filter((group) => group.tools.length);
 
   return (
-    <div
-      className={`tool-browser ${selectedSlug ? "has-selected-tool" : ""} ${expanded ? "expanded-tool" : ""}`}
-    >
+    <div className={`tool-browser ${expanded ? "expanded-tool" : ""}`}>
       <section aria-label="Browse tools" className="tool-directory min-w-0">
         <header className="tool-directory-header">
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
@@ -96,7 +96,7 @@ export function ToolBrowser({
           </div>
           {toolbar ? <div className="mt-4">{toolbar}</div> : null}
         </header>
-        <div className="tool-directory-scroll">
+        <div ref={directory} className="tool-directory-scroll">
           {groups.map((group) => (
             <section key={group.name} className="mb-7">
               <h2 className="mb-3 text-xs font-semibold text-muted-foreground">{group.name}</h2>
@@ -162,13 +162,6 @@ export function ToolBrowser({
               )}
             </div>
             <div ref={panel} className="tool-panel-scroll">
-              {renderBackLink(
-                <>
-                  <ArrowLeft className="size-4" aria-hidden="true" />
-                  Back to tools
-                </>,
-                "mb-5 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground xl:hidden",
-              )}
               <header id="tool-start" className="mb-6 scroll-mt-4">
                 {toolPage ? (
                   <h1 className="text-2xl font-semibold">{selected.name}</h1>

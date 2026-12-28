@@ -24,9 +24,6 @@ const props = {
   renderToolLink: (_tool: unknown, children: ReactNode, className: string) => (
     <a className={className}>{children}</a>
   ),
-  renderBackLink: (children: ReactNode, className: string) => (
-    <a className={className}>{children}</a>
-  ),
   renderExpandLink: (_tool: unknown, children: ReactNode, className: string) => (
     <a className={className}>{children}</a>
   ),

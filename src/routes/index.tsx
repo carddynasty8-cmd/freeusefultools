@@ -60,6 +60,8 @@ const REASONS = [
 function HomePage() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
+  const listSearch = { ...search };
+  delete listSearch.full;
   const selectedCategory = search.category ? registry.getCategory(search.category) : undefined;
   const categories = registry.getCategories();
   const matched = search.q?.trim()
@@ -92,7 +94,7 @@ function HomePage() {
         renderExpandLink={(tool, children, className) => (
           <Link
             to="/"
-            search={{ ...search, tool: tool.slug, full: !search.full }}
+            search={{ ...listSearch, tool: tool.slug, ...(search.full ? {} : { full: true }) }}
             resetScroll={false}
             className={className}
             aria-label={search.full ? "Collapse tool" : "Expand tool"}
@@ -103,25 +105,11 @@ function HomePage() {
         renderToolLink={(tool, children, className, active) => (
           <Link
             to="/"
-            search={{ ...search, tool: tool.slug, full: false }}
+            search={{ ...listSearch, tool: tool.slug }}
             resetScroll={false}
             className={className}
             aria-label={`Use ${tool.name}`}
             aria-current={active ? "true" : undefined}
-          >
-            {children}
-          </Link>
-        )}
-        renderBackLink={(children, className) => (
-          <Link
-            to="/"
-            search={{
-              ...(search.q ? { q: search.q } : {}),
-              ...("category" in search && search.category ? { category: search.category } : {}),
-              ...("sort" in search && search.sort ? { sort: search.sort } : {}),
-            }}
-            resetScroll={false}
-            className={className}
           >
             {children}
           </Link>

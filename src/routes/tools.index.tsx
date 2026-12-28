@@ -30,6 +30,8 @@ export const Route = createFileRoute("/tools/")({
 function AllToolsPage() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
+  const listSearch = { ...search };
+  delete listSearch.full;
   const query = search.q ?? "";
   const category = search.category ? registry.getCategory(search.category) : undefined;
   const matched = query.trim() ? registry.searchTools(query) : registry.getAllTools();
@@ -63,7 +65,7 @@ function AllToolsPage() {
       renderExpandLink={(tool, children, className) => (
         <Link
           to="/tools"
-          search={{ ...search, tool: tool.slug, full: !search.full }}
+          search={{ ...listSearch, tool: tool.slug, ...(search.full ? {} : { full: true }) }}
           resetScroll={false}
           className={className}
           aria-label={search.full ? "Collapse tool" : "Expand tool"}
@@ -74,25 +76,11 @@ function AllToolsPage() {
       renderToolLink={(tool, children, className, active) => (
         <Link
           to="/tools"
-          search={{ ...search, tool: tool.slug, full: false }}
+          search={{ ...listSearch, tool: tool.slug }}
           resetScroll={false}
           className={className}
           aria-label={`Use ${tool.name}`}
           aria-current={active ? "true" : undefined}
-        >
-          {children}
-        </Link>
-      )}
-      renderBackLink={(children, className) => (
-        <Link
-          to="/tools"
-          search={{
-            ...(search.q ? { q: search.q } : {}),
-            ...("category" in search && search.category ? { category: search.category } : {}),
-            ...("sort" in search && search.sort ? { sort: search.sort } : {}),
-          }}
-          resetScroll={false}
-          className={className}
         >
           {children}
         </Link>
