@@ -16,7 +16,7 @@ export function Logo({
   return (
     <span
       className={cn(
-        "inline-flex items-center",
+        "logo-lockup inline-flex items-center",
         singleLineLabel ? "gap-2" : "flex-wrap gap-x-2.5 gap-y-1",
         className,
       )}
@@ -38,7 +38,7 @@ export function Logo({
           <span className="block whitespace-nowrap text-xs font-semibold leading-tight text-primary">
             {brand.freeToolsLabel}
           </span>
-          <span className="mt-0.5 block max-w-28 text-[0.625rem] font-medium leading-3 text-muted-foreground">
+          <span className="mt-0.5 block whitespace-nowrap text-[0.625rem] font-medium leading-3 text-muted-foreground">
             {brand.privacyShortLabel}
           </span>
         </span>
