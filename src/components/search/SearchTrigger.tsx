@@ -37,7 +37,7 @@ export function SearchIconButton({ className }: { className?: string }) {
       onClick={openSearch}
       aria-label="Search tools"
       className={cn(
-        "inline-flex size-11 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40",
+        "inline-flex size-10 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40 sm:size-11",
         className,
       )}
     >

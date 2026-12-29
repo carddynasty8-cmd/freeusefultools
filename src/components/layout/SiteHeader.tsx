@@ -9,7 +9,7 @@ import { brand } from "@/config/brand";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md xl:hidden">
-      <div className="mx-auto grid min-h-16 w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 py-2 sm:gap-4 sm:px-6 lg:px-8">
+      <div className="mx-auto grid min-h-16 w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-1.5 px-3 py-2 sm:gap-4 sm:px-6 lg:px-8">
         <Link
           to="/"
           aria-label={`${brand.name} home`}
@@ -17,7 +17,7 @@ export function SiteHeader() {
         >
           <Logo showFreeToolsLabel />
         </Link>
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center sm:gap-1">
           <SearchIconButton />
           <MobileNav />
         </div>
