@@ -58,7 +58,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
               aria-label="Open admin menu"
-              className="inline-flex size-10 items-center justify-center rounded-lg text-foreground hover:bg-muted"
+              className="inline-flex size-10 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-lg text-foreground hover:bg-muted"
             >
               <Menu className="size-5" aria-hidden="true" />
             </SheetTrigger>

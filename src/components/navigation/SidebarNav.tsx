@@ -33,7 +33,12 @@ export function SidebarNav({ label, onNavigate }: { label: string; onNavigate?: 
         activeOptions={{ exact: true, includeSearch: false }}
       >
         <LayoutGrid className="size-5 shrink-0" aria-hidden="true" />
-        The Toolbox
+        <span className="min-w-0 leading-tight">
+          <span className="block">The Toolbox</span>
+          <span className="block text-[0.6875rem] font-normal opacity-75">
+            freeusefultools.com
+          </span>
+        </span>
         <span className={countClass}>
           {registry.getToolCount()}
           <span className="sr-only"> tools</span>

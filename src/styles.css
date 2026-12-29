@@ -574,13 +574,3 @@
     transition: none;
   }
 }
-
-/* Narrow phones: the privacy line keeps its single line, and the label block drops below the name when the header cannot hold both. */
-.logo-lockup {
-  max-width: 100%;
-}
-@media (max-width: 25rem) {
-  .logo-lockup {
-    max-width: calc(100vw - 8.5rem);
-  }
-}

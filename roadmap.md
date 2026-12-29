@@ -9,3 +9,6 @@
 - [x] Check desktop and phone navigation, tool switching, search, image and PDF downloads, restart scrolling, light theme and input-preserving full-width mode; open all 88 direct tool pages and eight categories at both sizes.
 - [x] Run all 371 tests and check the latest build result; save the changes.
 - [x] Phone and tablet: keep the tool list on screen and swap the working tool in place when a card is tapped; check on phone, tablet and desktop.
+- [x] Fix mobile header layout so the hamburger menu button stays inside the screen and clickable in Chrome across all phone widths.
+- [x] Add "freeusefultools.com" in small letters under The Toolbox in the menu.
+- [x] Verify the header search icon button opens search cleanly on tap and click in Chrome (at top of page and after scrolling).

@@ -16,7 +16,7 @@ export function Logo({
   return (
     <span
       className={cn(
-        "logo-lockup inline-flex items-center",
+        "inline-flex max-w-full items-center",
         singleLineLabel ? "gap-2" : "flex-wrap gap-x-2.5 gap-y-1",
         className,
       )}
