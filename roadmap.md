@@ -12,3 +12,4 @@
 - [x] Fix mobile header layout so the hamburger menu button stays inside the screen and clickable in Chrome across all phone widths.
 - [x] Add "freeusefultools.com" in small letters under the top Toolbox logo only (not inside the hamburger menu).
 - [x] Verify the header search icon button opens search cleanly on tap and click in Chrome (at top of page and after scrolling).
+- [x] Page failed to load in Chrome ("This page didn't load"): reload once automatically before showing the error screen

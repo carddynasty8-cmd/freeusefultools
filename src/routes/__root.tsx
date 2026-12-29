@@ -9,7 +9,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { PageContainer } from "@/components/layout/PageContainer";
 import { SiteLayout } from "@/components/layout/SiteLayout";
@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { brand } from "@/config/brand";
 
 import appCss from "../styles.css?url";
+import { shouldAutoReload } from "../lib/error-recovery";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -51,6 +52,23 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
+
+  // Most failures are momentary, so try one fresh load before showing this screen.
+  const [recovering, setRecovering] = useState(true);
+  useEffect(() => {
+    if (shouldAutoReload(window.sessionStorage, Date.now())) window.location.reload();
+    else setRecovering(false);
+  }, []);
+
+  if (recovering) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background px-4">
+        <p className="text-sm text-muted-foreground" role="status">
+          Reloading…
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
