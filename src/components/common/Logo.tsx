@@ -32,7 +32,7 @@ export function Logo({
       </svg>
       {showName ? (
         <span className="leading-none">
-          <span className="block font-display text-base font-bold leading-tight tracking-tight text-foreground sm:text-lg">
+          <span className="block font-display text-base font-bold leading-none tracking-tight text-foreground sm:text-lg">
             {brand.name}
           </span>
           {showDomain ? (
