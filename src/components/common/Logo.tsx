@@ -15,7 +15,11 @@ export function Logo({
 }) {
   return (
     <span
-      className={cn("inline-flex items-center", singleLineLabel ? "gap-2" : "gap-2.5", className)}
+      className={cn(
+        "inline-flex items-center",
+        singleLineLabel ? "gap-2" : "flex-wrap gap-x-2.5 gap-y-1",
+        className,
+      )}
     >
       <svg viewBox="0 0 32 32" className="size-8 shrink-0" aria-hidden="true">
         <rect width="32" height="32" rx="8" className="fill-primary" />
@@ -31,12 +35,7 @@ export function Logo({
       ) : null}
       {showFreeToolsLabel ? (
         <span className={cn("border-l border-border", singleLineLabel ? "pl-2" : "pl-2.5")}>
-          <span
-            className={cn(
-              "block text-xs font-semibold leading-tight text-primary",
-              singleLineLabel ? "whitespace-nowrap" : "max-w-24 sm:max-w-none",
-            )}
-          >
+          <span className="block whitespace-nowrap text-xs font-semibold leading-tight text-primary">
             {brand.freeToolsLabel}
           </span>
           <span className="mt-0.5 block max-w-28 text-[0.625rem] font-medium leading-3 text-muted-foreground">
