@@ -15,7 +15,7 @@ export function SiteHeader() {
           aria-label={`${brand.name} home`}
           className="min-w-0 justify-self-start rounded-md focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40"
         >
-          <Logo showFreeToolsLabel />
+          <Logo showFreeToolsLabel showDomain />
         </Link>
         <div className="flex shrink-0 items-center sm:gap-1">
           <SearchIconButton />

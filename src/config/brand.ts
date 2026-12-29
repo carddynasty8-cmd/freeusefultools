@@ -4,6 +4,7 @@
  */
 export const brand = {
   name: "Toolbox",
+  domain: "freeusefultools.com",
   siteUrl: "https://freeusefultools.com",
   freeToolsLabel: "100% Free Useful Tools",
   privacyShortLabel: "Your files never leave your device",

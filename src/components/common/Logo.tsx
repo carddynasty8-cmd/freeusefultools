@@ -5,11 +5,13 @@ import { cn } from "@/lib/utils";
 export function Logo({
   className,
   showName = true,
+  showDomain = false,
   showFreeToolsLabel = false,
   singleLineLabel = false,
 }: {
   className?: string;
   showName?: boolean;
+  showDomain?: boolean;
   showFreeToolsLabel?: boolean;
   singleLineLabel?: boolean;
 }) {
@@ -29,8 +31,15 @@ export function Logo({
         <rect x="17" y="17" width="7" height="7" rx="2" className="fill-primary-foreground" />
       </svg>
       {showName ? (
-        <span className="font-display text-base font-bold tracking-tight text-foreground sm:text-lg">
-          {brand.name}
+        <span className="leading-none">
+          <span className="block font-display text-base font-bold leading-tight tracking-tight text-foreground sm:text-lg">
+            {brand.name}
+          </span>
+          {showDomain ? (
+            <span className="block whitespace-nowrap text-[0.5625rem] font-medium leading-3 text-muted-foreground sm:text-[0.625rem]">
+              {brand.domain}
+            </span>
+          ) : null}
         </span>
       ) : null}
       {showFreeToolsLabel ? (

@@ -23,7 +23,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           aria-label={`${brand.name} home`}
           className="shrink-0 rounded-md focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40"
         >
-          <Logo showFreeToolsLabel />
+          <Logo showFreeToolsLabel showDomain />
         </Link>
         <SidebarNav label="Main" />
       </aside>
