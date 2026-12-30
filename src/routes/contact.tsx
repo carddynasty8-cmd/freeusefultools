@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Mail } from "lucide-react";
 
 import { TextPage } from "@/components/layout/LegalPage";
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/contact")({
     links: [{ rel: "canonical", href: `${brand.siteUrl}/contact` }],
     meta: seo({
       title: "Contact",
-      description: `Get in touch with the ${brand.name} team with questions, feedback or tool suggestions.`,
+      description: `Contact the ${brand.name} team with tool ideas, bug reports or questions. Every tool runs free in your browser, with no account and no uploads.`,
     }),
   }),
   component: ContactPage,
@@ -36,6 +36,52 @@ function ContactPage() {
             </p>
           </div>
         </div>
+      </section>
+      <section>
+        <h2>What to send us</h2>
+        <ul>
+          <li>
+            <strong>Tool ideas</strong> — a converter, calculator or editor you wish existed here.
+          </li>
+          <li>
+            <strong>Bug reports</strong> — a tool that misbehaves, crashes or produces a file you
+            can't open.
+          </li>
+          <li>
+            <strong>Questions</strong> — how a tool works, what a setting does, or which tool fits
+            the job you have in mind.
+          </li>
+          <li>
+            <strong>Feedback</strong> — what feels awkward, slow or unclear when you use the site.
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Helpful details for a bug report</h2>
+        <p>If something went wrong, these details let us reproduce it quickly:</p>
+        <ul>
+          <li>Which tool you were using, and the page it is on.</li>
+          <li>What you were trying to do, step by step.</li>
+          <li>What happened, and what you expected instead.</li>
+          <li>Your browser and device, for example Chrome on Android or Safari on iPhone.</li>
+          <li>The file type and rough size you started with, if a file was involved.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Private by design</h2>
+        <p>
+          Your files never leave your device. All editing and converting happens locally inside your
+          browser—no uploads, no servers, no accounts, and nothing saved after you close the tab.
+          Email is the only way we hear from you, and we only use it to reply.
+        </p>
+      </section>
+      <section>
+        <h2>Elsewhere on the site</h2>
+        <p>
+          You can <Link to="/tools">browse every tool</Link>, read{" "}
+          <Link to="/about">about {brand.name}</Link>, or check{" "}
+          <Link to="/privacy">how your data is handled</Link>.
+        </p>
       </section>
     </TextPage>
   );

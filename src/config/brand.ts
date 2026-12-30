@@ -11,8 +11,7 @@ export const brand = {
   tagline: "Everything you need. All in one place.",
   description:
     "Free online tools to edit images, create designs, convert files, and simplify everyday tasks.",
-  /** Placeholder address: replace with the real contact address. */
-  contactEmail: "hello@toolbox.example",
+  contactEmail: "carddynasty8@gmail.com",
   supportUrl: "https://buymeacoffee.com/wd3d",
   /** Placeholder price: payments are not implemented. */
   premiumPrice: "$7.99",
