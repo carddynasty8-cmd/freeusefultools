@@ -13,7 +13,18 @@ export const brand = {
     "Free online tools to edit images, create designs, convert files, and simplify everyday tasks.",
   contactEmail: "carddynasty8@gmail.com",
   supportUrl: "https://buymeacoffee.com/wd3d",
-  /** Placeholder price: payments are not implemented. */
+  /** Legacy placeholder shown only in the unlinked admin preview. */
   premiumPrice: "$7.99",
   premiumPeriod: "month",
+  /**
+   * Premium is a one-time lifetime code. While `onSale` is false the menu and
+   * Pricing page do not mention it; /premium still works by direct address.
+   */
+  premium: {
+    onSale: false,
+    priceUsd: 19,
+    priceLabel: "$19",
+    deviceLimit: 3,
+    codePrefix: "TBX",
+  },
 } as const;

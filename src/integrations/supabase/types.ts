@@ -14,13 +14,86 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      lifetime_codes: {
+        Row: {
+          code: string
+          created_at: string
+          customer_email: string | null
+          id: string
+          stripe_session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          customer_email?: string | null
+          id?: string
+          stripe_session_id: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          customer_email?: string | null
+          id?: string
+          stripe_session_id?: string
+        }
+        Relationships: []
+      }
+      lifetime_devices: {
+        Row: {
+          activated_at: string
+          code_id: string
+          device_id: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          activated_at?: string
+          code_id: string
+          device_id: string
+          id?: string
+        }
+        Update: {
+          activated_at?: string
+          code_id?: string
+          device_id?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lifetime_devices_code_id_fkey"
+            columns: ["code_id"]
+            isOneToOne: false
+            referencedRelation: "lifetime_codes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      activate_lifetime_device: {
+        Args: { _code: string; _device_id: string }
+        Returns: {
+          device_limit: number
+          devices_used: number
+          ok: boolean
+          status: string
+        }[]
+      }
+      lookup_lifetime_code: {
+        Args: { _code: string }
+        Returns: {
+          found: boolean
+          stripe_session_id: string
+        }[]
+      }
+      register_lifetime_code: {
+        Args: { _code: string; _customer_email?: string; _session_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

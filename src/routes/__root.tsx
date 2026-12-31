@@ -12,6 +12,7 @@ import {
 import { useEffect, useState, type ReactNode } from "react";
 
 import { PageContainer } from "@/components/layout/PageContainer";
+import { PremiumSession } from "@/components/premium/PremiumSession";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SearchProvider } from "@/components/search/SearchProvider";
 import { SearchField } from "@/components/search/SearchTrigger";
@@ -178,6 +179,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <SearchProvider>
+        <PremiumSession />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         {isAdmin ? (
           <Outlet />

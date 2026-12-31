@@ -16,8 +16,10 @@
 
 ## Premium ($19 lifetime code)
 - [x] Connect the owner's own Stripe account (not Lovable's built-in payments)
-- [ ] Match how 3D Create Lab sells and checks its lifetime code
-- [ ] Create the $19 lifetime product and checkout (waits on Stripe and the seller country)
-- [ ] Store and verify lifetime codes in Lovable Cloud; "Unlock Premium" and "Enter code" in the menu
-- [ ] Apply Premium: higher limits, batch processing, Premium-only tools (waits on the owner naming the tools)
-- [ ] Confirm checkout and code checking work on the Vercel site, not only the Lovable address
+- [x] Match how 3D Create Lab sells and checks its lifetime code: checkout, code shown after payment, 3-device limit, Stripe decides if a code is paid
+- [x] Premium page at /premium with the buy button and the code box; checked wrong codes, unpaid codes, the device limit and that checkout opens
+- [ ] Apply the Premium extras (owner let me choose): keep everything free today free; with a code raise PDF limits (size, pages, files per merge), raise image size and batch counts in the multi-photo tools; mark future new tools Premium-only
+- [ ] Switch Premium on for visitors (`brand.premium.onSale`), add it to the menu and Pricing page — only after the extras above exist
+- [ ] Live site on Vercel needs these settings before Premium works there: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY — owner's Vercel account
+- [ ] Stripe webhook to /api/public/stripe-webhook (records a purchase if the buyer closes the tab) — needs the signing secret from the owner's Stripe account
+- [ ] A real paid purchase has not been tested: the connected Stripe key is live, so it would charge $19
