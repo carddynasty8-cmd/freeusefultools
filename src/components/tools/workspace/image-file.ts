@@ -42,8 +42,12 @@ export interface LocalImage {
   name: string;
 }
 
-export async function openLocalImage(file: File): Promise<LocalImage> {
-  if (file.size > MAX_BYTES) throw new Error("Choose an image smaller than 20 MB.");
+export async function openLocalImage(
+  file: File,
+  limits = { maxBytes: MAX_BYTES, maxPixels: 4_000_000 },
+): Promise<LocalImage> {
+  if (file.size > limits.maxBytes)
+    throw new Error(`Choose an image smaller than ${limits.maxBytes / 1024 / 1024} MB.`);
   let bytes: ArrayBuffer;
   try {
     bytes = await readImageBytes(file);
@@ -76,7 +80,7 @@ export async function openLocalImage(file: File): Promise<LocalImage> {
     const width = "naturalWidth" in picture ? picture.naturalWidth : picture.width;
     const height = "naturalHeight" in picture ? picture.naturalHeight : picture.height;
     if (!width || !height) throw new Error("This image is empty.");
-    const fitted = fitWithinLimit(width, height);
+    const fitted = fitWithinLimit(width, height, limits.maxPixels);
     const canvas = document.createElement("canvas");
     canvas.width = fitted.width;
     canvas.height = fitted.height;

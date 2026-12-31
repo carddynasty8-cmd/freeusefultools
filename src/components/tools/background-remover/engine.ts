@@ -14,9 +14,13 @@ export function validateImage(width: number, height: number): void {
 }
 
 /** Largest size with the same proportions that fits the pixel limit; never enlarges. */
-export function fitWithinLimit(width: number, height: number): { width: number; height: number } {
-  if (width * height <= MAX_PIXELS) return { width, height };
-  const scale = Math.sqrt(MAX_PIXELS / (width * height));
+export function fitWithinLimit(
+  width: number,
+  height: number,
+  maxPixels = MAX_PIXELS,
+): { width: number; height: number } {
+  if (width * height <= maxPixels) return { width, height };
+  const scale = Math.sqrt(maxPixels / (width * height));
   return {
     width: Math.max(1, Math.floor(width * scale)),
     height: Math.max(1, Math.floor(height * scale)),

@@ -1,3 +1,6 @@
+import { PremiumExtras } from "@/components/premium/PremiumExtras";
+import { usePremiumStatus } from "@/lib/premium";
+import { collectionLimit } from "@/lib/premium-features";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { UploadArea } from "./UploadArea";
@@ -21,7 +24,9 @@ export function movePhoto<T>(items: T[], index: number, direction: number): T[] 
   next[target] = source;
   return next;
 }
-export function usePhotoCollection(max = 12, jpegOnly = false, maxEdge = 1600) {
+export function usePhotoCollection(freeMax = 12, jpegOnly = false, maxEdge = 1600) {
+  const active = usePremiumStatus() === "active",
+    max = collectionLimit(freeMax, active && jpegOnly);
   const [photos, setPhotos] = useState<Photo[]>([]),
     [opening, setOpening] = useState(false),
     [error, setError] = useState("");
@@ -87,7 +92,7 @@ export function usePhotoCollection(max = 12, jpegOnly = false, maxEdge = 1600) {
       setOpening(false);
     }
   }
-  return { photos, setPhotos, opening, error, reset, upload, max, jpegOnly };
+  return { photos, setPhotos, opening, error, reset, upload, max, freeMax, jpegOnly };
 }
 export function PhotoCollection({
   collection,
@@ -97,9 +102,15 @@ export function PhotoCollection({
   title: string;
 }) {
   const files = useRef<HTMLInputElement>(null),
-    { photos, setPhotos, opening, error, upload, max, jpegOnly } = collection;
+    { photos, setPhotos, opening, error, upload, max, freeMax, jpegOnly } = collection;
   return (
     <>
+      {freeMax > 1 && jpegOnly && (
+        <PremiumExtras>
+          Work with up to {freeMax * 2} images per collection. Your existing {freeMax}-image free
+          allowance stays the same; image size and output limits are unchanged.
+        </PremiumExtras>
+      )}
       <UploadArea
         multiple
         accept={jpegOnly ? "image/jpeg" : "image/*"}

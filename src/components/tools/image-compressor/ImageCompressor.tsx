@@ -1,3 +1,7 @@
+import { BatchImageExport } from "@/components/premium/BatchImageExport";
+import { PremiumExtras } from "@/components/premium/PremiumExtras";
+import { usePremiumStatus } from "@/lib/premium";
+import { imageLimits } from "@/lib/premium-features";
 import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
@@ -12,7 +16,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { DownloadButton, RestartButton, SettingsPanel, ToolWorkspace, UploadArea } from "../workspace";
+import {
+  DownloadButton,
+  RestartButton,
+  SettingsPanel,
+  ToolWorkspace,
+  UploadArea,
+} from "../workspace";
 import { openLocalImage, type LocalImage } from "../workspace/image-file";
 import {
   encodeCanvas,
@@ -32,6 +42,7 @@ interface Result {
   height: number;
 }
 export function ImageCompressor({ tool }: { tool: Tool }) {
+  const limits = imageLimits(usePremiumStatus() === "active");
   const [image, setImage] = useState<LocalImage | null>(null);
   const [originalUrl, setOriginalUrl] = useState("");
   const [result, setResult] = useState<Result | null>(null);
@@ -80,7 +91,7 @@ export function ImageCompressor({ tool }: { tool: Tool }) {
     const token = pick.current;
     setOpening(true);
     try {
-      const opened = await openLocalImage(file);
+      const opened = await openLocalImage(file, limits);
       if (token !== pick.current) return;
       // Preview the browser-sized original so large phone photos don't decode twice.
       const preview = await encodeCanvas(opened.canvas, "png", 1);
@@ -188,6 +199,10 @@ export function ImageCompressor({ tool }: { tool: Tool }) {
         </div>
       )}
       <ToolWorkspace>
+        <PremiumExtras>
+          Open images up to 40 MB and work at up to 12 megapixels. Free limits remain 20 MB and 4
+          megapixels. To use the higher resolution, activate your code and pick the image again.
+        </PremiumExtras>
         {/* Keep the picker mounted while opening: removing it can withdraw phone file access. */}
         <div hidden={!!image}>
           <UploadArea
@@ -199,7 +214,7 @@ export function ImageCompressor({ tool }: { tool: Tool }) {
                 ? "Opening image…"
                 : `Add an image to ${tool.name.toLowerCase().replace("image compressor", "compress")}`
             }
-            hint="JPG, PNG or WebP · Up to 20 MB · Large photos are reduced to 4 megapixels"
+            hint={`JPG, PNG or WebP · Up to ${limits.maxBytes / 1024 / 1024} MB · ${limits.maxPixels / 1_000_000} megapixels`}
           />
         </div>
         {image && (
@@ -347,6 +362,50 @@ export function ImageCompressor({ tool }: { tool: Tool }) {
             </div>
           </>
         )}
+        <BatchImageExport
+          fileName="compressed-images.zip"
+          settingsKey={JSON.stringify([format, quality, scale, mode, target])}
+          transform={async (item) => {
+            const targetBytes = Number(target) * 1024;
+            if (
+              mode === "target" &&
+              format !== "png" &&
+              (!Number.isFinite(targetBytes) || targetBytes < 1024)
+            )
+              throw new Error("Enter a target size of at least 1 KB.");
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round((item.canvas.width * scale) / 100));
+            canvas.height = Math.max(1, Math.round((item.canvas.height * scale) / 100));
+            const ctx = canvas.getContext("2d");
+            if (!ctx) throw new Error("Could not compress the batch.");
+            if (format === "jpeg") {
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(item.canvas, 0, 0, canvas.width, canvas.height);
+            try {
+              const encode = (q: number) => encodeCanvas(canvas, format, q);
+              const encoded =
+                mode === "target" && format !== "png"
+                  ? await encodeForTarget(encode, targetBytes)
+                  : await encode(quality / 100);
+              return {
+                blob: smallerFile(
+                  item.original,
+                  encoded,
+                  format === item.format &&
+                    canvas.width === item.originalWidth &&
+                    canvas.height === item.originalHeight,
+                ),
+                name: `${item.name}-compressed.${extension(format)}`,
+              };
+            } finally {
+              canvas.width = 1;
+              canvas.height = 1;
+            }
+          }}
+        />
       </ToolWorkspace>
     </div>
   );

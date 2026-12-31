@@ -12,7 +12,7 @@ export const Route = createFileRoute("/pricing")({
     links: [{ rel: "canonical", href: `${brand.siteUrl}/pricing` }],
     meta: seo({
       title: "Pricing",
-      description: `All tools on ${brand.name} are currently free. No registration, subscription or payment required.`,
+      description: `Every tool on ${brand.name} is free. Optional $19 lifetime Premium adds batch ZIP exports and higher limits, with no subscription.`,
     }),
   }),
   component: PricingPage,
@@ -23,7 +23,7 @@ const FREE_FEATURES = [
   "No registration required",
   "Files processed on your device",
   "Free downloads and exports",
-  "No subscription or payment required",
+  "No payment needed for existing free features",
 ];
 
 function PricingPage() {
@@ -32,20 +32,41 @@ function PricingPage() {
       <div className="mx-auto max-w-2xl text-center">
         <h1 className="text-3xl font-bold text-foreground sm:text-5xl">All tools are free</h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Everything currently available in The Toolbox is free to use. No account, subscription, or
-          payment needed.
+          Every tool stays free to use, with no account needed. Optional Premium adds batch ZIP
+          exports and higher limits—never a subscription.
         </p>
       </div>
 
-      <div className="mx-auto mt-10 max-w-lg">
+      <div className="mx-auto mt-10 max-w-4xl grid gap-6 md:grid-cols-2">
         <PricingCard
           name="Free"
           price="$0"
-          summary="All available tools, with no paid extras."
+          summary="Every tool and its existing free features."
           features={FREE_FEATURES}
           footer={
             <Button asChild size="lg" className="w-full">
               <Link to="/tools">Start using free tools</Link>
+            </Button>
+          }
+        />
+        <PricingCard
+          name="Premium lifetime"
+          price={brand.premium.priceLabel}
+          badge="Pay once"
+          highlighted
+          summary="Optional extras, not locked tools. Activate your code on up to 3 devices."
+          features={[
+            "Batch ZIP export for image compression, resizing, conversion and social images",
+            "JPG to PNG: batch ZIP export and up to 24 images per collection",
+            "Image Compressor, Resizer and Converter: 40 MB and 12 megapixels",
+            "PDF Compressor and PDF to JPG: 60 MB and 300 pages",
+            "PDF to JPG: convert up to 60 pages per run",
+            "PDF Merger: 40 files, 120 MB and 1,000 pages together",
+            "No subscription; all existing free features stay free",
+          ]}
+          footer={
+            <Button asChild size="lg" className="w-full">
+              <Link to="/premium">Get Premium or activate a code</Link>
             </Button>
           }
         />

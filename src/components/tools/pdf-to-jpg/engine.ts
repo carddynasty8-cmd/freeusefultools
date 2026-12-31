@@ -1,8 +1,11 @@
-export function selectedPages(value: string, total: number): number[] {
-  if (!Number.isInteger(total) || total < 1 || total > 100)
-    throw new Error("Choose a PDF with 1–100 pages.");
+import { FREE_PDF_LIMITS } from "@/lib/premium-features";
+
+export function selectedPages(value: string, total: number, limits = FREE_PDF_LIMITS): number[] {
+  if (!Number.isInteger(total) || total < 1 || total > limits.maxPages)
+    throw new Error(`Choose a PDF with 1–${limits.maxPages} pages.`);
   if (!value.trim()) {
-    if (total > 20) throw new Error("Select up to 20 pages using page numbers or ranges.");
+    if (total > limits.conversionPages)
+      throw new Error(`Select up to ${limits.conversionPages} pages using page numbers or ranges.`);
     return Array.from({ length: total }, (_, i) => i + 1);
   }
   const pages = new Set<number>();
@@ -15,7 +18,8 @@ export function selectedPages(value: string, total: number): number[] {
       throw new Error(`Use page numbers from 1 to ${total}.`);
     for (let page = start; page <= end; page++) pages.add(page);
   }
-  if (pages.size > 20) throw new Error("Convert up to 20 pages at a time.");
+  if (pages.size > limits.conversionPages)
+    throw new Error(`Convert up to ${limits.conversionPages} pages at a time.`);
   return [...pages].sort((a, b) => a - b);
 }
 export function renderScale(width: number, height: number, dpi: number): number {

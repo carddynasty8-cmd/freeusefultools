@@ -1,3 +1,4 @@
+import { FREE_MERGE_LIMITS } from "@/lib/premium-features";
 import { validatePdfBytes } from "../pdf-compressor/engine";
 
 export const MAX_MERGE_FILES = 20;
@@ -6,8 +7,12 @@ export const MAX_TOTAL_PAGES = 500;
 export const MAX_SPLIT_FILES = 200;
 const UNREADABLE =
   "could not be opened. It may be password-protected or damaged. Try an unlocked PDF.";
-export async function load(bytes: Uint8Array, label = "This PDF") {
-  validatePdfBytes(bytes);
+export async function load(
+  bytes: Uint8Array,
+  label = "This PDF",
+  maxBytes = FREE_MERGE_LIMITS.fileBytes,
+) {
+  validatePdfBytes(bytes, maxBytes);
   const { PDFDocument } = await import("pdf-lib");
   try {
     return await PDFDocument.load(bytes, { updateMetadata: false });
@@ -15,32 +20,38 @@ export async function load(bytes: Uint8Array, label = "This PDF") {
     throw new Error(`${label} ${UNREADABLE}`);
   }
 }
-export async function countPages(bytes: Uint8Array): Promise<number> {
-  const pages = (await load(bytes)).getPageCount();
-  if (pages < 1 || pages > MAX_TOTAL_PAGES)
-    throw new Error(`Choose a PDF with 1–${MAX_TOTAL_PAGES} pages.`);
+export async function countPages(bytes: Uint8Array, limits = FREE_MERGE_LIMITS): Promise<number> {
+  const pages = (await load(bytes, "This PDF", limits.fileBytes)).getPageCount();
+  if (pages < 1 || pages > limits.maxPages)
+    throw new Error(`Choose a PDF with 1–${limits.maxPages} pages.`);
   return pages;
 }
 /** Total size and page limits for a merge, checked before any work starts. */
-export function validateMerge(files: { size: number; pages: number }[]): void {
+export function validateMerge(
+  files: { size: number; pages: number }[],
+  limits = FREE_MERGE_LIMITS,
+): void {
   if (files.length < 2) throw new Error("Add at least two PDFs to merge.");
-  if (files.length > MAX_MERGE_FILES)
-    throw new Error(`Merge up to ${MAX_MERGE_FILES} PDFs at a time.`);
-  if (files.reduce((sum, f) => sum + f.size, 0) > MAX_TOTAL_BYTES)
-    throw new Error("These PDFs are larger than 60 MB together. Remove one and try again.");
-  if (files.reduce((sum, f) => sum + f.pages, 0) > MAX_TOTAL_PAGES)
+  if (files.length > limits.maxFiles)
+    throw new Error(`Merge up to ${limits.maxFiles} PDFs at a time.`);
+  if (files.reduce((sum, f) => sum + f.size, 0) > limits.maxBytes)
     throw new Error(
-      `These PDFs have more than ${MAX_TOTAL_PAGES} pages together. Remove one and try again.`,
+      `These PDFs are larger than ${limits.maxBytes / 1024 / 1024} MB together. Remove one and try again.`,
+    );
+  if (files.reduce((sum, f) => sum + f.pages, 0) > limits.maxPages)
+    throw new Error(
+      `These PDFs have more than ${limits.maxPages} pages together. Remove one and try again.`,
     );
 }
 /** Pages are copied in list order; nothing is rasterized or recompressed. */
 export async function mergePdfs(
   files: Uint8Array[],
+  limits = FREE_MERGE_LIMITS,
 ): Promise<{ bytes: Uint8Array; pages: number }> {
   const { PDFDocument } = await import("pdf-lib");
   const merged = await PDFDocument.create();
   for (const [index, bytes] of files.entries()) {
-    const source = await load(bytes, `PDF ${index + 1}`);
+    const source = await load(bytes, `PDF ${index + 1}`, limits.fileBytes);
     for (const page of await merged.copyPages(source, source.getPageIndices()))
       merged.addPage(page);
   }

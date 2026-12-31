@@ -37,6 +37,11 @@ export function forgetActivation() {
   setStatus("idle");
 }
 
+/** A network failure is not proof of a paid code. Keep the saved code for a retry. */
+export function markIdle() {
+  setStatus("idle");
+}
+
 export function markChecking() {
   setStatus("checking");
 }

@@ -1,3 +1,6 @@
+import { PremiumExtras } from "@/components/premium/PremiumExtras";
+import { usePremiumStatus } from "@/lib/premium";
+import { pdfLimits } from "@/lib/premium-features";
 import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
@@ -11,8 +14,9 @@ import {
 } from "../workspace";
 import { readImageBytes } from "../workspace/image-file";
 import { sizeLabel } from "../image-compressor/engine";
-import { compressPdf, MAX_PDF_BYTES } from "./engine";
+import { compressPdf } from "./engine";
 export function PdfCompressor({ tool }: { tool: Tool }) {
+  const limits = pdfLimits(usePremiumStatus() === "active");
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [result, setResult] = useState<{
@@ -48,7 +52,8 @@ export function PdfCompressor({ tool }: { tool: Tool }) {
     const current = token.current;
     setBusy(true);
     try {
-      if (file.size > MAX_PDF_BYTES) throw new Error("Choose a PDF smaller than 30 MB.");
+      if (file.size > limits.maxBytes)
+        throw new Error(`Choose a PDF smaller than ${limits.maxBytes / 1024 / 1024} MB.`);
       let bytes;
       try {
         bytes = await readImageBytes(file);
@@ -56,7 +61,7 @@ export function PdfCompressor({ tool }: { tool: Tool }) {
         throw new Error("Your device could not read this PDF. Try Pick from Files instead.");
       }
       if (token.current !== current) return;
-      const compressed = await compressPdf(new Uint8Array(bytes));
+      const compressed = await compressPdf(new Uint8Array(bytes), limits);
       if (token.current !== current) return;
       url.current = URL.createObjectURL(compressed.blob);
       setResult({
@@ -76,6 +81,9 @@ export function PdfCompressor({ tool }: { tool: Tool }) {
   }
   return (
     <ToolWorkspace>
+      <PremiumExtras>
+        Open PDFs up to 60 MB and 300 pages. Free limits stay 30 MB and 100 pages.
+      </PremiumExtras>
       <p className="rounded-xl border bg-accent p-4 text-sm text-accent-foreground">
         Optimize your PDF for free, on your device. This lossless mode compresses the document
         structure without rasterizing pages or lowering image quality. Savings vary; image-heavy or
@@ -84,7 +92,7 @@ export function PdfCompressor({ tool }: { tool: Tool }) {
       <UploadArea
         accept="application/pdf,.pdf"
         title={busy ? "Optimizing your PDF…" : `Add a PDF to use ${tool.name}`}
-        hint="PDF · Up to 30 MB and 100 pages · No password-protected PDFs"
+        hint={`PDF · Up to ${limits.maxBytes / 1024 / 1024} MB and ${limits.maxPages} pages · No password-protected PDFs`}
         disabled={busy}
         onFiles={(picked) => void upload(picked)}
       />

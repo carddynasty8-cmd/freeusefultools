@@ -1,3 +1,4 @@
+import { BatchImageExport } from "@/components/premium/BatchImageExport";
 import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useState } from "react";
 import type { Tool } from "@/types/tool";
@@ -195,6 +196,29 @@ export function SocialMediaResizer({ tool }: { tool: Tool }) {
           Resize another social image
         </RestartButton>
       </SettingsPanel>
+      <BatchImageExport
+        fileName="social-images.zip"
+        settingsKey={JSON.stringify([preset, fit, background, x, y])}
+        transform={async (item) => {
+          const canvas = drawCollage([{ image: item.canvas, x, y }], {
+            ...size,
+            columns: 1,
+            gap: 0,
+            margin: 0,
+            background,
+            fit,
+          });
+          try {
+            return {
+              blob: await encodeCanvas(canvas, "png", 1),
+              name: `${item.name}-social-${preset}.png`,
+            };
+          } finally {
+            canvas.width = 1;
+            canvas.height = 1;
+          }
+        }}
+      />
     </ToolWorkspace>
   );
 }

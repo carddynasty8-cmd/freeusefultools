@@ -1,3 +1,6 @@
+import { PremiumExtras } from "@/components/premium/PremiumExtras";
+import { usePremiumStatus } from "@/lib/premium";
+import { pdfLimits } from "@/lib/premium-features";
 import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
@@ -21,7 +24,7 @@ import {
 } from "../workspace";
 import { readImageBytes } from "../workspace/image-file";
 import { encodeCanvas, sizeLabel } from "../image-compressor/engine";
-import { MAX_PDF_BYTES, validatePdfBytes } from "../pdf-compressor/engine";
+import { validatePdfBytes } from "../pdf-compressor/engine";
 import { openPdf, renderScale, selectedPages } from "./engine";
 interface PageResult {
   page: number;
@@ -31,6 +34,7 @@ interface PageResult {
   size: number;
 }
 export function PdfToJpg({ tool }: { tool: Tool }) {
+  const limits = pdfLimits(usePremiumStatus() === "active");
   const [source, setSource] = useState<{ bytes: Uint8Array; name: string; total: number }>(),
     [range, setRange] = useState(""),
     [dpi, setDpi] = useState(96),
@@ -68,16 +72,18 @@ export function PdfToJpg({ tool }: { tool: Tool }) {
     const token = pick.current;
     setOpening(true);
     try {
-      if (file.size > MAX_PDF_BYTES) throw new Error("Choose a PDF smaller than 30 MB.");
+      if (file.size > limits.maxBytes)
+        throw new Error(`Choose a PDF smaller than ${limits.maxBytes / 1024 / 1024} MB.`);
       const bytes = new Uint8Array(await readImageBytes(file));
-      validatePdfBytes(bytes);
+      validatePdfBytes(bytes, limits.maxBytes);
       const pdf = await openPdf(bytes);
       const total = pdf.numPages;
       await pdf.loadingTask.destroy();
-      if (total < 1 || total > 100) throw new Error("Choose a PDF with 1–100 pages.");
+      if (total < 1 || total > limits.maxPages)
+        throw new Error(`Choose a PDF with 1–${limits.maxPages} pages.`);
       if (token === pick.current) {
         setSource({ bytes, name: file.name.replace(/\.[^.]+$/, ""), total });
-        if (total > 20) setRange("1-20");
+        if (total > limits.conversionPages) setRange(`1-${limits.conversionPages}`);
       }
     } catch (e) {
       if (token === pick.current)
@@ -97,7 +103,7 @@ export function PdfToJpg({ tool }: { tool: Tool }) {
     const timer = setTimeout(async () => {
       let pdf: Awaited<ReturnType<typeof openPdf>> | undefined;
       try {
-        const pages = selectedPages(range, source.total);
+        const pages = selectedPages(range, source.total, limits);
         pdf = await openPdf(source.bytes);
         const next: PageResult[] = [],
           entries: Record<string, Uint8Array> = {};
@@ -150,9 +156,13 @@ export function PdfToJpg({ tool }: { tool: Tool }) {
       clearTimeout(timer);
       urls.forEach((url) => URL.revokeObjectURL(url));
     };
-  }, [source, range, dpi, quality]);
+  }, [source, range, dpi, quality, limits]);
   return (
     <ToolWorkspace>
+      <PremiumExtras>
+        Open PDFs up to 60 MB and 300 pages. Free limits stay 30 MB and 100 pages. Convert up to 60
+        pages per run instead of 20; existing individual JPG and ZIP downloads stay free.
+      </PremiumExtras>
       <p className="rounded-xl border bg-accent p-4 text-sm text-accent-foreground">
         Convert PDF pages to JPEG images for free, on your device. Choose pages, resolution and
         quality, then download each JPG or one ZIP.
@@ -160,7 +170,7 @@ export function PdfToJpg({ tool }: { tool: Tool }) {
       <UploadArea
         accept="application/pdf,.pdf"
         title={opening ? "Opening PDF…" : `Add a PDF to use ${tool.name}`}
-        hint="PDF · Up to 30 MB, 100 pages · Convert up to 20 pages at once"
+        hint={`PDF · Up to ${limits.maxBytes / 1024 / 1024} MB, ${limits.maxPages} pages · Convert up to ${limits.conversionPages} pages at once`}
         disabled={opening || busy}
         onFiles={(picked) => void upload(picked)}
       />

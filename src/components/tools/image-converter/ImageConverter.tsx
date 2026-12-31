@@ -1,3 +1,7 @@
+import { BatchImageExport } from "@/components/premium/BatchImageExport";
+import { PremiumExtras } from "@/components/premium/PremiumExtras";
+import { usePremiumStatus } from "@/lib/premium";
+import { imageLimits } from "@/lib/premium-features";
 import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
@@ -53,6 +57,7 @@ export function ImageConverter({
   webp?: "png" | "any";
 }) {
   const pngOnly = pngToJpg || webp === "png";
+  const limits = imageLimits(usePremiumStatus() === "active");
   const [image, setImage] = useState<LocalImage | null>(null);
   const [originalUrl, setOriginalUrl] = useState("");
   const [result, setResult] = useState<Result | null>(null);
@@ -99,7 +104,7 @@ export function ImageConverter({
     const token = pick.current;
     setOpening(true);
     try {
-      const opened = await openLocalImage(file);
+      const opened = await openLocalImage(file, limits);
       if (token !== pick.current) return;
       if (pngOnly && opened.format !== "png") throw new Error("Choose a PNG image for this tool.");
       const preview = await encodeCanvas(opened.canvas, "png", 1);
@@ -202,6 +207,10 @@ export function ImageConverter({
         </div>
       )}
       <ToolWorkspace>
+        <PremiumExtras>
+          Open images up to 40 MB and work at up to 12 megapixels. Free limits remain 20 MB and 4
+          megapixels. To use the higher resolution, activate your code and pick the image again.
+        </PremiumExtras>
         <div hidden={!!image}>
           <UploadArea
             accept={pngOnly ? "image/png" : "image/*"}
@@ -212,7 +221,7 @@ export function ImageConverter({
                 ? "Opening image…"
                 : `Add ${pngOnly ? "a PNG" : "an image"} to use ${tool.name}`
             }
-            hint={`${pngOnly ? "PNG" : webp ? "WEBP, JPG or PNG" : "JPG, PNG or WebP"} · Up to 20 MB · Large photos are reduced to 4 megapixels`}
+            hint={`${pngOnly ? "PNG" : webp ? "WEBP, JPG or PNG" : "JPG, PNG or WebP"} · Up to ${limits.maxBytes / 1024 / 1024} MB · ${limits.maxPixels / 1_000_000} megapixels`}
           />
         </div>
         {image && (
@@ -275,15 +284,16 @@ export function ImageConverter({
               </div>
               <p className="text-xs text-muted-foreground">
                 {webp ? (
-                  "WEBP files are usually smaller than PNG or JPG at similar quality. Lower quality makes smaller files but loses detail; 100% keeps the most detail. WEBP and PNG can keep transparent areas, while JPG fills them with white. Some older browsers cannot create WEBP; if yours cannot, you will see a message instead of a file. Dimensions stay the same unless your image exceeds 4 megapixels."
+                  "WEBP files are usually smaller than PNG or JPG at similar quality. Lower quality makes smaller files but loses detail; 100% keeps the most detail. WEBP and PNG can keep transparent areas, while JPG fills them with white. Some older browsers cannot create WEBP; if yours cannot, you will see a message instead of a file. Dimensions stay the same unless your image exceeds the current working pixel limit."
                 ) : pngToJpg ? (
-                  "JPG cannot keep transparency: transparent areas are filled with your chosen background color. Lower quality may make smaller files but lose detail. Dimensions stay the same unless your image exceeds 4 megapixels; larger images are reduced for phone performance. Conversion does not always make files smaller."
+                  "JPG cannot keep transparency: transparent areas are filled with your chosen background color. Lower quality may make smaller files but lose detail. Dimensions stay the same unless your image exceeds the current working pixel limit; larger images are reduced for phone performance. Conversion does not always make files smaller."
                 ) : (
                   <>
                     PNG is lossless and has no quality setting. PNG and WebP can keep transparent
                     areas; turning off transparency fills them with white. JPG always uses a white
                     background. Conversion can increase file size. Dimensions stay at the working
-                    image size; photos over 4 megapixels are reduced to protect your device.
+                    image size; photos over the current working pixel limit are reduced to protect
+                    your device.
                   </>
                 )}
               </p>
@@ -362,6 +372,35 @@ export function ImageConverter({
             </div>
           </>
         )}
+        <BatchImageExport
+          accept={pngOnly ? "image/png" : "image/*"}
+          fileName="converted-images.zip"
+          settingsKey={JSON.stringify([
+            format,
+            quality,
+            keepTransparency,
+            background,
+            pngToJpg,
+            webp,
+          ])}
+          transform={async (item) => {
+            if (pngOnly && item.format !== "png")
+              throw new Error("Choose PNG images for this batch.");
+            const output = pngToJpg
+              ? "jpeg"
+              : webp === "png"
+                ? "webp"
+                : webp === "any" && item.format !== "webp"
+                  ? "webp"
+                  : webp === "any" && format === "webp"
+                    ? "jpeg"
+                    : format;
+            return {
+              blob: await convertImage(item.canvas, output, quality, keepTransparency, background),
+              name: `${item.name}-converted.${extension(output)}`,
+            };
+          }}
+        />
       </ToolWorkspace>
     </div>
   );

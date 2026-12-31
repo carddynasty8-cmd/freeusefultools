@@ -21,7 +21,7 @@ export const brand = {
    * Pricing page do not mention it; /premium still works by direct address.
    */
   premium: {
-    onSale: false,
+    onSale: true,
     priceUsd: 19,
     priceLabel: "$19",
     deviceLimit: 3,

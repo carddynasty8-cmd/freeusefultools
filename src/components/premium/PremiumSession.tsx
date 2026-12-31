@@ -5,6 +5,7 @@ import {
   deviceId,
   forgetActivation,
   markChecking,
+  markIdle,
   rememberActivation,
   savedCode,
 } from "@/lib/premium";
@@ -25,8 +26,8 @@ export function PremiumSession() {
     markChecking();
     redeem({ data: { code: saved, deviceId: deviceId() } })
       .then((result) => (result.ok ? rememberActivation(saved) : forgetActivation()))
-      // A dropped connection is not a refusal: keep Premium on for this visit.
-      .catch(() => rememberActivation(saved));
+      // Keep the saved code for a retry, but never grant extras without a successful check.
+      .catch(() => markIdle());
   }, [redeem]);
   return null;
 }

@@ -1,3 +1,4 @@
+import { BatchImageExport } from "@/components/premium/BatchImageExport";
 import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useState } from "react";
 import type { Tool } from "@/types/tool";
@@ -104,6 +105,15 @@ export function JpgToPng({ tool }: { tool: Tool }) {
           Convert more JPG images
         </RestartButton>
       </SettingsPanel>
+      <BatchImageExport
+        accept="image/jpeg"
+        fileName="png-images.zip"
+        settingsKey="png"
+        transform={async (item) => {
+          if (item.format !== "jpeg") throw new Error("Choose JPG or JPEG images for this batch.");
+          return { blob: await encodeCanvas(item.canvas, "png", 1), name: `${item.name}.png` };
+        }}
+      />
     </ToolWorkspace>
   );
 }

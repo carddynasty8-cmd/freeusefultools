@@ -14,17 +14,26 @@
 - [x] Verify the header search icon button opens search cleanly on tap and click in Chrome (at top of page and after scrolling).
 - [x] Page failed to load in Chrome ("This page didn't load"): reload once automatically before showing the error screen
 
+## Current Premium extras
+- [x] Add optional Premium batch ZIP export to Image Compressor, Image Resizer, Image Converter modes, Social Media Resizer and JPG to PNG; preserve every free function.
+- [x] Add higher limits for image intake, JPG to PNG collections, PDF Compressor, PDF to JPG and PDF Merger; test free and Premium boundaries.
+- [x] Show accurate Premium extras and pricing; test phone and desktop, run tests and save.
+
 ## Premium ($19 lifetime code)
 - [x] Connect the owner's own Stripe account (not Lovable's built-in payments)
 - [x] Match how 3D Create Lab sells and checks its lifetime code: checkout, code shown after payment, 3-device limit, Stripe decides if a code is paid
 - [x] Premium page at /premium with the buy button and the code box; checked wrong codes, unpaid codes, the device limit and that checkout opens
-- [ ] Apply the Premium extras (owner let me choose): keep everything free today free; with a code raise PDF limits (size, pages, files per merge), raise image size and batch counts in the multi-photo tools; mark future new tools Premium-only
-- [ ] Switch Premium on for visitors (`brand.premium.onSale`), add it to the menu and Pricing page — only after the extras above exist
+- [x] Apply the Premium extras (owner let me choose): keep everything free today free; with a code raise PDF limits (size, pages, files per merge), raise Image Compressor, Resizer and Converter limits and the JPG to PNG collection count; add optional image batch ZIP exports; no actual tools are locked
+- [x] Switch Premium on for visitors (`brand.premium.onSale`), add it to the menu and Pricing page — only after the extras above exist
 - [ ] Live site on Vercel needs these settings before Premium works there: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY — owner's Vercel account
 - [ ] Stripe webhook to /api/public/stripe-webhook (records a purchase if the buyer closes the tab) — needs the signing secret from the owner's Stripe account
 - [ ] A real paid purchase has not been tested: the connected Stripe key is live, so it would charge $19
 
 ## Private Premium admin
 - [x] Owner-only sign-in for carddynasty8@gmail.com and a protected /admin order dashboard (buyer name, email, payment status, amount, purchase date and lifetime code)
-- [ ] Owner creates the account at /auth and confirms the email; the signed-in orders view is unchecked until then
+- [x] Owner account exists, email is confirmed and admin role is present
+- [ ] Signed-in orders view is unchecked — needs the owner to sign in with their password
 - [x] After-payment screen: buyer gets the code, Copy and an Activate on this device button
+
+## Owner sign-in
+- [x] Check whether carddynasty8@gmail.com has an account and admin access; simplify owner sign-in without exposing buyer details.

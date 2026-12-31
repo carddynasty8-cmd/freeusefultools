@@ -20,18 +20,17 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
 });
 
-type Mode = "signin" | "signup" | "forgot";
+type Mode = "signin" | "forgot";
 
 const COPY: Record<Mode, { title: string; button: string }> = {
   signin: { title: "Owner sign-in", button: "Sign in" },
-  signup: { title: "Create the owner account", button: "Create account" },
   forgot: { title: "Reset your password", button: "Send reset link" },
 };
 
 function AuthPage() {
   const navigate = useNavigate();
   const [mode, setMode] = useState<Mode>("signin");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState("carddynasty8@gmail.com");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -63,15 +62,6 @@ function AuthPage() {
         });
         if (resetError) throw resetError;
         setInfo("If that address has an account, a reset link is on its way.");
-      } else if (mode === "signup") {
-        const { data, error: signUpError } = await supabase.auth.signUp({
-          email: cleanEmail,
-          password,
-          options: { emailRedirectTo: `${window.location.origin}/auth` },
-        });
-        if (signUpError) throw signUpError;
-        if (data.session) await navigate({ to: "/admin", replace: true });
-        else setInfo("Check your email and open the confirmation link, then sign in here.");
       } else {
         const { error: signInError } = await supabase.auth.signInWithPassword({
           email: cleanEmail,
@@ -97,7 +87,7 @@ function AuthPage() {
           {COPY[mode].title}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          This is only for the site owner. Every tool works without an account.
+          Sign in to view your Premium orders. Use your existing owner password.
         </p>
 
         <form onSubmit={submit} className="mt-6 grid gap-4">
@@ -121,7 +111,7 @@ function AuthPage() {
                 type="password"
                 required
                 minLength={8}
-                autoComplete={mode === "signup" ? "new-password" : "current-password"}
+                autoComplete="current-password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 className="h-11"
@@ -149,11 +139,6 @@ function AuthPage() {
           {mode !== "signin" ? (
             <button type="button" className={linkClass} onClick={() => switchMode("signin")}>
               Sign in
-            </button>
-          ) : null}
-          {mode !== "signup" ? (
-            <button type="button" className={linkClass} onClick={() => switchMode("signup")}>
-              Create the owner account
             </button>
           ) : null}
           {mode !== "forgot" ? (

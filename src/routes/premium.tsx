@@ -37,9 +37,12 @@ export const Route = createFileRoute("/premium")({
 });
 
 const INCLUDED = [
-  "Higher file size and page limits",
-  "Batch processing on the tools that support it",
-  "Premium-only tools as they are added",
+  "Image Compressor, Resizer and Converter: up to 40 MB and 12 megapixels",
+  "Batch ZIP export: image compression, resizing, conversion, social images and JPG to PNG",
+  "PDF Compressor and PDF to JPG: 60 MB and 300 pages; convert 60 pages per run",
+  "PDF Merger: 40 files, 60 MB each, 120 MB and 1,000 pages together",
+  "JPG to PNG: up to 24 images in the collection",
+  "Every existing tool and free download stays available",
   `One code works on up to ${brand.premium.deviceLimit} of your devices`,
   "Pay once, no subscription and no account",
 ];

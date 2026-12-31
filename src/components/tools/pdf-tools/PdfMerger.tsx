@@ -1,3 +1,6 @@
+import { PremiumExtras } from "@/components/premium/PremiumExtras";
+import { usePremiumStatus } from "@/lib/premium";
+import { mergeLimits } from "@/lib/premium-features";
 import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
@@ -12,7 +15,7 @@ import {
 import { movePhoto } from "../workspace/PhotoCollection";
 import { readImageBytes } from "../workspace/image-file";
 import { sizeLabel } from "../image-compressor/engine";
-import { MAX_MERGE_FILES, countPages, mergePdfs, validateMerge } from "./engine";
+import { countPages, mergePdfs, validateMerge } from "./engine";
 
 interface Item {
   id: number;
@@ -22,6 +25,7 @@ interface Item {
   bytes: Uint8Array;
 }
 export function PdfMerger({ tool }: { tool: Tool }) {
+  const limits = mergeLimits(usePremiumStatus() === "active");
   const [items, setItems] = useState<Item[]>([]),
     [opening, setOpening] = useState(false),
     [busy, setBusy] = useState(false),
@@ -49,14 +53,15 @@ export function PdfMerger({ tool }: { tool: Tool }) {
       problems: string[] = [];
     for (const file of picked) {
       try {
-        if (file.size > 30 * 1024 * 1024) throw new Error("is larger than 30 MB.");
+        if (file.size > limits.fileBytes)
+          throw new Error(`is larger than ${limits.fileBytes / 1024 / 1024} MB.`);
         let bytes;
         try {
           bytes = new Uint8Array(await readImageBytes(file));
         } catch {
           throw new Error("could not be read by your device. Try Pick from Files instead.");
         }
-        const pages = await countPages(bytes).catch((e: unknown) => {
+        const pages = await countPages(bytes, limits).catch((e: unknown) => {
           throw new Error(
             e instanceof Error ? e.message.replace(/^This PDF /, "") : "could not be opened.",
           );
@@ -68,9 +73,9 @@ export function PdfMerger({ tool }: { tool: Tool }) {
     }
     if (token !== pick.current) return;
     setItems((current) => {
-      const room = Math.max(0, MAX_MERGE_FILES - current.length);
+      const room = Math.max(0, limits.maxFiles - current.length);
       if (added.length > room)
-        problems.push(`Only ${MAX_MERGE_FILES} PDFs can be merged at a time.`);
+        problems.push(`Only ${limits.maxFiles} PDFs can be merged at a time.`);
       return [...current, ...added.slice(0, room)];
     });
     setError(problems.join(" "));
@@ -88,8 +93,11 @@ export function PdfMerger({ tool }: { tool: Tool }) {
     setBusy(true);
     const timer = setTimeout(async () => {
       try {
-        validateMerge(items);
-        const merged = await mergePdfs(items.map((item) => item.bytes));
+        validateMerge(items, limits);
+        const merged = await mergePdfs(
+          items.map((item) => item.bytes),
+          limits,
+        );
         if (token !== run.current) return;
         const blob = new Blob([new Uint8Array(merged.bytes)], { type: "application/pdf" });
         url.current = URL.createObjectURL(blob);
@@ -105,13 +113,17 @@ export function PdfMerger({ tool }: { tool: Tool }) {
       clearTimeout(timer);
       run.current++;
     };
-  }, [items]);
+  }, [items, limits]);
   const change = (update: (current: Item[]) => Item[]) => {
     setError("");
     setItems(update);
   };
   return (
     <ToolWorkspace>
+      <PremiumExtras>
+        Merge up to 40 PDFs, 60 MB each, with 120 MB and 1,000 pages together. Free limits remain 20
+        PDFs, 30 MB each, 60 MB and 500 pages together.
+      </PremiumExtras>
       <p className="rounded-xl border bg-accent p-4 text-sm text-accent-foreground">
         Join PDFs into one document, in the order you choose. {tool.name} is free and works on your
         device; pages are copied as they are, without lowering quality.
@@ -120,8 +132,8 @@ export function PdfMerger({ tool }: { tool: Tool }) {
         multiple
         accept="application/pdf,.pdf"
         title={opening ? "Opening PDFs…" : items.length ? "Add more PDFs" : "Add PDFs to merge"}
-        hint={`PDF · Up to ${MAX_MERGE_FILES} files, 30 MB each, 60 MB and 500 pages together · No password-protected PDFs`}
-        disabled={opening || items.length >= MAX_MERGE_FILES}
+        hint={`PDF · Up to ${limits.maxFiles} files, ${limits.fileBytes / 1024 / 1024} MB each, ${limits.maxBytes / 1024 / 1024} MB and ${limits.maxPages} pages together · No password-protected PDFs`}
+        disabled={opening || items.length >= limits.maxFiles}
         onFiles={(picked) => void upload(picked)}
       />
       <input

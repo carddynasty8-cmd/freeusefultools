@@ -1,3 +1,7 @@
+import { BatchImageExport } from "@/components/premium/BatchImageExport";
+import { PremiumExtras } from "@/components/premium/PremiumExtras";
+import { usePremiumStatus } from "@/lib/premium";
+import { imageLimits } from "@/lib/premium-features";
 import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
@@ -13,7 +17,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { DownloadButton, RestartButton, SettingsPanel, ToolWorkspace, UploadArea } from "../workspace";
+import {
+  DownloadButton,
+  RestartButton,
+  SettingsPanel,
+  ToolWorkspace,
+  UploadArea,
+} from "../workspace";
 import { openLocalImage, type LocalImage } from "../workspace/image-file";
 import { encodeCanvas, extension, sizeLabel, type OutputFormat } from "../image-compressor/engine";
 import {
@@ -31,6 +41,7 @@ interface Result {
   size: number;
 }
 export function ImageResizer({ tool }: { tool: Tool }) {
+  const limits = imageLimits(usePremiumStatus() === "active");
   const [image, setImage] = useState<LocalImage | null>(null);
   const [originalUrl, setOriginalUrl] = useState("");
   const [result, setResult] = useState<Result | null>(null);
@@ -79,7 +90,7 @@ export function ImageResizer({ tool }: { tool: Tool }) {
     const token = pick.current;
     setOpening(true);
     try {
-      const opened = await openLocalImage(file);
+      const opened = await openLocalImage(file, limits);
       if (token !== pick.current) return;
       const preview = await encodeCanvas(opened.canvas, "png", 1);
       if (token !== pick.current) return;
@@ -131,8 +142,8 @@ export function ImageResizer({ tool }: { tool: Tool }) {
       try {
         const dimensions =
           mode === "percent"
-            ? percentageDimensions(image.canvas, Number(percent))
-            : validateDimensions(Number(width), Number(height));
+            ? percentageDimensions(image.canvas, Number(percent), limits.maxPixels)
+            : validateDimensions(Number(width), Number(height), limits.maxPixels);
         const canvas = document.createElement("canvas");
         canvas.width = dimensions.width;
         canvas.height = dimensions.height;
@@ -163,7 +174,7 @@ export function ImageResizer({ tool }: { tool: Tool }) {
       clearTimeout(timer);
       run.current++;
     };
-  }, [image, width, height, percent, mode, format, quality]);
+  }, [image, width, height, percent, mode, format, quality, limits]);
   return (
     <div className="space-y-4">
       <p className="rounded-xl border bg-accent p-4 text-sm text-accent-foreground">
@@ -198,13 +209,17 @@ export function ImageResizer({ tool }: { tool: Tool }) {
         </div>
       )}
       <ToolWorkspace>
+        <PremiumExtras>
+          Open images up to 40 MB and work at up to 12 megapixels. Free limits remain 20 MB and 4
+          megapixels. To use the higher resolution, activate your code and pick the image again.
+        </PremiumExtras>
         <div hidden={!!image}>
           <UploadArea
             accept="image/*"
             onFiles={(files) => void upload(files)}
             disabled={opening}
             title={opening ? "Opening image…" : `Add an image to use ${tool.name}`}
-            hint="JPG, PNG or WebP · Up to 20 MB · Large photos are reduced to 4 megapixels"
+            hint={`JPG, PNG or WebP · Up to ${limits.maxBytes / 1024 / 1024} MB · ${limits.maxPixels / 1_000_000} megapixels`}
           />
         </div>
         {image && (
@@ -325,8 +340,9 @@ export function ImageResizer({ tool }: { tool: Tool }) {
               </div>
               <p className="text-xs text-muted-foreground">
                 Presets keep proportions and never enlarge the image. Unlock the aspect ratio only
-                if you want stretching. Output is limited to 4 megapixels and 8192 pixels per side.
-                PNG and WebP keep transparency; JPG uses a white background.
+                if you want stretching. Output is limited to {limits.maxPixels / 1_000_000}{" "}
+                megapixels and 8192 pixels per side. PNG and WebP keep transparency; JPG uses a
+                white background.
               </p>
             </SettingsPanel>
             {image.canvas.width !== image.originalWidth && (
@@ -386,6 +402,36 @@ export function ImageResizer({ tool }: { tool: Tool }) {
             </div>
           </>
         )}
+        <BatchImageExport
+          fileName="resized-images.zip"
+          settingsKey={JSON.stringify([width, height, percent, mode, format, quality])}
+          transform={async (item) => {
+            const size =
+              mode === "percent"
+                ? percentageDimensions(item.canvas, Number(percent), limits.maxPixels)
+                : validateDimensions(Number(width), Number(height), limits.maxPixels);
+            const canvas = document.createElement("canvas");
+            canvas.width = size.width;
+            canvas.height = size.height;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) throw new Error("Could not resize the batch.");
+            if (format === "jpeg") {
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, size.width, size.height);
+            }
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(item.canvas, 0, 0, size.width, size.height);
+            try {
+              return {
+                blob: await encodeCanvas(canvas, format, quality / 100),
+                name: `${item.name}-resized.${extension(format)}`,
+              };
+            } finally {
+              canvas.width = 1;
+              canvas.height = 1;
+            }
+          }}
+        />
       </ToolWorkspace>
     </div>
   );
