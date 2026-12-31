@@ -15,7 +15,8 @@
 - [x] Page failed to load in Chrome ("This page didn't load"): reload once automatically before showing the error screen
 
 ## Premium ($19 lifetime code)
-- [ ] Connect Stripe (setup form was closed by the owner; waiting for them to reopen it)
+- [x] Connect the owner's own Stripe account (not Lovable's built-in payments)
+- [ ] Match how 3D Create Lab sells and checks its lifetime code
 - [ ] Create the $19 lifetime product and checkout (waits on Stripe and the seller country)
 - [ ] Store and verify lifetime codes in Lovable Cloud; "Unlock Premium" and "Enter code" in the menu
 - [ ] Apply Premium: higher limits, batch processing, Premium-only tools (waits on the owner naming the tools)
