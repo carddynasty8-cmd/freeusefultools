@@ -31,7 +31,7 @@ use the editor.
 
 ## Project rules
 
-- **Standalone frontend.** No Lovable Cloud, Supabase, database, auth, storage, payments or paid API. No AI models or AI services, ever. Why: owner's strict constraint; must stay portable to GitHub and Vercel.
+- **Local tools, backend only for Premium.** Tools never call a backend or upload files. Lovable Cloud and Stripe are used solely for Premium checkout and for storing and verifying lifetime codes; no other database, auth, storage or paid API. No AI models or AI services, ever. Why: owner lifted the no-backend rule for Premium only; tools must stay on-device and portable.
 - **Portability.** App code uses only standard open-source packages; no Lovable-specific runtime imports in `src/components`, `src/data`, `src/lib/registry.ts` or routes. Why: future Vercel deployment.
 - **Registry is the only source of tools.** `src/data/tools.ts` and `src/data/categories.ts`, read through `src/lib/registry.ts`. Never hard-code a tool list, count or tool URL elsewhere. Why: adding a tool must be a one-entry change.
 - **Availability and access are separate fields** on a tool (`availability`, `access`, `premiumFeatures`). Why: a tool can be available while some features are Premium.
