@@ -6,7 +6,7 @@ import { AdminCard, AdminPageHeader, StatCard } from "@/components/admin/AdminPa
 import { BackendNotice } from "@/components/common/Notice";
 import { registry } from "@/lib/registry";
 
-export const Route = createFileRoute("/admin/")({
+export const Route = createFileRoute("/_authenticated/admin/")({
   component: AdminOverview,
 });
 
@@ -24,14 +24,18 @@ function AdminOverview() {
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard label="Tools registered" value={String(tools.length)} />
         <StatCard label="Categories" value={String(registry.getCategories().length)} />
-        <StatCard label="Available now" value={String(available)} hint={`${tools.length - available} coming soon`} />
+        <StatCard
+          label="Available now"
+          value={String(available)}
+          hint={`${tools.length - available} coming soon`}
+        />
         <StatCard label="With Premium features" value={String(premium)} />
       </div>
 
       <div className="mt-6">
         <BackendNotice>
-          Visitor numbers, sign-ups, subscriptions and revenue will appear here once sign-in, a
-          database and payments are added.
+          Premium buyers and payments are under Premium orders. Visitor numbers are not collected
+          here.
         </BackendNotice>
       </div>
 
@@ -49,7 +53,10 @@ function AdminOverview() {
                   <span className="min-w-0 flex-1 text-sm font-medium text-foreground">
                     {item.label}
                   </span>
-                  <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  <ArrowRight
+                    className="size-4 shrink-0 text-muted-foreground"
+                    aria-hidden="true"
+                  />
                 </AdminCard>
               </Link>
             </li>

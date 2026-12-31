@@ -1,15 +1,29 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Menu, ShieldAlert } from "lucide-react";
+import { ArrowLeft, LogOut, Menu } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { ADMIN_NAV } from "@/components/admin/admin-nav";
 import { Logo } from "@/components/common/Logo";
-import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 
 const itemClass =
   "flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground data-[status=active]:bg-accent data-[status=active]:text-accent-foreground";
 
-function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
+function AdminNav({
+  email,
+  onSignOut,
+  onNavigate,
+}: {
+  email: string;
+  onSignOut: () => void;
+  onNavigate?: () => void;
+}) {
   return (
     <nav aria-label="Admin" className="flex flex-col gap-1">
       {ADMIN_NAV.map((item) => {
@@ -32,11 +46,24 @@ function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
         <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
         Back to site
       </Link>
+      <button type="button" onClick={onSignOut} className={`${itemClass} cursor-pointer text-left`}>
+        <LogOut className="size-4 shrink-0" aria-hidden="true" />
+        Sign out
+      </button>
+      <p className="truncate px-3 pt-2 text-xs text-muted-foreground">Signed in as {email}</p>
     </nav>
   );
 }
 
-export function AdminShell({ children }: { children: ReactNode }) {
+export function AdminShell({
+  children,
+  email,
+  onSignOut,
+}: {
+  children: ReactNode;
+  email: string;
+  onSignOut: () => void;
+}) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -49,7 +76,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               Admin
             </span>
           </div>
-          <AdminNav />
+          <AdminNav email={email} onSignOut={onSignOut} />
         </div>
       </aside>
 
@@ -68,7 +95,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               <div className="pb-5">
                 <Logo />
               </div>
-              <AdminNav onNavigate={() => setOpen(false)} />
+              <AdminNav email={email} onSignOut={onSignOut} onNavigate={() => setOpen(false)} />
             </SheetContent>
           </Sheet>
           <Logo />
@@ -76,18 +103,6 @@ export function AdminShell({ children }: { children: ReactNode }) {
             Admin
           </span>
         </header>
-
-        <div
-          role="note"
-          className="flex gap-3 border-b border-warning-border bg-warning px-4 py-3 text-sm text-warning-foreground sm:px-6 lg:px-8"
-        >
-          <ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-          <p className="min-w-0">
-            <span className="font-semibold">Interface preview only.</span> This area has no sign-in
-            yet, so anyone with the address can open it. It shows only information that is already
-            public and has no working management actions.
-          </p>
-        </div>
 
         <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">{children}</main>
       </div>

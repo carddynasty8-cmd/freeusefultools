@@ -37,6 +37,41 @@ export function paidCodeOf(session: PaidSessionFacts): string | null {
   return code ? normalizeCode(code) : null;
 }
 
+export interface OrderSessionFacts extends PaidSessionFacts {
+  id: string;
+  created: number;
+  amount_total?: number | null;
+  currency?: string | null;
+  customer_details?: { name?: string | null; email?: string | null } | null;
+}
+
+export interface PremiumOrder {
+  id: string;
+  code: string;
+  name: string | null;
+  email: string | null;
+  amountCents: number;
+  currency: string;
+  paymentStatus: string;
+  purchasedAt: string;
+}
+
+/** An admin order row, or null. Only a paid Premium checkout counts as an order. */
+export function orderOf(session: OrderSessionFacts): PremiumOrder | null {
+  const code = paidCodeOf(session);
+  if (!code) return null;
+  return {
+    id: session.id,
+    code,
+    name: session.customer_details?.name?.trim() || null,
+    email: session.customer_details?.email?.trim() || null,
+    amountCents: session.amount_total ?? 0,
+    currency: (session.currency ?? "usd").toUpperCase(),
+    paymentStatus: "paid",
+    purchasedAt: new Date(session.created * 1000).toISOString(),
+  };
+}
+
 /** Where Stripe may send a buyer back to: this site, its Lovable addresses, or local development. */
 export function isAllowedOrigin(origin: string, siteUrl: string): boolean {
   let url: URL;

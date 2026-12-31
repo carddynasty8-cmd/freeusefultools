@@ -3,7 +3,14 @@ import Stripe from "stripe";
 import { brand } from "@/config/brand";
 import { supabasePublic } from "@/integrations/supabase/client.server";
 
-import { formatCode, normalizeCode, paidCodeOf, PREMIUM_PRODUCT } from "./premium-rules";
+import {
+  formatCode,
+  normalizeCode,
+  orderOf,
+  paidCodeOf,
+  PREMIUM_PRODUCT,
+  type PremiumOrder,
+} from "./premium-rules";
 
 function stripeClient(): Stripe {
   const key = process.env["STRIPE_SECRET_KEY"];
@@ -118,4 +125,25 @@ export async function redeemPremiumCode(rawCode: string, deviceId: string): Prom
     };
   }
   return NOT_RECOGNISED;
+}
+
+/** Paid Premium checkouts, newest first, straight from Stripe (the source of truth for payments). */
+export async function listPremiumOrders(): Promise<PremiumOrder[]> {
+  const stripe = stripeClient();
+  const orders: PremiumOrder[] = [];
+  let startingAfter: string | undefined;
+  for (let page = 0; page < 5; page += 1) {
+    const result = await stripe.checkout.sessions.list({
+      status: "complete",
+      limit: 100,
+      ...(startingAfter ? { starting_after: startingAfter } : {}),
+    });
+    for (const session of result.data) {
+      const order = orderOf(session);
+      if (order) orders.push(order);
+    }
+    startingAfter = result.data.at(-1)?.id;
+    if (!result.has_more || !startingAfter) break;
+  }
+  return orders;
 }

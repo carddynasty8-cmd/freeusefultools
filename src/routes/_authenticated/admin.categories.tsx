@@ -4,7 +4,7 @@ import { AdminPageHeader } from "@/components/admin/AdminPage";
 import { BackendNotice } from "@/components/common/Notice";
 import { registry } from "@/lib/registry";
 
-export const Route = createFileRoute("/admin/categories")({
+export const Route = createFileRoute("/_authenticated/admin/categories")({
   component: AdminCategories,
 });
 
@@ -37,7 +37,9 @@ function AdminCategories() {
                   >
                     {category.name}
                   </Link>
-                  <p className="truncate text-xs text-muted-foreground">/category/{category.slug}</p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    /category/{category.slug}
+                  </p>
                 </div>
                 <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
                   {registry.getCategoryCount(category.slug)} tools

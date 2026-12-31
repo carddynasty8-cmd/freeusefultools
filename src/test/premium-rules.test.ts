@@ -6,6 +6,7 @@ import {
   isAllowedOrigin,
   looksLikeCode,
   normalizeCode,
+  orderOf,
   paidCodeOf,
   PREMIUM_PRODUCT,
 } from "@/lib/premium-rules";
@@ -45,5 +46,28 @@ describe("Premium lifetime code", () => {
     expect(isAllowedOrigin("https://evil.example", brand.siteUrl)).toBe(false);
     expect(isAllowedOrigin("https://freeusefultools.com.evil.example", brand.siteUrl)).toBe(false);
     expect(isAllowedOrigin("not a url", brand.siteUrl)).toBe(false);
+  });
+
+  it("lists only paid Premium checkouts as orders, with buyer, amount and date", () => {
+    const base = {
+      id: "cs_live_1",
+      created: 1798675200,
+      amount_total: 1900,
+      currency: "usd",
+      customer_details: { name: " Ada Buyer ", email: "ada@example.com" },
+      metadata: { product: PREMIUM_PRODUCT, code: "tbx-abcd-efgh-jklm" },
+    };
+    expect(orderOf({ ...base, payment_status: "paid" })).toEqual({
+      id: "cs_live_1",
+      code: "TBX-ABCD-EFGH-JKLM",
+      name: "Ada Buyer",
+      email: "ada@example.com",
+      amountCents: 1900,
+      currency: "USD",
+      paymentStatus: "paid",
+      purchasedAt: new Date(1798675200 * 1000).toISOString(),
+    });
+    expect(orderOf({ ...base, payment_status: "unpaid" })).toBeNull();
+    expect(orderOf({ ...base, payment_status: "paid", metadata: { product: "other" } })).toBeNull();
   });
 });

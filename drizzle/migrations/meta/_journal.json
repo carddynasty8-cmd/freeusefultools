@@ -8,6 +8,13 @@
       "when": 1798679409177,
       "tag": "0000_create_lifetime_codes",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798680507044,
+      "tag": "0001_add_owner_admin_access",
+      "breakpoints": true
     }
   ]
 }

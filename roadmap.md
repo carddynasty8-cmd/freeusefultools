@@ -25,4 +25,6 @@
 - [ ] A real paid purchase has not been tested: the connected Stripe key is live, so it would charge $19
 
 ## Private Premium admin
-- [ ] Add owner-only sign-in for carddynasty8@gmail.com and a protected /admin order dashboard (buyer name, email, payment status, amount, purchase date and lifetime code) — awaiting permission to extend Cloud use to owner authentication. Free visitors remain account-free.
+- [x] Owner-only sign-in for carddynasty8@gmail.com and a protected /admin order dashboard (buyer name, email, payment status, amount, purchase date and lifetime code)
+- [ ] Owner creates the account at /auth and confirms the email; the signed-in orders view is unchecked until then
+- [x] After-payment screen: buyer gets the code, Copy and an Activate on this device button

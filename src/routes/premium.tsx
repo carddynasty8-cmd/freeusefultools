@@ -176,6 +176,20 @@ function PremiumPage() {
             <Copy className="size-4" aria-hidden="true" />
             {copied ? "Copied" : "Copy code"}
           </Button>
+          <Button
+            type="button"
+            size="lg"
+            className="mt-4 sm:ml-3"
+            disabled={redeeming || status === "active"}
+            onClick={() => void activate(purchasedCode)}
+          >
+            {redeeming ? (
+              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <Check className="size-4" aria-hidden="true" />
+            )}
+            {status === "active" ? "Active on this device" : "Activate on this device"}
+          </Button>
           <p className="mt-4 text-sm text-muted-foreground">
             Save it somewhere safe. Enter it on this page on your other devices, up to{" "}
             {brand.premium.deviceLimit} in total.

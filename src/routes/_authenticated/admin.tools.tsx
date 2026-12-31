@@ -5,7 +5,7 @@ import { AccessBadge, StatusBadge } from "@/components/common/AccessBadge";
 import { BackendNotice } from "@/components/common/Notice";
 import { registry } from "@/lib/registry";
 
-export const Route = createFileRoute("/admin/tools")({
+export const Route = createFileRoute("/_authenticated/admin/tools")({
   component: AdminTools,
 });
 
@@ -60,11 +60,21 @@ function AdminTools() {
         <table className="w-full text-left text-sm">
           <thead className="border-b bg-muted text-xs uppercase tracking-wider text-muted-foreground">
             <tr>
-              <th scope="col" className="px-4 py-3 font-medium">Tool</th>
-              <th scope="col" className="px-4 py-3 font-medium">Category</th>
-              <th scope="col" className="px-4 py-3 font-medium">Access</th>
-              <th scope="col" className="px-4 py-3 font-medium">Status</th>
-              <th scope="col" className="px-4 py-3 text-right font-medium">Popularity</th>
+              <th scope="col" className="px-4 py-3 font-medium">
+                Tool
+              </th>
+              <th scope="col" className="px-4 py-3 font-medium">
+                Category
+              </th>
+              <th scope="col" className="px-4 py-3 font-medium">
+                Access
+              </th>
+              <th scope="col" className="px-4 py-3 font-medium">
+                Status
+              </th>
+              <th scope="col" className="px-4 py-3 text-right font-medium">
+                Popularity
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y">
