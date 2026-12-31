@@ -50,6 +50,8 @@ export interface Tool {
   premiumFeatures: string[];
   /** Implemented optional Lifetime batch ZIP export; existing downloads stay free. */
   batchExport?: "premium";
+  /** Implemented higher limits with Lifetime; existing free allowances stay unchanged. */
+  lifetimeLimits?: true;
   /** Extra search terms. */
   keywords: string[];
   /** What the tool does, shown on its page. */

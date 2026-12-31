@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { CATEGORIES } from "@/data/categories";
 import { TOOLS } from "@/data/tools";
-import { createRegistry, getToolFaq, registry } from "@/lib/registry";
+import { createRegistry, getToolAccessLabel, getToolFaq, registry } from "@/lib/registry";
 import type { Tool } from "@/types/tool";
 
 describe("tool registry data", () => {
@@ -73,6 +73,25 @@ describe("tool registry data", () => {
     expect(
       TOOLS.filter((tool) => tool.availability === "available").map((tool) => tool.slug).sort(),
     ).toEqual(Object.keys(toolImplementations).sort());
+  });
+});
+
+describe("implemented Lifetime access labels", () => {
+  it("keeps tools with no implemented Lifetime extras labelled Free", () => {
+    expect(getToolAccessLabel({})).toBe("Free");
+    expect(getToolAccessLabel(registry.getTool("qr-code-generator")!)).toBe("Free");
+    expect(getToolAccessLabel(registry.getTool("sticker-sheet-maker")!)).toBe("Free");
+  });
+  it("labels batch export tools Free + Lifetime", () => {
+    for (const tool of TOOLS.filter((tool) => tool.batchExport)) {
+      expect(getToolAccessLabel(tool), tool.slug).toBe("Free + Lifetime");
+    }
+  });
+  it("labels higher-limit PDF tools Free + Lifetime even without a batch badge", () => {
+    for (const slug of ["pdf-to-jpg", "pdf-merger", "pdf-compressor"]) {
+      expect(getToolAccessLabel(registry.getTool(slug)!)).toBe("Free + Lifetime");
+    }
+    expect(getToolAccessLabel(registry.getTool("pdf-splitter")!)).toBe("Free");
   });
 });
 

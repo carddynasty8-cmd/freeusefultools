@@ -1275,6 +1275,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "pdf-to-jpg",
+    lifetimeLimits: true,
     availability: "available",
     name: "PDF to JPG",
     description: "Convert PDF pages to JPG or JPEG images and download them individually or as a ZIP.",
@@ -1317,6 +1318,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "pdf-merger",
+    lifetimeLimits: true,
     availability: "available",
     steps: [
       "Add two or more PDFs.",
@@ -1393,6 +1395,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "pdf-compressor",
+    lifetimeLimits: true,
     availability: "available",
     name: "PDF Compressor",
     description: "Optimize PDF file size without lowering image quality.",

@@ -132,7 +132,7 @@ function ToolResult({ tool, onSelect }: { tool: Tool; onSelect: (tool: Tool) => 
           {tool.description}
         </span>
       </span>
-      <AccessBadge access={tool.access} className="hidden sm:inline-flex" />
+      <AccessBadge tool={tool} className="hidden sm:inline-flex" />
     </CommandItem>
   );
 }

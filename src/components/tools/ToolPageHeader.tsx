@@ -14,7 +14,7 @@ export function ToolPageHeader({ tool }: { tool: Tool }) {
           {tool.description}
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <AccessBadge access={tool.access} />
+          <AccessBadge tool={tool} />
           <StatusBadge availability={tool.availability} />
         </div>
       </div>

@@ -133,9 +133,9 @@ export function ToolBrowser({
                       {renderToolLink(
                         tool,
                         <>
-                          <div className="flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center justify-between gap-1">
                             <Icon className="size-4 opacity-80" aria-hidden="true" />
-                            <AccessBadge access={tool.access} className={active ? "bg-primary-foreground text-primary" : ""} />
+                            <AccessBadge tool={tool} className={`px-2 text-[0.65rem] ${active ? "bg-primary-foreground text-primary" : ""}`} />
                           </div>
                           <h3 className="mt-3 text-base font-semibold leading-snug">{tool.name}</h3>
                           <p
@@ -143,12 +143,12 @@ export function ToolBrowser({
                           >
                             {tool.description}
                           </p>
-                          <div className="mt-auto flex justify-center pt-3">
+                          <div className="mt-auto flex items-end justify-between gap-2 pt-3">
                             <BatchExportBadge tool={tool} />
+                            <span className="ml-auto text-[0.65rem] font-medium max-[899px]:hidden">
+                              {active ? "Selected" : "Use tool"}
+                            </span>
                           </div>
-                          <span className="mt-3 flex items-center justify-end gap-2 text-[0.65rem] font-medium">
-                            <span>{active ? "Selected" : "Use tool"}</span>
-                          </span>
                         </>,
                         `tool-browser-card ${active ? "bg-primary bg-brand-gradient text-primary-foreground shadow-card-hover" : "bg-card text-card-foreground hover:bg-secondary"}`,
                         active,

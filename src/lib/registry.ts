@@ -4,6 +4,11 @@ import { COMPANIONS } from "@/data/companions";
 import { TOOLS } from "@/data/tools";
 import type { Category, Tool, ToolFaq, ToolSort } from "@/types/tool";
 
+/** Only implemented Lifetime extras affect the public badge; planned metadata does not. */
+export function getToolAccessLabel(tool: Pick<Tool, "batchExport" | "lifetimeLimits">) {
+  return tool.batchExport || tool.lifetimeLimits ? "Free + Lifetime" : "Free";
+}
+
 /** Public pages that are not generated from the registry. */
 export const STATIC_PATHS = ["/", "/tools", "/pricing", "/about", "/contact", "/privacy", "/terms"];
 

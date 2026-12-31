@@ -47,7 +47,7 @@ function AdminTools() {
                 </div>
               </div>
               <div className="mt-3 flex flex-wrap gap-1.5">
-                <AccessBadge access={tool.access} />
+                <AccessBadge tool={tool} />
                 <StatusBadge availability={tool.availability} />
               </div>
             </li>
@@ -96,7 +96,7 @@ function AdminTools() {
                     {registry.getCategory(tool.category)?.name}
                   </td>
                   <td className="px-4 py-3">
-                    <AccessBadge access={tool.access} />
+                    <AccessBadge tool={tool} />
                   </td>
                   <td className="px-4 py-3">
                     <StatusBadge availability={tool.availability} />
