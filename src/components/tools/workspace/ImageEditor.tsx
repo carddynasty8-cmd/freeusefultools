@@ -1,4 +1,5 @@
 import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
+import { BatchImageExport } from "@/components/premium/BatchImageExport";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -71,6 +72,8 @@ export function ImageEditor({
   restartLabel,
   intro,
   ready = true,
+  batchSettingsKey,
+  batchDraw,
 }: {
   state: EditorImageState;
   draw: (image: LocalImage) => HTMLCanvasElement;
@@ -79,6 +82,8 @@ export function ImageEditor({
   restartLabel: string;
   intro: string;
   ready?: boolean;
+  batchSettingsKey?: string;
+  batchDraw?: (image: LocalImage) => HTMLCanvasElement;
 }) {
   const { image, upload, opening, error, reset } = state;
   const [format, setFormat] = useState<OutputFormat>("png");
@@ -264,6 +269,35 @@ export function ImageEditor({
           </>
         )}
       </ToolWorkspace>
+      {batchSettingsKey !== undefined && (
+        <BatchImageExport
+          settingsKey={JSON.stringify([batchSettingsKey, format, quality, ready])}
+          transform={async (local) => {
+            if (!ready)
+              throw new Error("Choose an image above and finish the tool settings first.");
+            const canvas = (batchDraw ?? draw)(local);
+            try {
+              if (format === "jpeg") {
+                const ctx = canvas.getContext("2d");
+                if (!ctx) throw new Error("Your browser could not prepare the image.");
+                ctx.globalCompositeOperation = "destination-over";
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.globalCompositeOperation = "source-over";
+              }
+              return {
+                blob: await encodeCanvas(canvas, format, quality / 100),
+                name: `${local.name}-edited.${extension(format)}`,
+              };
+            } finally {
+              if (canvas !== local.canvas) {
+                canvas.width = 1;
+                canvas.height = 1;
+              }
+            }
+          }}
+        />
+      )}
     </div>
   );
 }

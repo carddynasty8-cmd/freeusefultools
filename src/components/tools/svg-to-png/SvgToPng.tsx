@@ -1,4 +1,5 @@
 import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
+import { BatchImageExport } from "@/components/premium/BatchImageExport";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Textarea } from "@/components/ui/textarea";
@@ -41,7 +42,7 @@ export function SvgToPng({ tool }: { tool: Tool }) {
     [],
   );
   function load(text: string) {
-    setRevision(current => current + 1);
+    setRevision((current) => current + 1);
     setCode(text);
     setError("");
     try {
@@ -224,6 +225,30 @@ export function SvgToPng({ tool }: { tool: Tool }) {
           </RestartButton>
         </div>
       </section>
+      <BatchImageExport
+        settingsKey={JSON.stringify([width, height, transparent, background])}
+        accept="image/svg+xml,.svg"
+        hint="Up to 20 SVGs · 2 MB each"
+        details="Convert up to 20 self-contained SVG files to PNG with the width, height and background above, then download one ZIP. Up to 2 MB per SVG; all processing stays on your device."
+        transformFile={async (file) => {
+          if (file.size > 2_000_000) throw new Error("Choose SVGs smaller than 2 MB each.");
+          const canvas = await renderSvg(
+            new TextDecoder().decode(await readImageBytes(file)),
+            width,
+            height,
+            transparent ? null : background,
+          );
+          try {
+            return {
+              blob: await encodeCanvas(canvas, "png", 1),
+              name: `${file.name.replace(/\.svg$/i, "")}.png`,
+            };
+          } finally {
+            canvas.width = 1;
+            canvas.height = 1;
+          }
+        }}
+      />
     </ToolWorkspace>
   );
 }

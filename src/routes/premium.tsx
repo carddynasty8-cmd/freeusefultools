@@ -39,6 +39,7 @@ export const Route = createFileRoute("/premium")({
 const INCLUDED = [
   "Image Compressor, Resizer and Converter: up to 40 MB and 12 megapixels",
   "Batch ZIP export: image compression, resizing, conversion, social images and JPG to PNG",
+  "Batch ZIP export: image adjustments, rounded corners, borders, color replacement, metadata removal, circle crops, frames, blur, watermarks, background removal and SVG to PNG",
   "PDF Compressor and PDF to JPG: 60 MB and 300 pages; convert 60 pages per run",
   "PDF Merger: 40 files, 60 MB each, 120 MB and 1,000 pages together",
   "JPG to PNG: up to 24 images in the collection",
@@ -226,7 +227,7 @@ function PremiumPage() {
           </ul>
           <Button type="button" size="lg" className="mt-6 w-full" disabled={buying} onClick={buy}>
             {buying ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
-            {buying ? "Opening checkout…" : `Unlock Premium for ${brand.premium.priceLabel}`}
+            {buying ? "Opening checkout…" : `Unlock Lifetime for ${brand.premium.priceLabel}`}
           </Button>
           {buyError ? (
             <p role="alert" className="mt-3 text-sm text-destructive">

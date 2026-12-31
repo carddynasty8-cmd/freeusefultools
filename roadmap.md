@@ -6,6 +6,12 @@
 - [x] Remove customer sign-up and account navigation; redirect retired URLs without deleting existing users or data.
 - [x] Automatically supply public Cloud connection settings; only Stripe secret and webhook signing secret need manual Vercel setup.
 - [x] Verify phone and desktop checkout, rejected code, pricing and non-admin lock-out; 412 tests pass and build is clear.
-- [ ] Owner must redeploy Vercel, configure `/api/public/stripe-webhook` for checkout.session.completed and checkout.session.async_payment_succeeded, and add STRIPE_WEBHOOK_SECRET (not currently saved in Lovable).
+- [x] Owner added both Stripe variables and redeployed Vercel; live endpoint rejects unsigned requests and Stripe destination is active with both events.
 - [ ] A real paid purchase and live webhook delivery remain untested; the connected live Stripe key would charge $19.
 - [ ] Owner's signed-in order list remains untested; requires the owner to sign in.
+
+## More Lifetime batch exports
+- [x] Add local Premium batch ZIP export to 13 additional image tools, preserving free exports.
+- [x] Add Unlock Lifetime · $19 by the tool count and rename unlock buttons.
+- [x] Update Pricing; verify all 13 new batch ZIP exports on phone and desktop using simulated activation, free downloads, card indicators and Lifetime navigation. All 415 tests pass.
+- [x] Add a small Lifetime batch-export indicator on eligible tool cards.

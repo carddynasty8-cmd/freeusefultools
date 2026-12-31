@@ -48,6 +48,8 @@ export interface Tool {
   access: ToolAccess;
   /** Individual features that need Premium (for "freemium" or "premium"). */
   premiumFeatures: string[];
+  /** Implemented optional Lifetime batch ZIP export; existing downloads stay free. */
+  batchExport?: "premium";
   /** Extra search terms. */
   keywords: string[];
   /** What the tool does, shown on its page. */

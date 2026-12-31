@@ -57,6 +57,8 @@ function PricingPage() {
           summary="Optional extras, not locked tools. One lifetime code works on up to three devices."
           features={[
             "Batch ZIP export for image compression, resizing, conversion and social images",
+            "Batch ZIP export for black & white, inverted colors, flipping, rounded corners, borders and color replacement",
+            "Batch ZIP export for metadata removal, circle crops, frames, blur, watermarks, background removal and SVG to PNG",
             "JPG to PNG: batch ZIP export and up to 24 images per collection",
             "Image Compressor, Resizer and Converter: 40 MB and 12 megapixels",
             "PDF Compressor and PDF to JPG: 60 MB and 300 pages",

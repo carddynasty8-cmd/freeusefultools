@@ -25,6 +25,7 @@ export function ImageFrame({ tool }: { tool: Tool }) {
         },
       }}
       draw={draw}
+      batchSettingsKey={JSON.stringify(options)}
       intro={`Add a classic bevelled frame, a modern gallery frame or an instant-photo border, with an optional caption. ${tool.name} is free.`}
       downloadLabel="Download framed image"
       restartLabel="Frame another image"

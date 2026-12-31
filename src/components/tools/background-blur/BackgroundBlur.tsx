@@ -1,4 +1,5 @@
 import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
+import { BatchImageExport } from "@/components/premium/BatchImageExport";
 import { useEffect, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Slider } from "@/components/ui/slider";
@@ -148,6 +149,31 @@ export function BackgroundBlur({ tool }: { tool: Tool }) {
           Blur another image
         </RestartButton>
       </SettingsPanel>
+      <BatchImageExport
+        settingsKey={JSON.stringify(options)}
+        details="Blur up to 20 images using the focus settings above and download a PNG ZIP. Up to 40 MB each and 100 MB together. Images are fitted within 1600 px, just like the single-image preview."
+        transform={async (local) => {
+          const scale = Math.min(1, 1600 / Math.max(local.canvas.width, local.canvas.height));
+          const source = document.createElement("canvas");
+          source.width = Math.max(1, Math.round(local.canvas.width * scale));
+          source.height = Math.max(1, Math.round(local.canvas.height * scale));
+          const ctx = source.getContext("2d");
+          if (!ctx) throw new Error("Your browser could not prepare the image.");
+          ctx.drawImage(local.canvas, 0, 0, source.width, source.height);
+          const canvas = drawBlur(source, options);
+          try {
+            return {
+              blob: await encodeCanvas(canvas, "png", 1),
+              name: `${local.name}-blurred.png`,
+            };
+          } finally {
+            source.width = 1;
+            source.height = 1;
+            canvas.width = 1;
+            canvas.height = 1;
+          }
+        }}
+      />
     </ToolWorkspace>
   );
 }

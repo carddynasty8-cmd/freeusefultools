@@ -1,12 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import {
-  Coffee,
-  Crown,
-  ExternalLink,
-  Home,
-  LayoutGrid,
-  ShieldCheck,
-} from "lucide-react";
+import { Coffee, Crown, ExternalLink, Home, LayoutGrid, ShieldCheck } from "lucide-react";
 
 import { getCategoryNavItems } from "@/components/navigation/nav-items";
 import { ThemeToggle } from "@/components/navigation/ThemeToggle";
@@ -98,7 +91,7 @@ export function SidebarNav({ label, onNavigate }: { label: string; onNavigate?: 
           className={`${itemClass} border border-primary/35 font-semibold text-foreground`}
         >
           <Crown className="size-5 shrink-0 text-primary" aria-hidden="true" />
-          {premium === "active" ? "Premium active" : "Unlock Premium"}
+          {premium === "active" ? "Premium active" : "Unlock Lifetime"}
           {premium === "active" ? null : (
             <span className={countClass}>{brand.premium.priceLabel}</span>
           )}

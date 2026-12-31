@@ -1,4 +1,6 @@
 import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
+import { BatchImageExport } from "@/components/premium/BatchImageExport";
+import { encodeCanvas } from "../image-compressor/engine";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -142,7 +144,18 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
   }
   function exportPng() {
     const token = ++exportGeneration.current;
-    resultCanvas.current?.toBlob((blob) => {
+    if (!image || !pixels.current) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    canvas
+      .getContext("2d")
+      ?.putImageData(
+        new ImageData(new Uint8ClampedArray(pixels.current), image.width, image.height),
+        0,
+        0,
+      );
+    canvas.toBlob((blob) => {
       if (token !== exportGeneration.current) return;
       if (!blob) {
         setError("PNG export failed. Try removing the background again.");
@@ -365,8 +378,8 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
                 everywhere.
               </p>
               <p className="text-xs text-muted-foreground">
-                The background color is detected from the corners of your image. The result
-                updates by itself when you change a setting.
+                The background color is detected from the corners of your image. The result updates
+                by itself when you change a setting.
               </p>
             </fieldset>
           </SettingsPanel>
@@ -439,7 +452,13 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
                   label="Download PNG"
                 />
               )}
-              <RestartButton type="button" size="lg" variant="outline" onRestart={reset} disabled={busy}>
+              <RestartButton
+                type="button"
+                size="lg"
+                variant="outline"
+                onRestart={reset}
+                disabled={busy}
+              >
                 Remove another image's background
               </RestartButton>
             </div>
@@ -452,6 +471,41 @@ export function BackgroundRemover({ tool }: { tool: Tool }) {
           />
         )}
       </ToolWorkspace>
+      <BatchImageExport
+        settingsKey={JSON.stringify([tolerance, softness, contiguous])}
+        details="Remove solid backgrounds from up to 20 images and download a transparent PNG ZIP. Each photo detects its own background color and uses your tolerance and edge settings. Up to 40 MB each and 100 MB together; working images stay within 4 megapixels."
+        transform={async (local) => {
+          const fitted = fitWithinLimit(local.canvas.width, local.canvas.height);
+          const canvas = document.createElement("canvas");
+          canvas.width = fitted.width;
+          canvas.height = fitted.height;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) throw new Error("Your browser could not prepare the image.");
+          ctx.drawImage(local.canvas, 0, 0, canvas.width, canvas.height);
+          const input = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const processed = await removeBackground(
+            input,
+            detectColor(input),
+            tolerance,
+            softness,
+            contiguous,
+          );
+          ctx.putImageData(
+            new ImageData(new Uint8ClampedArray(processed), canvas.width, canvas.height),
+            0,
+            0,
+          );
+          try {
+            return {
+              blob: await encodeCanvas(canvas, "png", 1),
+              name: `${local.name}-no-background.png`,
+            };
+          } finally {
+            canvas.width = 1;
+            canvas.height = 1;
+          }
+        }}
+      />
     </div>
   );
 }

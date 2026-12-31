@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import { AccessBadge, StatusBadge } from "@/components/common/AccessBadge";
+import { BatchExportBadge } from "@/components/common/BatchExportBadge";
 import { buttonVariants } from "@/components/ui/button";
 import type { Tool } from "@/types/tool";
 
@@ -22,11 +23,14 @@ export function ToolCard({ tool }: { tool: Tool }) {
           aria-hidden="true"
         />
       </div>
-      <h3 className="mt-4 text-lg font-semibold text-foreground transition-colors group-hover:text-primary-foreground">{tool.name}</h3>
+      <h3 className="mt-4 text-lg font-semibold text-foreground transition-colors group-hover:text-primary-foreground">
+        {tool.name}
+      </h3>
       <p className="mt-1 flex-1 text-sm leading-relaxed text-muted-foreground transition-colors group-hover:text-primary-foreground/85">
         {tool.description}
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-1.5">
+        <BatchExportBadge tool={tool} />
         <AccessBadge
           access={tool.access}
           className="group-hover:border-primary-foreground/40 group-hover:bg-primary-foreground/15 group-hover:text-primary-foreground"
@@ -35,7 +39,13 @@ export function ToolCard({ tool }: { tool: Tool }) {
           <StatusBadge availability={tool.availability} />
         ) : null}
       </div>
-      <span className={buttonVariants({ className: "mt-4 w-full group-hover:border-transparent group-hover:bg-foreground group-hover:bg-none group-hover:text-background", variant: tool.availability === "available" ? "default" : "outline" })}>
+      <span
+        className={buttonVariants({
+          className:
+            "mt-4 w-full group-hover:border-transparent group-hover:bg-foreground group-hover:bg-none group-hover:text-background",
+          variant: tool.availability === "available" ? "default" : "outline",
+        })}
+      >
         {tool.availability === "available" ? "Use tool" : "View details"}
         <ArrowUpRight className="size-4" aria-hidden="true" />
       </span>

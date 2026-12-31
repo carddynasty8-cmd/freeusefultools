@@ -8,7 +8,14 @@ import { SettingsPanel } from "../workspace";
 import { Choice, ColorControl } from "../workspace/EditorControls";
 import { ImageEditor, useEditorImage } from "../workspace/ImageEditor";
 import type { LocalImage } from "../workspace/image-file";
-import { centeredCircle, CIRCLE_SIZES, clampCircle, drawCircle, outputSize, type Circle } from "./engine";
+import {
+  centeredCircle,
+  CIRCLE_SIZES,
+  clampCircle,
+  drawCircle,
+  outputSize,
+  type Circle,
+} from "./engine";
 
 export function CircleCrop({ tool }: { tool: Tool }) {
   const state = useEditorImage();
@@ -28,7 +35,12 @@ export function CircleCrop({ tool }: { tool: Tool }) {
         local.canvas.width,
         local.canvas.height,
       );
-      return drawCircle(local.canvas, area, outputSize(area, Number(size)), solid ? fill : undefined);
+      return drawCircle(
+        local.canvas,
+        area,
+        outputSize(area, Number(size)),
+        solid ? fill : undefined,
+      );
     },
     [circle, size, solid, fill],
   );
@@ -47,6 +59,28 @@ export function CircleCrop({ tool }: { tool: Tool }) {
     <ImageEditor
       state={state}
       draw={draw}
+      batchSettingsKey={JSON.stringify([circle, width, height, size, solid, fill])}
+      batchDraw={(local) => {
+        const area = clampCircle(
+          circle
+            ? {
+                x: (circle.x / width) * local.canvas.width,
+                y: (circle.y / height) * local.canvas.height,
+                size:
+                  (circle.size / Math.min(width, height)) *
+                  Math.min(local.canvas.width, local.canvas.height),
+              }
+            : centeredCircle(local.canvas.width, local.canvas.height),
+          local.canvas.width,
+          local.canvas.height,
+        );
+        return drawCircle(
+          local.canvas,
+          area,
+          outputSize(area, Number(size)),
+          solid ? fill : undefined,
+        );
+      }}
       ready={!!circle}
       intro={`Cut a photo into a perfect circle for a profile picture, avatar or logo with the free ${tool.name}.`}
       downloadLabel="Download circle image"
@@ -54,7 +88,10 @@ export function CircleCrop({ tool }: { tool: Tool }) {
     >
       {image && (
         <>
-          <section aria-label="Choose the circle" className="min-w-0 rounded-2xl border bg-card p-5">
+          <section
+            aria-label="Choose the circle"
+            className="min-w-0 rounded-2xl border bg-card p-5"
+          >
             <h2 className="font-sans text-sm font-semibold">Choose the circle</h2>
             <p className="my-3 text-xs text-muted-foreground">
               Drag the circle over the part you want to keep and pull its handles to make it bigger
@@ -123,18 +160,26 @@ export function CircleCrop({ tool }: { tool: Tool }) {
                 onChange={setSize}
                 options={CIRCLE_SIZES.map((value) => ({
                   value: String(value),
-                  label: value === 0 ? `Same as the circle (${circle?.size ?? 0} px)` : `${value} × ${value} px`,
+                  label:
+                    value === 0
+                      ? `Same as the circle (${circle?.size ?? 0} px)`
+                      : `${value} × ${value} px`,
                 }))}
               />
               <label className="flex min-h-11 items-center justify-between gap-3 text-sm">
                 Fill the corners with a color
-                <Switch aria-label="Fill the corners with a color" checked={solid} onCheckedChange={setSolid} />
+                <Switch
+                  aria-label="Fill the corners with a color"
+                  checked={solid}
+                  onCheckedChange={setSolid}
+                />
               </label>
               {solid && <ColorControl label="Corner color" value={fill} onChange={setFill} />}
             </div>
             <p className="text-xs text-muted-foreground">
-              Leave the corners unfilled and download as PNG or WebP to keep them transparent. JPG
-              cannot be transparent, so its corners are white unless you choose a color.
+              Batch exports use the same relative circle position and size on each photo. Leave the
+              corners unfilled and download as PNG or WebP to keep them transparent. JPG cannot be
+              transparent, so its corners are white unless you choose a color.
             </p>
           </SettingsPanel>
         </>

@@ -12,8 +12,14 @@ export function BatchImageExport({
   settingsKey,
   fileName = "images.zip",
   accept = "image/*",
+  transformFile,
+  hint = "Up to 20 images · 100 MB together",
+  details,
 }: {
-  transform: BatchTransform;
+  transform?: BatchTransform;
+  transformFile?: (file: File) => Promise<{ blob: Blob; name: string }>;
+  hint?: string;
+  details?: string;
   settingsKey: string;
   fileName?: string;
   accept?: string;
@@ -53,18 +59,25 @@ export function BatchImageExport({
       let total = 0;
       for (const [i, file] of files.entries()) {
         setProgress(`Processing image ${i + 1} of ${files.length}…`);
-        const image = await openLocalImage(file, imageLimits(active));
-        if (current !== token.current) return;
+        const image = transformFile ? null : await openLocalImage(file, imageLimits(active));
         try {
-          const result = await transform(image);
+          if (current !== token.current) return;
+          const result = transformFile
+            ? await transformFile(file)
+            : image && transform
+              ? await transform(image)
+              : null;
+          if (!result) throw new Error("Batch export is not configured.");
           if (current !== token.current) return;
           total += result.blob.size;
           if (total > 100 * 1024 * 1024)
             throw new Error("The batch output exceeds 100 MB. Use fewer images.");
           entries[batchName(i, result.name)] = new Uint8Array(await result.blob.arrayBuffer());
         } finally {
-          image.canvas.width = 1;
-          image.canvas.height = 1;
+          if (image) {
+            image.canvas.width = 1;
+            image.canvas.height = 1;
+          }
         }
       }
       const { zipSync } = await import("fflate");
@@ -86,8 +99,8 @@ export function BatchImageExport({
     <section className="space-y-3 rounded-2xl border bg-card p-4" aria-label="Premium batch export">
       <h2 className="text-base font-semibold">Batch export · Premium</h2>
       <PremiumExtras>
-        Process up to {BATCH_MAX_FILES} images using the settings above, then download one ZIP. Up
-        to 40 MB per image and 100 MB together; processed one at a time on your device.
+        {details ??
+          `Process up to ${BATCH_MAX_FILES} images using the settings above, then download one ZIP. Up to 40 MB per image and 100 MB together; processed one at a time on your device.`}
       </PremiumExtras>
       {active && (
         <>
@@ -95,7 +108,7 @@ export function BatchImageExport({
             multiple
             accept={accept}
             title="Add images for batch export"
-            hint="Up to 20 images · 100 MB together"
+            hint={hint}
             disabled={busy}
             onFiles={(picked) => {
               clear();

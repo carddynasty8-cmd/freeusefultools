@@ -4,6 +4,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 import { getToolImplementation } from "@/components/tools/implementations";
 import { ComingSoonPanel } from "@/components/tools/ComingSoonPanel";
+import { BatchExportBadge } from "@/components/common/BatchExportBadge";
+import { brand } from "@/config/brand";
+import { usePremiumStatus } from "@/lib/premium";
 import { HowItWorks, NextSteps, ToolFaq } from "@/components/tools/ToolInfoSections";
 import { registry, getToolSteps, getToolFaq, getToolCompanions } from "@/lib/registry";
 import type { Tool } from "@/types/tool";
@@ -38,6 +41,7 @@ export function ToolBrowser({
   expanded?: boolean;
 }) {
   const selected = (selectedSlug ? registry.getTool(selectedSlug) : undefined) ?? tools[0];
+  const premium = usePremiumStatus();
   const Implementation = selected ? getToolImplementation(selected) : undefined;
   const panel = useRef<HTMLDivElement>(null);
   const directory = useRef<HTMLDivElement>(null);
@@ -73,9 +77,19 @@ export function ToolBrowser({
             ) : (
               <h1 className="text-3xl font-semibold">{title}</h1>
             )}
-            <span className="rounded-full border bg-card px-3 py-1 text-xs text-muted-foreground">
-              {tools.length} {tools.length === 1 ? "tool" : "tools"}
-            </span>
+            <div className="flex flex-col items-end gap-2">
+              <span className="rounded-full border bg-card px-3 py-1 text-xs text-muted-foreground">
+                {tools.length} {tools.length === 1 ? "tool" : "tools"}
+              </span>
+              {brand.premium.onSale && premium !== "active" && (
+                <Link
+                  to="/premium"
+                  className="flex min-h-11 items-center rounded-xl border border-primary/30 bg-primary/10 px-3 py-2 text-xs font-semibold text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Unlock Lifetime · {brand.premium.priceLabel}
+                </Link>
+              )}
+            </div>
           </div>
           <p className="mt-2 text-sm text-muted-foreground">
             Free everyday tools. All in one place.
@@ -119,6 +133,7 @@ export function ToolBrowser({
                         <>
                           <div className="flex items-center justify-between gap-2">
                             <Icon className="size-4 opacity-80" aria-hidden="true" />
+                            <BatchExportBadge tool={tool} />
                             <ArrowUpRight className="size-4 opacity-60" aria-hidden="true" />
                           </div>
                           <h3 className="mt-3 text-base font-semibold leading-snug">{tool.name}</h3>

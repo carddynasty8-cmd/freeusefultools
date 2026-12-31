@@ -22,6 +22,7 @@ export function BlackAndWhite({ tool }: { tool: Tool }) {
     <ImageEditor
       state={state}
       draw={draw}
+      batchSettingsKey={JSON.stringify([style, amount, threshold])}
       intro={`Turn a color photo into black and white with the free ${tool.name}. The preview updates automatically.`}
       downloadLabel="Download black and white image"
       restartLabel="Convert another image"
@@ -65,8 +66,8 @@ export function BlackAndWhite({ tool }: { tool: Tool }) {
         </div>
         <p className="text-xs text-muted-foreground">
           Lower strength keeps some of the original color. Pure black and white suits scans,
-          signatures and line drawings; move the balance to make more of the picture black or
-          white. Transparent areas stay transparent.
+          signatures and line drawings; move the balance to make more of the picture black or white.
+          Transparent areas stay transparent.
         </p>
       </SettingsPanel>
     </ImageEditor>
@@ -80,6 +81,7 @@ export function InvertImage({ tool }: { tool: Tool }) {
     <ImageEditor
       state={state}
       draw={draw}
+      batchSettingsKey={"invert"}
       intro={`The free ${tool.name} swaps every color for its opposite: black becomes white, blue becomes orange.`}
       downloadLabel="Download inverted image"
       restartLabel="Invert another image"
@@ -110,6 +112,7 @@ export function FlipImage({ tool }: { tool: Tool }) {
     <ImageEditor
       state={state}
       draw={draw}
+      batchSettingsKey={JSON.stringify([horizontal, vertical])}
       intro={`Mirror a picture left to right or turn it upside down with the free ${tool.name}.`}
       downloadLabel="Download flipped image"
       restartLabel="Flip another image"
@@ -126,7 +129,11 @@ export function FlipImage({ tool }: { tool: Tool }) {
           </label>
           <label className="flex min-h-11 items-center justify-between gap-3 text-sm">
             Flip top to bottom
-            <Switch aria-label="Flip top to bottom" checked={vertical} onCheckedChange={setVertical} />
+            <Switch
+              aria-label="Flip top to bottom"
+              checked={vertical}
+              onCheckedChange={setVertical}
+            />
           </label>
         </div>
         <p className="text-xs text-muted-foreground">

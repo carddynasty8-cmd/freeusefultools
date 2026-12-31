@@ -28,6 +28,7 @@ export function RoundedCorners({ tool }: { tool: Tool }) {
     <ImageEditor
       state={state}
       draw={draw}
+      batchSettingsKey={JSON.stringify([radius, individual, corners, circle, transparent, fill])}
       intro="Round every corner or adjust each one separately. The preview updates automatically."
       downloadLabel="Download rounded image"
       restartLabel="Round another image"
@@ -105,6 +106,7 @@ export function ColorReplacement({ tool }: { tool: Tool }) {
     <ImageEditor
       state={state}
       draw={draw}
+      batchSettingsKey={JSON.stringify([from, to, tolerance, shading])}
       intro="Pick a color in your image and replace it. Adjust tolerance to include similar shades."
       downloadLabel="Download recolored image"
       restartLabel="Recolor another image"
@@ -151,6 +153,7 @@ export function ImageBorder({ tool }: { tool: Tool }) {
     <ImageEditor
       state={state}
       draw={draw}
+      batchSettingsKey={JSON.stringify([border, padding, mode, color, matte, radius])}
       intro="Add a colored frame with optional mat padding and rounded outer corners."
       downloadLabel="Download bordered image"
       restartLabel="Border another image"

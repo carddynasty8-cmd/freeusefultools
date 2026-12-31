@@ -1,4 +1,5 @@
 import { ToolStatus } from "@/components/tools/workspace/ToolStatus";
+import { BatchImageExport } from "@/components/premium/BatchImageExport";
 import { useEffect, useRef, useState } from "react";
 import type { Tool } from "@/types/tool";
 import { Button } from "@/components/ui/button";
@@ -13,12 +14,16 @@ import { readImageBytes } from "../workspace/image-file";
 import { sizeLabel } from "../image-compressor/engine";
 import { removeMetadata, type CleanResult } from "./engine";
 
-const TYPES = { jpeg: ["image/jpeg", "jpg"], png: ["image/png", "png"], webp: ["image/webp", "webp"] } as const;
+const TYPES = {
+  jpeg: ["image/jpeg", "jpg"],
+  png: ["image/png", "png"],
+  webp: ["image/webp", "webp"],
+} as const;
 
 export function MetadataRemover({ tool }: { tool: Tool }) {
   const [result, setResult] = useState<
-    (CleanResult & { href: string; name: string; originalSize: number }) | null
-  >(null),
+      (CleanResult & { href: string; name: string; originalSize: number }) | null
+    >(null),
     [opening, setOpening] = useState(false),
     [error, setError] = useState("");
   const files = useRef<HTMLInputElement>(null),
@@ -149,7 +154,11 @@ export function MetadataRemover({ tool }: { tool: Tool }) {
               alt="Clean photo preview"
               className="h-auto max-h-96 w-full rounded-xl object-contain"
             />
-            <DownloadButton href={result.href} fileName={result.name} label="Download clean photo" />
+            <DownloadButton
+              href={result.href}
+              fileName={result.name}
+              label="Download clean photo"
+            />
             <RestartButton size="lg" onRestart={reset}>
               Clean another photo
             </RestartButton>
@@ -162,6 +171,20 @@ export function MetadataRemover({ tool }: { tool: Tool }) {
           </SettingsPanel>
         </>
       )}
+      <BatchImageExport
+        settingsKey="metadata"
+        accept="image/jpeg,image/png,image/webp"
+        transformFile={async (file) => {
+          if (file.size > 40 * 1024 * 1024)
+            throw new Error("Choose photos smaller than 40 MB each.");
+          const cleaned = removeMetadata(new Uint8Array(await readImageBytes(file)));
+          const [type, ending] = TYPES[cleaned.format];
+          return {
+            blob: new Blob([new Uint8Array(cleaned.bytes)], { type }),
+            name: `${file.name.replace(/\.[^.]+$/, "")}-clean.${ending}`,
+          };
+        }}
+      />
     </ToolWorkspace>
   );
 }

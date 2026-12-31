@@ -50,6 +50,7 @@ export function WatermarkCreator({ tool }: { tool: Tool }) {
     <ImageEditor
       state={state}
       draw={draw}
+      batchSettingsKey={JSON.stringify([settings, logo.preview])}
       ready={ready}
       intro="Add a text or logo watermark, adjust its placement, or repeat it across your photo. The preview updates automatically."
       downloadLabel="Download watermarked image"

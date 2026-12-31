@@ -121,6 +121,7 @@ export const TOOLS: Tool[] = [
   // ───────────── Image Tools ─────────────
   defineTool({
     slug: "background-remover",
+    batchExport: "premium",
     availability: "available",
     name: "Background Remover",
     description: "Remove plain or single-colour backgrounds and export a transparent PNG.",
@@ -151,6 +152,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "image-compressor",
+    batchExport: "premium",
     availability: "available",
     name: "Image Compressor",
     description: "Compress JPG, PNG and WebP images with quality, dimensions, or target-size controls.",
@@ -181,6 +183,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "image-resizer",
+    batchExport: "premium",
     availability: "available",
     name: "Image Resizer",
     description: "Resize JPG, PNG and WebP images by pixels or percentage, with an optional aspect-ratio lock.",
@@ -238,6 +241,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "background-blur",
+    batchExport: "premium",
     availability: "available",
     name: "Background Blur",
     description: "Blur the area around your subject to make it stand out.",
@@ -270,6 +274,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "image-converter",
+    batchExport: "premium",
     name: "Image Converter",
     description: "Convert images between JPG, PNG, and WebP automatically on your device.",
     availability: "available",
@@ -297,6 +302,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "watermark-creator",
+    batchExport: "premium",
     availability: "available",
     name: "Watermark Creator",
     description: "Add text or logo watermarks to protect your images.",
@@ -323,6 +329,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "rounded-corners",
+    batchExport: "premium",
     availability: "available",
     steps: [
       "Pick a JPG, PNG, or WebP up to 20 MB. Large images use a 4-megapixel working size.",
@@ -356,6 +363,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "image-border",
+    batchExport: "premium",
     availability: "available",
     steps: [
       "Pick a JPG, PNG, or WebP image up to 20 MB.",
@@ -389,6 +397,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "color-replacement",
+    batchExport: "premium",
     availability: "available",
     steps: [
       "Pick a JPG, PNG, or WebP image up to 20 MB.",
@@ -668,6 +677,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "svg-to-png",
+    batchExport: "premium",
     availability: "available",
     steps: [
       "Pick an SVG up to 2 MB or paste static SVG code.",
@@ -951,6 +961,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "social-media-resizer",
+    batchExport: "premium",
     availability: "available",
     name: "Social Media Resizer",
     description: "Resize photos to common social media aspect ratios.",
@@ -1018,6 +1029,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "image-frame-generator",
+    batchExport: "premium",
     availability: "available",
     steps: [
       "Add a photo.",
@@ -1058,6 +1070,7 @@ export const TOOLS: Tool[] = [
   // ───────────── File Converters ─────────────
   defineTool({
     slug: "jpg-to-png",
+    batchExport: "premium",
     availability: "available",
     name: "JPG to PNG",
     description: "Convert JPG images to PNG format.",
@@ -1101,6 +1114,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "png-to-jpg",
+    batchExport: "premium",
     availability: "available",
     name: "PNG to JPG",
     description: "Convert PNG images to compact JPG files.",
@@ -1140,6 +1154,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "webp-converter",
+    batchExport: "premium",
     availability: "available",
     steps: [
       "Add a WEBP, JPG or PNG image.",
@@ -1178,6 +1193,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "png-to-webp",
+    batchExport: "premium",
     availability: "available",
     steps: [
       "Add a PNG image.",
@@ -1720,6 +1736,7 @@ export const TOOLS: Tool[] = [
   // ───────────── Image Tools: privacy and quick edits ─────────────
   defineTool({
     slug: "metadata-remover",
+    batchExport: "premium",
     availability: "available",
     name: "Photo Metadata Remover",
     description: "Remove EXIF, GPS location and camera details from photos without losing quality.",
@@ -1758,6 +1775,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "black-and-white-image",
+    batchExport: "premium",
     availability: "available",
     name: "Black and White Image Converter",
     description: "Turn a color photo into grayscale, sepia or pure black and white.",
@@ -1790,6 +1808,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "invert-image-colors",
+    batchExport: "premium",
     availability: "available",
     name: "Invert Image Colors",
     description: "Swap every color for its opposite to make a negative or turn a dark logo light.",
@@ -1822,6 +1841,7 @@ export const TOOLS: Tool[] = [
   }),
   defineTool({
     slug: "flip-image",
+    batchExport: "premium",
     availability: "available",
     name: "Flip Image",
     description: "Mirror an image left to right or flip it upside down.",
@@ -2959,6 +2979,7 @@ export const TOOLS: Tool[] = [
   // ───────────── More image and design tools ─────────────
   defineTool({
     slug: "circle-crop",
+    batchExport: "premium",
     availability: "available",
     name: "Circle Crop Image",
     description: "Crop a photo into a circle for a profile picture, avatar or logo, with transparent corners.",
