@@ -23,3 +23,6 @@
 - [ ] Live site on Vercel needs these settings before Premium works there: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY — owner's Vercel account
 - [ ] Stripe webhook to /api/public/stripe-webhook (records a purchase if the buyer closes the tab) — needs the signing secret from the owner's Stripe account
 - [ ] A real paid purchase has not been tested: the connected Stripe key is live, so it would charge $19
+
+## Private Premium admin
+- [ ] Add owner-only sign-in for carddynasty8@gmail.com and a protected /admin order dashboard (buyer name, email, payment status, amount, purchase date and lifetime code) — awaiting permission to extend Cloud use to owner authentication. Free visitors remain account-free.
