@@ -13,3 +13,10 @@
 - [x] Add "freeusefultools.com" in small letters under the top Toolbox logo only (not inside the hamburger menu).
 - [x] Verify the header search icon button opens search cleanly on tap and click in Chrome (at top of page and after scrolling).
 - [x] Page failed to load in Chrome ("This page didn't load"): reload once automatically before showing the error screen
+
+## Premium ($19 lifetime code)
+- [ ] Connect Stripe (setup form was closed by the owner; waiting for them to reopen it)
+- [ ] Create the $19 lifetime product and checkout (waits on Stripe and the seller country)
+- [ ] Store and verify lifetime codes in Lovable Cloud; "Unlock Premium" and "Enter code" in the menu
+- [ ] Apply Premium: higher limits, batch processing, Premium-only tools (waits on the owner naming the tools)
+- [ ] Confirm checkout and code checking work on the Vercel site, not only the Lovable address
