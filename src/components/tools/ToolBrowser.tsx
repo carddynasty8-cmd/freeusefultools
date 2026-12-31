@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Maximize2, Minimize2, Search, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Crown, Maximize2, Minimize2, Search, ShieldCheck } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 
 import { getToolImplementation } from "@/components/tools/implementations";
@@ -84,8 +84,9 @@ export function ToolBrowser({
               {brand.premium.onSale && premium !== "active" && (
                 <Link
                   to="/premium"
-                  className="flex min-h-11 items-center rounded-xl border border-primary/30 bg-primary/10 px-3 py-2 text-xs font-semibold text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-primary bg-brand-gradient px-4 py-2 text-xs font-semibold text-primary-foreground shadow-[var(--shadow-card)] transition-[filter,transform,box-shadow] hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                 >
+                  <Crown className="size-3.5 shrink-0" aria-hidden="true" />
                   Unlock Lifetime · {brand.premium.priceLabel}
                 </Link>
               )}
