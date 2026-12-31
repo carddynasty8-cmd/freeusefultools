@@ -5,6 +5,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { getToolImplementation } from "@/components/tools/implementations";
 import { ComingSoonPanel } from "@/components/tools/ComingSoonPanel";
 import { BatchExportBadge } from "@/components/common/BatchExportBadge";
+import { AccessBadge } from "@/components/common/AccessBadge";
 import { brand } from "@/config/brand";
 import { usePremiumStatus } from "@/lib/premium";
 import { HowItWorks, NextSteps, ToolFaq } from "@/components/tools/ToolInfoSections";
@@ -134,8 +135,7 @@ export function ToolBrowser({
                         <>
                           <div className="flex items-center justify-between gap-2">
                             <Icon className="size-4 opacity-80" aria-hidden="true" />
-                            <BatchExportBadge tool={tool} />
-                            <ArrowUpRight className="size-4 opacity-60" aria-hidden="true" />
+                            <AccessBadge access={tool.access} className={active ? "bg-primary-foreground text-primary" : ""} />
                           </div>
                           <h3 className="mt-3 text-base font-semibold leading-snug">{tool.name}</h3>
                           <p
@@ -143,8 +143,10 @@ export function ToolBrowser({
                           >
                             {tool.description}
                           </p>
-                          <span className="mt-3 flex items-center justify-between gap-2 text-[0.65rem] font-medium">
-                            <span>Free</span>
+                          <div className="mt-auto flex justify-center pt-3">
+                            <BatchExportBadge tool={tool} />
+                          </div>
+                          <span className="mt-3 flex items-center justify-end gap-2 text-[0.65rem] font-medium">
                             <span>{active ? "Selected" : "Use tool"}</span>
                           </span>
                         </>,

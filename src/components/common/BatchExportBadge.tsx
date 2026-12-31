@@ -11,7 +11,7 @@ export function BatchExportBadge({ tool }: { tool: Tool }) {
     >
       <Files className="size-3.5" aria-hidden="true" />
       <span>
-        Batch<span className="sr-only"> ZIP export with Lifetime Premium</span>
+        Export Batch<span className="sr-only"> ZIP export with Lifetime Premium</span>
       </span>
     </span>
   );

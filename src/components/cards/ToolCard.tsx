@@ -18,9 +18,9 @@ export function ToolCard({ tool }: { tool: Tool }) {
         <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-accent text-accent-foreground transition-colors group-hover:bg-primary-foreground/15 group-hover:text-primary-foreground">
           <Icon className="size-5" aria-hidden="true" />
         </span>
-        <ArrowUpRight
-          className="size-4 text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100"
-          aria-hidden="true"
+        <AccessBadge
+          access={tool.access}
+          className="group-hover:bg-primary-foreground group-hover:text-primary"
         />
       </div>
       <h3 className="mt-4 text-lg font-semibold text-foreground transition-colors group-hover:text-primary-foreground">
@@ -29,12 +29,10 @@ export function ToolCard({ tool }: { tool: Tool }) {
       <p className="mt-1 flex-1 text-sm leading-relaxed text-muted-foreground transition-colors group-hover:text-primary-foreground/85">
         {tool.description}
       </p>
-      <div className="mt-4 flex flex-wrap items-center gap-1.5">
+      <div className="mt-4 flex justify-center">
         <BatchExportBadge tool={tool} />
-        <AccessBadge
-          access={tool.access}
-          className="group-hover:border-primary-foreground/40 group-hover:bg-primary-foreground/15 group-hover:text-primary-foreground"
-        />
+      </div>
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
         {tool.availability === "coming-soon" ? (
           <StatusBadge availability={tool.availability} />
         ) : null}

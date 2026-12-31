@@ -7,7 +7,7 @@ const base =
 /** All tools are free at launch; registry access fields remain for future paid options. */
 export function AccessBadge({ className }: { access: Tool["access"]; className?: string }) {
   return (
-    <span className={cn(base, "border-primary/20 bg-accent font-semibold text-primary", className)}>
+    <span className={cn(base, "border-transparent bg-primary font-bold text-primary-foreground shadow-xs", className)}>
       Free
     </span>
   );
