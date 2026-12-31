@@ -6,9 +6,14 @@ import { supabase } from "@/integrations/supabase/client";
 /** Everything under this folder needs a signed-in account. The session lives in the browser, so no SSR. */
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
-  beforeLoad: async () => {
+  beforeLoad: async ({ location }) => {
     const { data } = await supabase.auth.getUser();
-    if (!data.user) throw redirect({ to: "/auth" });
+    if (!data.user) {
+      throw redirect({
+        to: "/auth",
+        search: { redirect: location.pathname.startsWith("/admin") ? "/admin" : "/account" },
+      });
+    }
     return { user: { id: data.user.id, email: data.user.email ?? "" } };
   },
   component: AuthenticatedLayout,

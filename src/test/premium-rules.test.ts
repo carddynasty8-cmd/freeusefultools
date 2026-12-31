@@ -2,41 +2,33 @@ import { describe, expect, it } from "vitest";
 
 import { brand } from "@/config/brand";
 import {
-  formatCode,
+  afterSignIn,
   isAllowedOrigin,
-  looksLikeCode,
-  normalizeCode,
+  isPaidPremium,
   orderOf,
-  paidCodeOf,
+  ownerOf,
   PREMIUM_PRODUCT,
 } from "@/lib/premium-rules";
 
-describe("Premium lifetime code", () => {
-  it("costs $19 once and works on 3 devices", () => {
+describe("Premium belongs to a customer account", () => {
+  it("costs $19 once", () => {
     expect(brand.premium.priceUsd).toBe(19);
     expect(brand.premium.priceLabel).toBe("$19");
-    expect(brand.premium.deviceLimit).toBe(3);
   });
 
-  it("makes codes in the TBX-XXXX-XXXX-XXXX shape", () => {
-    const code = formatCode("TBX", new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]));
-    expect(code).toBe("TBX-ABCD-EFGH-JKLM");
-    expect(looksLikeCode("TBX", " tbx-abcd-efgh-jklm ")).toBe(true);
-    expect(looksLikeCode("TBX", "TBX-ABCD")).toBe(false);
-    expect(normalizeCode(" tbx-abcd-efgh-jklm\n")).toBe("TBX-ABCD-EFGH-JKLM");
-  });
-
-  it("only accepts a code that Stripe says was paid for", () => {
-    const metadata = { product: PREMIUM_PRODUCT, code: "TBX-ABCD-EFGH-JKLM" };
-    expect(paidCodeOf({ payment_status: "paid", metadata })).toBe("TBX-ABCD-EFGH-JKLM");
-    expect(paidCodeOf({ payment_status: "unpaid", metadata })).toBeNull();
+  it("gives Premium only to the account that Stripe says paid for it", () => {
+    const metadata = { product: PREMIUM_PRODUCT, user_id: "user-1" };
+    expect(ownerOf({ payment_status: "paid", metadata })).toBe("user-1");
+    expect(ownerOf({ payment_status: "paid", metadata })).not.toBe("user-2");
+    expect(ownerOf({ payment_status: "unpaid", metadata })).toBeNull();
     expect(
-      paidCodeOf({ payment_status: "paid", metadata: { ...metadata, product: "other" } }),
+      ownerOf({ payment_status: "paid", metadata: { ...metadata, product: "other" } }),
     ).toBeNull();
-    expect(
-      paidCodeOf({ payment_status: "paid", metadata: { product: PREMIUM_PRODUCT } }),
-    ).toBeNull();
-    expect(paidCodeOf({ payment_status: "paid", metadata: null })).toBeNull();
+    expect(ownerOf({ payment_status: "paid", metadata: { product: PREMIUM_PRODUCT } })).toBeNull();
+    expect(ownerOf({ payment_status: "paid", metadata: null })).toBeNull();
+    expect(isPaidPremium({ payment_status: "paid", metadata: { product: PREMIUM_PRODUCT } })).toBe(
+      true,
+    );
   });
 
   it("sends buyers back only to this site", () => {
@@ -48,18 +40,26 @@ describe("Premium lifetime code", () => {
     expect(isAllowedOrigin("not a url", brand.siteUrl)).toBe(false);
   });
 
-  it("lists only paid Premium checkouts as orders, with buyer, amount and date", () => {
+  it("after sign-in goes only to known pages on this site", () => {
+    expect(afterSignIn("/premium")).toBe("/premium");
+    expect(afterSignIn("/admin")).toBe("/admin");
+    expect(afterSignIn("https://evil.example")).toBe("/account");
+    expect(afterSignIn("//evil.example")).toBe("/account");
+    expect(afterSignIn(undefined)).toBe("/account");
+  });
+
+  it("lists only paid Premium checkouts as orders, with email, total, date and name", () => {
     const base = {
       id: "cs_live_1",
       created: 1798675200,
       amount_total: 1900,
       currency: "usd",
       customer_details: { name: " Ada Buyer ", email: "ada@example.com" },
-      metadata: { product: PREMIUM_PRODUCT, code: "tbx-abcd-efgh-jklm" },
+      metadata: { product: PREMIUM_PRODUCT, user_id: "user-1" },
     };
     expect(orderOf({ ...base, payment_status: "paid" })).toEqual({
       id: "cs_live_1",
-      code: "TBX-ABCD-EFGH-JKLM",
+      userId: "user-1",
       name: "Ada Buyer",
       email: "ada@example.com",
       amountCents: 1900,

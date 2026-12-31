@@ -54,7 +54,7 @@ function PricingPage() {
           price={brand.premium.priceLabel}
           badge="Pay once"
           highlighted
-          summary="Optional extras, not locked tools. Activate your code on up to 3 devices."
+          summary="Optional extras, not locked tools. Sign in on any device to use them."
           features={[
             "Batch ZIP export for image compression, resizing, conversion and social images",
             "JPG to PNG: batch ZIP export and up to 24 images per collection",
@@ -66,7 +66,7 @@ function PricingPage() {
           ]}
           footer={
             <Button asChild size="lg" className="w-full">
-              <Link to="/premium">Get Premium or activate a code</Link>
+              <Link to="/premium">Get Premium</Link>
             </Button>
           }
         />

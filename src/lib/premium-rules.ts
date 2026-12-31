@@ -1,40 +1,23 @@
-/** Client-safe rules for the Premium lifetime code. No secrets or server imports here. */
+/** Client-safe rules for account-based Premium. No secrets or server imports here. */
 export const PREMIUM_PRODUCT = "toolbox_premium_lifetime";
-
-const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-
-/** Trim, upper-case and drop stray spaces so a pasted code matches the stored one. */
-export function normalizeCode(value: string): string {
-  return value.trim().toUpperCase().replace(/\s+/g, "");
-}
-
-export function formatCode(prefix: string, bytes: Uint8Array): string {
-  const chars = Array.from(
-    bytes.slice(0, 12),
-    (byte) => CODE_ALPHABET[byte % CODE_ALPHABET.length],
-  );
-  return `${prefix}-${chars.slice(0, 4).join("")}-${chars.slice(4, 8).join("")}-${chars.slice(8, 12).join("")}`;
-}
-
-export function looksLikeCode(prefix: string, value: string): boolean {
-  return new RegExp(`^${prefix}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$`).test(normalizeCode(value));
-}
 
 export interface PaidSessionFacts {
   payment_status?: string | null;
   metadata?: Record<string, string> | null;
 }
 
+/** True only when Stripe says the checkout is paid and it was for Premium. */
+export function isPaidPremium(session: PaidSessionFacts): boolean {
+  return session.payment_status === "paid" && session.metadata?.["product"] === PREMIUM_PRODUCT;
+}
+
 /**
- * The code a checkout paid for, or null. A code only counts when Stripe says
- * the checkout is paid, it was for Premium, and it carries that exact code.
+ * The account a paid Premium checkout belongs to, or null. Premium is owned by the
+ * account that was signed in when checkout was opened, never by an email match alone.
  */
-export function paidCodeOf(session: PaidSessionFacts): string | null {
-  if (session.payment_status !== "paid") return null;
-  const metadata = session.metadata ?? {};
-  if (metadata["product"] !== PREMIUM_PRODUCT) return null;
-  const code = metadata["code"];
-  return code ? normalizeCode(code) : null;
+export function ownerOf(session: PaidSessionFacts): string | null {
+  if (!isPaidPremium(session)) return null;
+  return session.metadata?.["user_id"] || null;
 }
 
 export interface OrderSessionFacts extends PaidSessionFacts {
@@ -47,7 +30,7 @@ export interface OrderSessionFacts extends PaidSessionFacts {
 
 export interface PremiumOrder {
   id: string;
-  code: string;
+  userId: string | null;
   name: string | null;
   email: string | null;
   amountCents: number;
@@ -56,13 +39,12 @@ export interface PremiumOrder {
   purchasedAt: string;
 }
 
-/** An admin order row, or null. Only a paid Premium checkout counts as an order. */
+/** An order row, or null. Only a paid Premium checkout counts as an order. */
 export function orderOf(session: OrderSessionFacts): PremiumOrder | null {
-  const code = paidCodeOf(session);
-  if (!code) return null;
+  if (!isPaidPremium(session)) return null;
   return {
     id: session.id,
-    code,
+    userId: ownerOf(session),
     name: session.customer_details?.name?.trim() || null,
     email: session.customer_details?.email?.trim() || null,
     amountCents: session.amount_total ?? 0,
@@ -70,6 +52,18 @@ export function orderOf(session: OrderSessionFacts): PremiumOrder | null {
     paymentStatus: "paid",
     purchasedAt: new Date(session.created * 1000).toISOString(),
   };
+}
+
+export function formatMoney(cents: number, currency: string): string {
+  return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(cents / 100);
+}
+
+/** Pages a visitor may be sent to after signing in. Anything else falls back to the account page. */
+export const AFTER_SIGN_IN = ["/account", "/premium", "/admin"] as const;
+export type AfterSignIn = (typeof AFTER_SIGN_IN)[number];
+
+export function afterSignIn(value: unknown): AfterSignIn {
+  return AFTER_SIGN_IN.find((path) => path === value) ?? "/account";
 }
 
 /** Where Stripe may send a buyer back to: this site, its Lovable addresses, or local development. */

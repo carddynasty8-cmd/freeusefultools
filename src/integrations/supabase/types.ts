@@ -102,6 +102,16 @@ export type Database = {
           status: string
         }[]
       }
+      admin_list_accounts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          confirmed: boolean
+          created_at: string
+          email: string
+          id: string
+          last_sign_in_at: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

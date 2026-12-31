@@ -25,8 +25,7 @@
 - [x] Premium page at /premium with the buy button and the code box; checked wrong codes, unpaid codes, the device limit and that checkout opens
 - [x] Apply the Premium extras (owner let me choose): keep everything free today free; with a code raise PDF limits (size, pages, files per merge), raise Image Compressor, Resizer and Converter limits and the JPG to PNG collection count; add optional image batch ZIP exports; no actual tools are locked
 - [x] Switch Premium on for visitors (`brand.premium.onSale`), add it to the menu and Pricing page — only after the extras above exist
-- [ ] Live site on Vercel needs these settings before Premium works there: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY — owner's Vercel account
-- [ ] Stripe webhook to /api/public/stripe-webhook (records a purchase if the buyer closes the tab) — needs the signing secret from the owner's Stripe account
+- [ ] Live site on Vercel needs these settings before Premium works there: STRIPE_SECRET_KEY, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY — owner's Vercel account
 - [ ] A real paid purchase has not been tested: the connected Stripe key is live, so it would charge $19
 
 ## Private Premium admin
@@ -37,3 +36,12 @@
 
 ## Owner sign-in
 - [x] Check whether carddynasty8@gmail.com has an account and admin access; simplify owner sign-in without exposing buyer details.
+
+## Premium by customer account (replaces device codes)
+- [x] Customers create an account, pay $19 once, and Premium belongs to that account on any device
+- [x] Account page showing what they bought: email used, order total, date, name
+- [x] Admin: Premium orders (email, total, date, name) and a Customer accounts list
+- [x] New accounts can pay right away without confirming their email (owner's choice)
+- [x] Checked sign-up, sign-in, account page, checkout opening and admin lock-out on phone and desktop
+- [ ] Owner's signed-in admin lists (orders, accounts) are unchecked — needs the owner's password
+- [ ] A real paid purchase is untested: the connected Stripe key is live, so it would charge $19

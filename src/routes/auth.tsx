@@ -7,41 +7,66 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
+import { AFTER_SIGN_IN, afterSignIn, type AfterSignIn } from "@/lib/premium-rules";
 import { seo } from "@/lib/seo";
 
+type Mode = "signin" | "signup" | "forgot";
+
 export const Route = createFileRoute("/auth")({
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { redirect?: AfterSignIn; mode?: "signup" } => {
+    const target = AFTER_SIGN_IN.find((path) => path === search["redirect"]);
+    return {
+      ...(target ? { redirect: target } : {}),
+      ...(search["mode"] === "signup" ? { mode: "signup" as const } : {}),
+    };
+  },
   head: () => ({
     meta: seo({
-      title: "Owner sign-in",
-      description: "Sign-in for the site owner. The tools need no account.",
+      title: "Sign in",
+      description: "Sign in to your account to use Premium. Every free tool works without one.",
       noindex: true,
     }),
   }),
   component: AuthPage,
 });
 
-type Mode = "signin" | "forgot";
-
-const COPY: Record<Mode, { title: string; button: string }> = {
-  signin: { title: "Owner sign-in", button: "Sign in" },
-  forgot: { title: "Reset your password", button: "Send reset link" },
+const COPY: Record<Mode, { title: string; button: string; intro: string }> = {
+  signin: {
+    title: "Sign in",
+    button: "Sign in",
+    intro: "Sign in to use Premium on this device and see what you bought.",
+  },
+  signup: {
+    title: "Create your account",
+    button: "Create account",
+    intro: "Premium belongs to your account, so you can use it on any device you sign in on.",
+  },
+  forgot: {
+    title: "Reset your password",
+    button: "Send reset link",
+    intro: "Enter your email and we will send you a link to choose a new password.",
+  },
 };
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<Mode>("signin");
-  const [email, setEmail] = useState("carddynasty8@gmail.com");
+  const search = Route.useSearch();
+  const target = afterSignIn(search.redirect);
+  const [mode, setMode] = useState<Mode>(search.mode ?? "signin");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
 
-  // Already signed in (for example after confirming the email): go straight to the admin area.
+  // Already signed in (for example after confirming the email): continue where they were headed.
   useEffect(() => {
     void supabase.auth.getSession().then(({ data }) => {
-      if (data.session) void navigate({ to: "/admin", replace: true });
+      if (data.session) void navigate({ to: target, replace: true });
     });
-  }, [navigate]);
+  }, [navigate, target]);
 
   const switchMode = (next: Mode) => {
     setMode(next);
@@ -62,13 +87,31 @@ function AuthPage() {
         });
         if (resetError) throw resetError;
         setInfo("If that address has an account, a reset link is on its way.");
+      } else if (mode === "signup") {
+        const { data, error: signUpError } = await supabase.auth.signUp({
+          email: cleanEmail,
+          password,
+          options: {
+            emailRedirectTo: `${window.location.origin}/auth?redirect=${encodeURIComponent(target)}`,
+          },
+        });
+        if (signUpError) throw signUpError;
+        if (data.session) {
+          await navigate({ to: target, replace: true });
+        } else if (data.user && data.user.identities?.length === 0) {
+          setError("That email already has an account. Sign in instead.");
+        } else {
+          setInfo(
+            `Check ${cleanEmail} for a confirmation link. Open it on this device to finish creating your account.`,
+          );
+        }
       } else {
         const { error: signInError } = await supabase.auth.signInWithPassword({
           email: cleanEmail,
           password,
         });
         if (signInError) throw signInError;
-        await navigate({ to: "/admin", replace: true });
+        await navigate({ to: target, replace: true });
       }
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Something went wrong. Try again.");
@@ -86,9 +129,7 @@ function AuthPage() {
           <Lock className="size-5 text-primary" aria-hidden="true" />
           {COPY[mode].title}
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Sign in to view your Premium orders. Use your existing owner password.
-        </p>
+        <p className="mt-2 text-sm text-muted-foreground">{COPY[mode].intro}</p>
 
         <form onSubmit={submit} className="mt-6 grid gap-4">
           <div className="grid gap-2">
@@ -111,11 +152,14 @@ function AuthPage() {
                 type="password"
                 required
                 minLength={8}
-                autoComplete="current-password"
+                autoComplete={mode === "signup" ? "new-password" : "current-password"}
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 className="h-11"
               />
+              {mode === "signup" ? (
+                <p className="text-xs text-muted-foreground">At least 8 characters.</p>
+              ) : null}
             </div>
           ) : null}
           <Button type="submit" size="lg" disabled={busy}>
@@ -138,7 +182,12 @@ function AuthPage() {
         <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm">
           {mode !== "signin" ? (
             <button type="button" className={linkClass} onClick={() => switchMode("signin")}>
-              Sign in
+              I have an account
+            </button>
+          ) : null}
+          {mode !== "signup" ? (
+            <button type="button" className={linkClass} onClick={() => switchMode("signup")}>
+              Create an account
             </button>
           ) : null}
           {mode !== "forgot" ? (
