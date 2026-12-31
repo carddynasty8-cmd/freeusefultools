@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Coffee, Crown, ExternalLink, Home, LayoutGrid, ShieldCheck } from "lucide-react";
+import { Crown, Home, LayoutGrid, ShieldCheck } from "lucide-react";
 
 import { getCategoryNavItems } from "@/components/navigation/nav-items";
 import { ThemeToggle } from "@/components/navigation/ThemeToggle";
@@ -97,18 +97,6 @@ export function SidebarNav({ label, onNavigate }: { label: string; onNavigate?: 
           )}
         </Link>
       ) : null}
-      <a
-        href={brand.supportUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        {...click}
-        className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-primary bg-brand-gradient px-3 py-3 text-sm font-semibold text-primary-foreground transition-[filter] hover:brightness-110 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40"
-      >
-        <Coffee className="size-4 shrink-0" aria-hidden="true" />
-        Buy me a coffee
-        <ExternalLink className="size-4 shrink-0" aria-hidden="true" />
-        <span className="sr-only">(opens in a new tab)</span>
-      </a>
 
       <div className="mt-auto pt-5">
         <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-2xl bg-card p-4">

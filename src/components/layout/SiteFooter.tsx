@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Coffee, ExternalLink } from "lucide-react";
 
 import { Logo } from "@/components/common/Logo";
 import { getCategoryNavItems } from "@/components/navigation/nav-items";
@@ -15,28 +14,6 @@ export function SiteFooter() {
         <div className="col-span-2">
           <Logo />
           <p className="mt-3 max-w-xs text-sm text-muted-foreground">{brand.description}</p>
-          <div className="mt-6 min-w-0">
-            <h2 className="font-sans text-sm font-semibold tracking-normal text-foreground">
-              Help keep The Toolbox free and ad-free
-            </h2>
-            <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-              If these tools make your day a little easier, consider buying me a coffee.
-              Your support helps cover hosting, maintenance, and the time it takes to create
-              new tools—so The Toolbox can stay free and ad-free for everyone. Giving is
-              completely optional; every tool is free to use either way.
-            </p>
-          </div>
-          <a
-            href={brand.supportUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-2xl bg-primary bg-brand-gradient px-5 py-3 text-sm font-semibold text-primary-foreground transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            <Coffee className="size-4" aria-hidden="true" />
-            Buy me a coffee
-            <ExternalLink className="size-4" aria-hidden="true" />
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
         </div>
 
         <nav aria-label="Product">

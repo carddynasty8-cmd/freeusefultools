@@ -12,7 +12,6 @@ export const brand = {
   description:
     "Free online tools to edit images, create designs, convert files, and simplify everyday tasks.",
   contactEmail: "carddynasty8@gmail.com",
-  supportUrl: "https://buymeacoffee.com/wd3d",
   /** Legacy placeholder shown only in the unlinked admin preview. */
   premiumPrice: "$7.99",
   premiumPeriod: "month",
