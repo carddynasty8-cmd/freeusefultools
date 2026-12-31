@@ -17,12 +17,14 @@ export const brand = {
   premiumPrice: "$7.99",
   premiumPeriod: "month",
   /**
-   * Premium is a one-time purchase tied to a customer account. While `onSale` is false the menu and
+   * Premium is a one-time lifetime code. While `onSale` is false the menu and
    * Pricing page do not mention it; /premium still works by direct address.
    */
   premium: {
     onSale: true,
     priceUsd: 19,
     priceLabel: "$19",
+    deviceLimit: 3,
+    codePrefix: "TBX",
   },
 } as const;

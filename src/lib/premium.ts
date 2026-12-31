@@ -1,42 +1,49 @@
 import { useSyncExternalStore } from "react";
 
-/** Browser-side view of the signed-in account and its Premium. Never import this from server code. */
+/** Browser-side memory of an activated Premium code. Never import this from server code. */
+const DEVICE_KEY = "toolbox:device-id";
+const CODE_KEY = "toolbox:premium-code";
+
 export type PremiumStatus = "idle" | "checking" | "active";
 
-export interface Account {
-  id: string;
-  email: string;
-}
-
 let status: PremiumStatus = "idle";
-let account: Account | null = null;
 const listeners = new Set<() => void>();
-
-function emit() {
-  listeners.forEach((listener) => listener());
-}
 
 function setStatus(next: PremiumStatus) {
   if (status === next) return;
   status = next;
-  emit();
+  listeners.forEach((listener) => listener());
 }
 
-/** The signed-in account, or null. Signing out always switches Premium off here. */
-export function setAccount(next: Account | null) {
-  if (account?.id === next?.id && account?.email === next?.email) return;
-  account = next;
-  if (!next) status = "idle";
-  emit();
+export function deviceId(): string {
+  const existing = window.localStorage.getItem(DEVICE_KEY);
+  if (existing) return existing;
+  const created = crypto.randomUUID();
+  window.localStorage.setItem(DEVICE_KEY, created);
+  return created;
 }
 
-/** Call with true only after the server confirmed a paid order for this account. */
-export function setPremium(active: boolean) {
-  setStatus(active ? "active" : "idle");
+export function savedCode(): string | null {
+  return window.localStorage.getItem(CODE_KEY);
+}
+
+export function rememberActivation(code: string) {
+  window.localStorage.setItem(CODE_KEY, code);
+  setStatus("active");
+}
+
+export function forgetActivation() {
+  window.localStorage.removeItem(CODE_KEY);
+  setStatus("idle");
+}
+
+/** A network failure is not proof of a paid code. Keep the saved code for a retry. */
+export function markIdle() {
+  setStatus("idle");
 }
 
 export function markChecking() {
-  if (status !== "active") setStatus("checking");
+  setStatus("checking");
 }
 
 function subscribe(listener: () => void) {
@@ -44,19 +51,11 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
-/** "active" only after the server confirmed a paid Premium order for the signed-in account. */
+/** "active" only after the server confirmed the saved code for this device. */
 export function usePremiumStatus(): PremiumStatus {
   return useSyncExternalStore(
     subscribe,
     () => status,
     () => "idle" as PremiumStatus,
-  );
-}
-
-export function useAccount(): Account | null {
-  return useSyncExternalStore(
-    subscribe,
-    () => account,
-    () => null,
   );
 }

@@ -54,7 +54,7 @@ function PricingPage() {
           price={brand.premium.priceLabel}
           badge="Pay once"
           highlighted
-          summary="Optional extras, not locked tools. Sign in on any device to use them."
+          summary="Optional extras, not locked tools. One lifetime code works on up to three devices."
           features={[
             "Batch ZIP export for image compression, resizing, conversion and social images",
             "JPG to PNG: batch ZIP export and up to 24 images per collection",

@@ -6,13 +6,12 @@ import {
   Home,
   LayoutGrid,
   ShieldCheck,
-  UserRound,
 } from "lucide-react";
 
 import { getCategoryNavItems } from "@/components/navigation/nav-items";
 import { ThemeToggle } from "@/components/navigation/ThemeToggle";
 import { brand } from "@/config/brand";
-import { useAccount, usePremiumStatus } from "@/lib/premium";
+import { usePremiumStatus } from "@/lib/premium";
 import { registry } from "@/lib/registry";
 
 const itemClass =
@@ -23,7 +22,6 @@ const headingClass = "mt-5 px-3.5 pb-1 text-xs font-semibold text-muted-foregrou
 /** The site's navigation list, shared by the desktop sidebar and the phone menu. */
 export function SidebarNav({ label, onNavigate }: { label: string; onNavigate?: () => void }) {
   const click = onNavigate ? { onClick: onNavigate } : {};
-  const account = useAccount();
   const premium = usePremiumStatus();
 
   return (
@@ -104,12 +102,6 @@ export function SidebarNav({ label, onNavigate }: { label: string; onNavigate?: 
           {premium === "active" ? null : (
             <span className={countClass}>{brand.premium.priceLabel}</span>
           )}
-        </Link>
-      ) : null}
-      {brand.premium.onSale ? (
-        <Link to={account ? "/account" : "/auth"} {...click} className={itemClass}>
-          <UserRound className="size-5 shrink-0" aria-hidden="true" />
-          {account ? "My account" : "Sign in"}
         </Link>
       ) : null}
       <a

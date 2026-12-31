@@ -20,8 +20,8 @@ export function PremiumExtras({ children }: { children: React.ReactNode }) {
           className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4"
         >
           {status === "checking"
-            ? "Checking your account…"
-            : `Unlock or sign in · ${brand.premium.priceLabel} lifetime`}
+            ? "Checking your code…"
+            : `Unlock or enter a code · ${brand.premium.priceLabel} lifetime`}
         </Link>
       )}
       <p className="text-xs text-muted-foreground">

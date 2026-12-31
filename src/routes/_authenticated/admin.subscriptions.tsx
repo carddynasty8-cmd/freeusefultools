@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Loader2, RefreshCw } from "lucide-react";
+import { Check, Copy, Loader2, RefreshCw } from "lucide-react";
+import { useState } from "react";
 
 import { AdminCard, AdminPageHeader, StatCard } from "@/components/admin/AdminPage";
 import { Button } from "@/components/ui/button";
@@ -13,12 +14,16 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { brand } from "@/config/brand";
 import { getPremiumOrders } from "@/lib/admin.functions";
-import { formatMoney as money } from "@/lib/premium-rules";
 
 export const Route = createFileRoute("/_authenticated/admin/subscriptions")({
   component: PremiumOrders,
 });
+
+function money(cents: number, currency: string) {
+  return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(cents / 100);
+}
 
 function PremiumOrders() {
   const fetchOrders = useServerFn(getPremiumOrders);
@@ -26,15 +31,21 @@ function PremiumOrders() {
     queryKey: ["admin", "premium-orders"],
     queryFn: () => fetchOrders(),
   });
+  const [copied, setCopied] = useState("");
 
   const orders = data?.orders ?? [];
   const revenue = orders.reduce((sum, order) => sum + order.amountCents, 0);
+
+  const copy = async (code: string) => {
+    await navigator.clipboard.writeText(code);
+    setCopied(code);
+  };
 
   return (
     <>
       <AdminPageHeader
         title="Premium orders"
-        description="Everyone who paid for Premium: the email used, order total, date and name. Payments come straight from your Stripe account."
+        description="Everyone who paid for a lifetime code. Payments come straight from your Stripe account."
       />
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
@@ -75,9 +86,10 @@ function PremiumOrders() {
                 <TableHead>Name</TableHead>
                 <TableHead>Email</TableHead>
                 <TableHead>Payment</TableHead>
-                <TableHead>Order total</TableHead>
+                <TableHead>Amount</TableHead>
                 <TableHead>Date bought</TableHead>
-                <TableHead>Account</TableHead>
+                <TableHead>Lifetime code</TableHead>
+                <TableHead>Devices</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -90,8 +102,23 @@ function PremiumOrders() {
                   <TableCell className="whitespace-nowrap text-muted-foreground">
                     {new Date(order.purchasedAt).toLocaleString()}
                   </TableCell>
-                  <TableCell className="text-muted-foreground">
-                    {order.userId ? "Linked" : "No account"}
+                  <TableCell className="whitespace-nowrap">
+                    <button
+                      type="button"
+                      onClick={() => void copy(order.code)}
+                      aria-label={`Copy code ${order.code}`}
+                      className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 font-mono text-xs hover:text-primary"
+                    >
+                      {order.code}
+                      {copied === order.code ? (
+                        <Check className="size-3.5" aria-hidden="true" />
+                      ) : (
+                        <Copy className="size-3.5" aria-hidden="true" />
+                      )}
+                    </button>
+                  </TableCell>
+                  <TableCell className="whitespace-nowrap text-muted-foreground">
+                    {order.devicesUsed} / {brand.premium.deviceLimit}
                   </TableCell>
                 </TableRow>
               ))}
