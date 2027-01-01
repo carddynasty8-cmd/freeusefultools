@@ -8,8 +8,19 @@ import { BatchExportBadge } from "@/components/common/BatchExportBadge";
 import { AccessBadge } from "@/components/common/AccessBadge";
 import { brand } from "@/config/brand";
 import { usePremiumStatus } from "@/lib/premium";
-import { HowItWorks, NextSteps, ToolFaq } from "@/components/tools/ToolInfoSections";
-import { registry, getToolSteps, getToolFaq, getToolCompanions } from "@/lib/registry";
+import {
+  HowItWorks,
+  NextSteps,
+  ToolFaq,
+  PracticalGuide,
+} from "@/components/tools/ToolInfoSections";
+import {
+  registry,
+  getToolSteps,
+  getToolFaq,
+  getToolCompanions,
+  getToolGuide,
+} from "@/lib/registry";
 import type { Tool } from "@/types/tool";
 
 /** Presentation only: every workspace is the existing registered implementation. */
@@ -135,7 +146,10 @@ export function ToolBrowser({
                         <>
                           <div className="flex flex-wrap items-center justify-between gap-1">
                             <Icon className="size-4 opacity-80" aria-hidden="true" />
-                            <AccessBadge tool={tool} className={`px-2 text-[0.65rem] ${active ? "bg-primary-foreground text-primary" : ""}`} />
+                            <AccessBadge
+                              tool={tool}
+                              className={`px-2 text-[0.65rem] ${active ? "bg-primary-foreground text-primary" : ""}`}
+                            />
                           </div>
                           <h3 className="mt-3 text-base font-semibold leading-snug">{tool.name}</h3>
                           <p
@@ -210,6 +224,7 @@ export function ToolBrowser({
               </div>
               <div className="mt-10 space-y-8">
                 <HowItWorks title={`How to use ${selected.name}`} steps={getToolSteps(selected)} />
+                <PracticalGuide tool={selected} guide={getToolGuide(selected)} />
                 <NextSteps
                   title={`What to do after using ${selected.name}`}
                   items={getToolCompanions(selected)}

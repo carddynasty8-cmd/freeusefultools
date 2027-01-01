@@ -1,6 +1,7 @@
 import { brand } from "@/config/brand";
 import { CATEGORIES } from "@/data/categories";
 import { COMPANIONS } from "@/data/companions";
+import { TOOL_GUIDES } from "@/data/tool-guides";
 import { TOOLS } from "@/data/tools";
 import type { Category, Tool, ToolFaq, ToolSort } from "@/types/tool";
 
@@ -123,6 +124,11 @@ export function accessLabel(tool: Tool): string {
 /** "What to do next" suggestions for a tool; [[tool-slug]] tokens are links. */
 export function getToolCompanions(tool: Tool): string[] {
   return COMPANIONS[tool.slug] ?? [];
+}
+
+/** Optional editorial help; tool identity and implementation remain in the catalog. */
+export function getToolGuide(tool: Tool) {
+  return TOOL_GUIDES[tool.slug];
 }
 
 /** The three "how it works" steps, with a default that suits most tools. */

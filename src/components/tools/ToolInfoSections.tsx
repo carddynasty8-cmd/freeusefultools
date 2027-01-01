@@ -1,5 +1,6 @@
 import { LinkedText } from "@/components/common/LinkedText";
 import { ToolGrid } from "@/components/tools/ToolGrid";
+import type { ToolGuide } from "@/data/tool-guides";
 import {
   Accordion,
   AccordionContent,
@@ -7,6 +8,58 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import type { Tool, ToolFaq as ToolFaqItem } from "@/types/tool";
+
+export function PracticalGuide({ tool, guide }: { tool: Tool; guide: ToolGuide | undefined }) {
+  if (!guide) return null;
+  const titleId = `guide-${tool.slug}`;
+  return (
+    <section aria-labelledby={titleId} className="min-w-0 space-y-5">
+      <div>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">
+          Practical guide
+        </p>
+        <h2 id={titleId} className="text-2xl font-bold text-foreground">
+          Get better results with {tool.name}
+        </h2>
+      </div>
+      <div className="space-y-5 rounded-2xl border bg-card p-5 text-sm leading-relaxed text-muted-foreground sm:p-6">
+        <div>
+          <h3 className="mb-2 text-base font-semibold text-foreground">When to use it</h3>
+          <p>
+            <LinkedText text={guide.purpose} />
+          </p>
+        </div>
+        <div className="rounded-xl border bg-secondary p-4">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-primary">
+            Worked example
+          </p>
+          <h3 className="mb-2 text-base font-semibold text-foreground">{guide.example.title}</h3>
+          <p>
+            <LinkedText text={guide.example.text} />
+          </p>
+        </div>
+        <div>
+          <h3 className="mb-2 text-base font-semibold text-foreground">Tips and common mistakes</h3>
+          <ul className="list-disc space-y-2 pl-5">
+            {guide.tips.map((tip) => (
+              <li key={tip}>
+                <LinkedText text={tip} />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="mb-2 text-base font-semibold text-foreground">
+            What to check before you finish
+          </h3>
+          <p>
+            <LinkedText text={guide.notes} />
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function HowItWorks({ title, steps }: { title: string; steps: string[] }) {
   return (
@@ -40,7 +93,10 @@ export function ToolFaq({ items }: { items: ToolFaqItem[] }) {
             <AccordionTrigger className="text-left text-base font-medium">
               {item.question}
             </AccordionTrigger>
-            <AccordionContent forceMount className="text-sm leading-relaxed text-muted-foreground [[data-state=closed]_&]:hidden">
+            <AccordionContent
+              forceMount
+              className="text-sm leading-relaxed text-muted-foreground [[data-state=closed]_&]:hidden"
+            >
               {item.answer}
             </AccordionContent>
           </AccordionItem>

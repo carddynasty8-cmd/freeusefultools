@@ -22,3 +22,7 @@
 - [x] Add ads.txt using the publisher ID already installed on the site.
 - [x] Check the three pages on phone and desktop and verify plain-text ads.txt.
 - [x] Cut repeated tool-list text on direct tool pages and make the privacy note accurate about servers; check on phone and desktop.
+
+## Practical tool guides
+- [x] Add unique use cases, worked examples, troubleshooting and limitations for 17 curated tools; keep workspaces unchanged.
+- [x] Verify all 17 guide pages on phone and desktop, tool switching, server-rendered content and all 418 existing tests.
