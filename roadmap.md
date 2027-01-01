@@ -15,3 +15,9 @@
 - [x] Add Unlock Lifetime · $19 by the tool count and rename unlock buttons.
 - [x] Update Pricing; verify all 13 new batch ZIP exports on phone and desktop using simulated activation, free downloads, card indicators and Lifetime navigation. All 415 tests pass.
 - [x] Add a small Lifetime batch-export indicator on eligible tool cards.
+
+## AdSense review preparation
+- [x] Replace draft Privacy Policy and Terms with factual policies for the current site.
+- [x] Expand About with accurate purpose, tool workflow and free/Lifetime distinction.
+- [x] Add ads.txt using the publisher ID already installed on the site.
+- [x] Check the three pages on phone and desktop and verify plain-text ads.txt.
