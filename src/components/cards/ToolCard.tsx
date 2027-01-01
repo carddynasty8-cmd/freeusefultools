@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import { StatusBadge } from "@/components/common/AccessBadge";
-import { BatchExportBadge } from "@/components/common/BatchExportBadge";
 import { buttonVariants } from "@/components/ui/button";
 import type { Tool } from "@/types/tool";
 
@@ -25,9 +24,6 @@ export function ToolCard({ tool }: { tool: Tool }) {
       <p className="mt-1 flex-1 text-sm leading-relaxed text-muted-foreground transition-colors group-hover:text-primary-foreground/85">
         {tool.description}
       </p>
-      <div className="mt-4 flex justify-start">
-        <BatchExportBadge tool={tool} />
-      </div>
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
         {tool.availability === "coming-soon" ? (
           <StatusBadge availability={tool.availability} />

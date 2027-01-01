@@ -4,7 +4,6 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 import { getToolImplementation } from "@/components/tools/implementations";
 import { ComingSoonPanel } from "@/components/tools/ComingSoonPanel";
-import { BatchExportBadge } from "@/components/common/BatchExportBadge";
 import { brand } from "@/config/brand";
 import { usePremiumStatus } from "@/lib/premium";
 import {
@@ -152,8 +151,7 @@ export function ToolBrowser({
                           >
                             {tool.description}
                           </p>
-                          <div className="mt-auto flex items-end justify-between gap-2 pt-3">
-                            <BatchExportBadge tool={tool} />
+                          <div className="mt-auto flex items-end justify-between gap-2 pt-3 max-[899px]:hidden">
                             <span className="ml-auto text-[0.65rem] font-medium max-[899px]:hidden">
                               {active ? "Selected" : "Use tool"}
                             </span>

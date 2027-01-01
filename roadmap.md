@@ -1,5 +1,10 @@
 # Current work
 
+## Consistent scrolling cards
+- [x] Give every phone scrolling card the same dimensions across categories.
+- [x] Remove Export Batch card labels without changing batch-export functions or Lifetime pricing.
+- [x] Verify scrolling, card selection and layout on two phone sizes and desktop; build is clear.
+
 ## Lifetime Premium and simple Vercel setup
 - [x] Replace customer purchase accounts with $19 lifetime codes, three-device activation and direct checkout; keep all existing tools free.
 - [x] Restore signature-verified Stripe webhook and owner-only orders showing name, email, amount, purchase date, code and devices.
