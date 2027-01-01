@@ -21,3 +21,4 @@
 - [x] Expand About with accurate purpose, tool workflow and free/Lifetime distinction.
 - [x] Add ads.txt using the publisher ID already installed on the site.
 - [x] Check the three pages on phone and desktop and verify plain-text ads.txt.
+- [x] Cut repeated tool-list text on direct tool pages and make the privacy note accurate about servers; check on phone and desktop.

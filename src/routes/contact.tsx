@@ -71,8 +71,9 @@ function ContactPage() {
         <h2>Private by design</h2>
         <p>
           Your files never leave your device. All editing and converting happens locally inside your
-          browser—no uploads, no servers, no accounts, and nothing saved after you close the tab.
-          Email is the only way we hear from you, and we only use it to reply.
+          browser—your files are never uploaded to a server, no account is needed, and nothing is
+          saved after you close the tab. Email is the only way we hear from you, and we only use it
+          to reply.
         </p>
       </section>
       <section>

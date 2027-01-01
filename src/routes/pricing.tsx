@@ -79,7 +79,8 @@ function PricingPage() {
         <p className="min-w-0 text-sm text-muted-foreground">
           <span className="block font-semibold text-foreground">Private by design</span>
           Your files never leave your device. All editing and converting happens locally inside your
-          browser—no uploads, no servers, no accounts, and nothing saved after you close the tab.
+          browser—your files are never uploaded to a server, no account is needed, and nothing is
+          saved after you close the tab.
         </p>
       </div>
     </PageContainer>

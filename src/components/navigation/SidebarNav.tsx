@@ -104,8 +104,8 @@ export function SidebarNav({ label, onNavigate }: { label: string; onNavigate?: 
           <p className="text-sm text-muted-foreground">
             <span className="block font-semibold text-foreground">Private by design</span>
             Your files never leave your device. All editing and converting happens locally inside
-            your browser—no uploads, no servers, no accounts, and nothing saved after you close the
-            tab.
+            your browser—your files are never uploaded to a server, no account is needed, and
+            nothing is saved after you close the tab.
           </p>
         </div>
         <ThemeToggle className={`${itemClass} mt-2 w-full`} />

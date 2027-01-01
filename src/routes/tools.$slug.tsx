@@ -3,6 +3,7 @@ import { SearchX } from "lucide-react";
 
 import { EmptyState } from "@/components/common/EmptyState";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { CategoryRail } from "@/components/navigation/CategoryRail";
 import { ToolBrowser } from "@/components/tools/ToolBrowser";
 import { Button } from "@/components/ui/button";
 import { brand } from "@/config/brand";
@@ -55,16 +56,41 @@ function ToolPage() {
   const navigate = Route.useNavigate();
   const tool = registry.getTool(slug);
   if (!tool) return <ToolNotFound />;
+  // Only this tool's own category is listed, so each tool page is mostly its own content.
+  const category = registry.getCategory(tool.category);
+  const searching = Boolean(search.q?.trim());
 
   return (
     <ToolBrowser
-      title="The Toolbox"
+      title={searching ? "The Toolbox" : (category?.name ?? "The Toolbox")}
       toolPage
       expanded={search.full === true}
       tools={
-        search.q?.trim()
-          ? registry.searchTools(search.q)
-          : registry.sortTools(registry.getAllTools(), "popular")
+        searching
+          ? registry.searchTools(search.q ?? "")
+          : category
+            ? registry.getToolsByCategory(category.slug)
+            : [tool]
+      }
+      toolbar={
+        <CategoryRail activeKey={tool.category}>
+          <Link to="/tools" className="category-tab">
+            All tools
+            <span className="category-tab-count">{registry.getToolCount()}</span>
+          </Link>
+          {registry.getCategories().map((item) => (
+            <Link
+              key={item.slug}
+              to="/category/$slug"
+              params={{ slug: item.slug }}
+              data-selected={item.slug === tool.category}
+              className="category-tab"
+            >
+              {item.name}
+              <span className="category-tab-count">{registry.getCategoryCount(item.slug)}</span>
+            </Link>
+          ))}
+        </CategoryRail>
       }
       selectedSlug={tool.slug}
       query={search.q}
