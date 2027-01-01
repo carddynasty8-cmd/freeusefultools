@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
-import { AccessBadge, StatusBadge } from "@/components/common/AccessBadge";
+import { StatusBadge } from "@/components/common/AccessBadge";
 import { BatchExportBadge } from "@/components/common/BatchExportBadge";
 import { buttonVariants } from "@/components/ui/button";
 import type { Tool } from "@/types/tool";
@@ -18,10 +18,6 @@ export function ToolCard({ tool }: { tool: Tool }) {
         <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-accent text-accent-foreground transition-colors group-hover:bg-primary-foreground/15 group-hover:text-primary-foreground">
           <Icon className="size-5" aria-hidden="true" />
         </span>
-        <AccessBadge
-          tool={tool}
-          className="group-hover:bg-primary-foreground group-hover:text-primary"
-        />
       </div>
       <h3 className="mt-4 text-lg font-semibold text-foreground transition-colors group-hover:text-primary-foreground">
         {tool.name}
