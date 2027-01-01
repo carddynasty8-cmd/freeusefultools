@@ -18,6 +18,7 @@ import { SearchProvider } from "@/components/search/SearchProvider";
 import { SearchField } from "@/components/search/SearchTrigger";
 import { Button } from "@/components/ui/button";
 import { brand } from "@/config/brand";
+import { shouldLoadAdSense } from "@/lib/adsense";
 
 import appCss from "../styles.css?url";
 import { shouldAutoReload } from "../lib/error-recovery";
@@ -103,7 +104,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  head: ({ matches }) => ({
     // Site-wide defaults; every page sets its own title and description.
     meta: [
       { charSet: "utf-8" },
@@ -138,11 +139,15 @@ gtag('js', new Date());`,
         async: true,
         src: "https://www.googletagmanager.com/gtm.js?id=GTM-5P5WSLMB",
       },
-      {
-        async: true,
-        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3291010778372783",
-        crossOrigin: "anonymous",
-      },
+      ...(shouldLoadAdSense(matches)
+        ? [
+            {
+              async: true,
+              src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3291010778372783",
+              crossOrigin: "anonymous" as const,
+            },
+          ]
+        : []),
     ],
   }),
   shellComponent: RootShell,
