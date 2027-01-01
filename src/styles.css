@@ -361,7 +361,8 @@
   }
   .tool-browser-card h3 {
     margin-top: 0.5rem;
-    font-size: 0.875rem;
+    font-size: 1rem;
+    line-height: 1.25;
   }
   .tool-panel-shell {
     margin-top: 0.75rem;
